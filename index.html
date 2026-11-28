@@ -502,6 +502,7 @@
             font-size: 14px;
             font-weight: 500;
             display: none;
+            word-break: break-word;
         }
 
         .status-info {
@@ -970,6 +971,7 @@
             <li><a href="#support" class="drawer-nav-link">🎧 सहायता एवं संपर्क</a></li>
             <li><a href="register.html" class="drawer-nav-link">📝 छात्र रजिस्ट्रेशन</a></li>
             <li><a href="student.html" class="drawer-nav-link">🎓 स्टूडेंट डैशबोर्ड</a></li>
+            <li><a href="admin.html" class="drawer-nav-link">🛡️ एडमिन पैनल</a></li>
         </ul>
         <div class="home-sidebar-footer">
             <a href="#login-card" class="glow-btn drawer-nav-link" style="width:100%;padding:11px;">Google लॉगिन पर जाएँ</a>
@@ -1298,14 +1300,13 @@
         }
     </script>
 
-    <!-- ================= Firebase Authentication ES Module ================= -->
+    <!-- ================= Firebase Authentication ES Module (Admin + Student Safe Flow) ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getAuth,
             GoogleAuthProvider,
             signInWithPopup,
-            onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import {
@@ -1324,86 +1325,111 @@
             measurementId: "G-5FTTRMLF73"
         };
 
+        const ADMIN_EMAILS = ["bananacricks.pvt.ltd@gmail.com"];
+
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
         const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
 
         const loginBtn = document.getElementById("googleLoginBtn");
         const loginBtnText = document.getElementById("loginBtnText");
         const statusBox = document.getElementById("auth-status");
 
-        function showStatus(message, type) {
+        let isAuthBusy = false;
+
+        function setLoginButtonState(busy, text) {
+            isAuthBusy = busy;
+            if (loginBtn) loginBtn.disabled = busy;
+            if (loginBtnText && text) loginBtnText.textContent = text;
+        }
+
+        function showAuthStatus(message, type) {
             if (!statusBox) return;
             statusBox.textContent = message;
             statusBox.className = `status-${type}`;
             statusBox.style.display = "block";
         }
 
-        async function checkUserAndRedirect(user) {
-            try {
-                showStatus("आपके खाते की स्थिति जाँची जा रही है...", "info");
-                const userRef = doc(db, "users", user.uid);
-                const userSnap = await getDoc(userRef);
-
-                if (!userSnap.exists()) {
-                    showStatus("नया खाता पाया गया! रजिस्ट्रेशन फॉर्म खुल रहा है...", "info");
-                    setTimeout(() => {
-                        window.location.href = "register.html";
-                    }, 800);
-                    return;
-                }
-
-                const userData = userSnap.data() || {};
-
-                if (userData.status === "approved") {
-                    showStatus("सत्यापन सफल! डैशबोर्ड पर ले जाया जा रहा है...", "info");
-                    window.location.href = "student.html";
-                } else if (userData.status === "pending") {
-                    showStatus("आपका रजिस्ट्रेशन अभी School Admin के पास Approval के लिए लंबित (Pending) है। अप्रूवल मिलते ही आप परीक्षा दे सकेंगे।", "warning");
-                    if (loginBtn) loginBtn.disabled = false;
-                    if (loginBtnText) loginBtnText.textContent = "दोबारा स्थिति जाँचें";
-                } else {
-                    showStatus("आपका खाता अस्वीकृत या निष्क्रिय कर दिया गया है। कृपया स्कूल एडमिन से संपर्क करें।", "error");
-                    await signOut(auth);
-                    if (loginBtn) loginBtn.disabled = false;
-                    if (loginBtnText) loginBtnText.textContent = "Google के साथ लॉगिन करें";
-                }
-            } catch (error) {
-                console.error("Firestore Error:", error);
-                showStatus("डेटा जाँचने में समस्या हुई। कृपया इंटरनेट या Firebase सेटिंग जाँचें।", "error");
-                if (loginBtn) loginBtn.disabled = false;
-                if (loginBtnText) loginBtnText.textContent = "Google के साथ लॉगिन करें";
+        function mapAuthError(err) {
+            const code = err && err.code ? err.code : "";
+            switch (code) {
+                case "auth/unauthorized-domain":
+                    return "यह डोमेन Firebase Authorized Domains में जुड़ा नहीं है। Firebase Console → Authentication → Settings → Authorized domains में अपना डोमेन जोड़ें।";
+                case "auth/popup-blocked":
+                    return "ब्राउज़र ने लॉगिन पॉपअप ब्लॉक कर दिया है। कृपया पॉपअप अनुमति दें और पुनः प्रयास करें।";
+                case "auth/popup-closed-by-user":
+                    return "लॉगिन विंडो बंद कर दी गई थी। कृपया पुनः प्रयास करें।";
+                case "auth/network-request-failed":
+                    return "इंटरनेट कनेक्शन में समस्या है या ब्राउज़र एक्सटेंशन Google अनुरोध रोक रहा है।";
+                case "auth/operation-not-allowed":
+                    return "Firebase Authentication में Google Sign-In Provider चालू नहीं है।";
+                default:
+                    return err && err.message ? `लॉगिन त्रुटि: ${err.message}` : "लॉगिन प्रक्रिया में अज्ञात त्रुटि हुई।";
             }
         }
 
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                if (loginBtn) loginBtn.disabled = true;
-                if (loginBtnText) loginBtnText.textContent = "सत्यापित किया जा रहा है...";
-                checkUserAndRedirect(user);
+        async function routeAuthenticatedUser(user) {
+            if (!user || !user.uid) {
+                throw new Error("उपयोगकर्ता की जानकारी उपलब्ध नहीं है।");
             }
-        });
+
+            const emailLower = (user.email || "").trim().toLowerCase();
+            if (ADMIN_EMAILS.includes(emailLower)) {
+                showAuthStatus("एडमिन खाता सत्यापित हुआ! एडमिन पैनल खुल रहा है...", "info");
+                window.location.replace("admin.html");
+                return;
+            }
+
+            showAuthStatus("छात्र प्रोफ़ाइल की स्थिति जाँची जा रही है...", "info");
+            const userRef = doc(db, "users", user.uid);
+            const userSnap = await getDoc(userRef);
+
+            if (!userSnap.exists()) {
+                showAuthStatus("नया छात्र खाता मिला! रजिस्ट्रेशन फॉर्म खुल रहा है...", "info");
+                setTimeout(() => {
+                    window.location.replace("register.html");
+                }, 600);
+                return;
+            }
+
+            const userData = userSnap.data() || {};
+            const status = String(userData.status || "pending").toLowerCase();
+
+            if (status === "approved") {
+                showAuthStatus("अकाउंट अप्रूव्ड है! स्टूडेंट डैशबोर्ड खुल रहा है...", "info");
+                window.location.replace("student.html");
+            } else if (status === "pending") {
+                showAuthStatus(
+                    "आपका रजिस्ट्रेशन अभी School Admin के पास Approval के लिए लंबित (Pending) है। अप्रूवल मिलते ही आप परीक्षा दे सकेंगे।",
+                    "warning"
+                );
+                setLoginButtonState(false, "स्थिति दोबारा जाँचें");
+            } else {
+                showAuthStatus(
+                    "आपका खाता अस्वीकृत या निष्क्रिय कर दिया गया है। कृपया स्कूल एडमिन से संपर्क करें।",
+                    "error"
+                );
+                await signOut(auth);
+                setLoginButtonState(false, "Google के साथ लॉगिन करें");
+            }
+        }
 
         if (loginBtn) {
             loginBtn.addEventListener("click", async () => {
+                if (isAuthBusy) return;
+
                 try {
-                    loginBtn.disabled = true;
-                    if (loginBtnText) loginBtnText.textContent = "Google से जुड़ रहा है...";
+                    setLoginButtonState(true, "Google से जुड़ रहा है...");
                     if (statusBox) statusBox.style.display = "none";
 
-                    const result = await signInWithPopup(auth, provider);
-                    await checkUserAndRedirect(result.user);
-                } catch (error) {
-                    console.error("Login Error:", error);
-                    loginBtn.disabled = false;
-                    if (loginBtnText) loginBtnText.textContent = "Google के साथ लॉगिन करें";
-
-                    if (error.code === "auth/popup-closed-by-user") {
-                        showStatus("लॉगिन विंडो बंद कर दी गई थी। कृपया पुनः प्रयास करें।", "warning");
-                    } else {
-                        showStatus("लॉगिन विफल रहा: " + error.message, "error");
-                    }
+                    const cred = await signInWithPopup(auth, provider);
+                    await routeAuthenticatedUser(cred.user);
+                } catch (err) {
+                    console.error("EXAMORA Login Error:", err);
+                    showAuthStatus(mapAuthError(err), "error");
+                    setLoginButtonState(false, "Google के साथ लॉगिन करें");
                 }
             });
         }
