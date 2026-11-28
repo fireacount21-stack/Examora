@@ -941,7 +941,7 @@
         <div class="container navbar">
             <div class="header-left-group">
                 <button type="button" id="openHomeSidebarBtn" class="sidebar-open-btn" title="मेनू खोलें" aria-label="मेनू खोलें">☰</button>
-                <a href="index.html" class="brand-logo">
+                <a href="./" class="brand-logo" data-examora-link="">
                     <div class="logo-badge">E</div>
                     <div class="brand-name">EXAM<span>ORA</span></div>
                 </a>
@@ -969,9 +969,9 @@
             <li><a href="#how-it-works" class="drawer-nav-link">⚡ कैसे काम करता है</a></li>
             <li><a href="#features" class="drawer-nav-link">✨ प्रमुख विशेषताएँ</a></li>
             <li><a href="#support" class="drawer-nav-link">🎧 सहायता एवं संपर्क</a></li>
-            <li><a href="register.html" class="drawer-nav-link">📝 छात्र रजिस्ट्रेशन</a></li>
-            <li><a href="student.html" class="drawer-nav-link">🎓 स्टूडेंट डैशबोर्ड</a></li>
-            <li><a href="admin.html" class="drawer-nav-link">🛡️ एडमिन पैनल</a></li>
+            <li><a href="register.html" class="drawer-nav-link" data-examora-link="register.html">📝 छात्र रजिस्ट्रेशन</a></li>
+            <li><a href="student.html" class="drawer-nav-link" data-examora-link="student.html">🎓 स्टूडेंट डैशबोर्ड</a></li>
+            <li><a href="admin.html" class="drawer-nav-link" data-examora-link="admin.html">🛡️ एडमिन पैनल</a></li>
         </ul>
         <div class="home-sidebar-footer">
             <a href="#login-card" class="glow-btn drawer-nav-link" style="width:100%;padding:11px;">Google लॉगिन पर जाएँ</a>
@@ -1237,8 +1237,43 @@
         </div>
     </div>
 
-    <!-- ================= UI इंटरैक्शन और साइडबार स्क्रिप्ट ================= -->
+    <!-- ================= GitHub Pages (/Examora-2/) Base Path & UI Script ================= -->
     <script>
+        const EXAMORA_BASE_PATH = "/Examora-2/";
+
+        function getExamoraUrl(relativePath = "") {
+            const cleanPath = String(relativePath || "").replace(/^\/+/, "");
+            const origin = window.location.origin;
+            const pathname = window.location.pathname || "/";
+
+            if (pathname.includes(EXAMORA_BASE_PATH)) {
+                return `${origin}${EXAMORA_BASE_PATH}${cleanPath}`;
+            }
+            if (pathname === "/Examora-2") {
+                return `${origin}/Examora-2/${cleanPath}`;
+            }
+
+            const dir = pathname.endsWith("/")
+                ? pathname
+                : pathname.substring(0, pathname.lastIndexOf("/") + 1);
+            return `${origin}${dir}${cleanPath}`;
+        }
+
+        function redirectToExamora(relativePath = "", useReplace = true) {
+            const targetUrl = getExamoraUrl(relativePath);
+            if (useReplace) {
+                window.location.replace(targetUrl);
+            } else {
+                window.location.href = targetUrl;
+            }
+        }
+
+        // सभी data-examora-link लिंक्स को /Examora-2/ बेस के अनुसार सेट करें
+        document.querySelectorAll("[data-examora-link]").forEach((el) => {
+            const targetPage = el.getAttribute("data-examora-link") || "";
+            el.setAttribute("href", getExamoraUrl(targetPage));
+        });
+
         const homeSidebarDrawer = document.getElementById("homeSidebarDrawer");
         const homeSidebarBackdrop = document.getElementById("homeSidebarBackdrop");
         const openHomeSidebarBtn = document.getElementById("openHomeSidebarBtn");
@@ -1254,17 +1289,9 @@
             if (homeSidebarBackdrop) homeSidebarBackdrop.classList.remove("open");
         }
 
-        if (openHomeSidebarBtn) {
-            openHomeSidebarBtn.addEventListener("click", openHomeSidebar);
-        }
-
-        if (closeHomeSidebarBtn) {
-            closeHomeSidebarBtn.addEventListener("click", closeHomeSidebar);
-        }
-
-        if (homeSidebarBackdrop) {
-            homeSidebarBackdrop.addEventListener("click", closeHomeSidebar);
-        }
+        if (openHomeSidebarBtn) openHomeSidebarBtn.addEventListener("click", openHomeSidebar);
+        if (closeHomeSidebarBtn) closeHomeSidebarBtn.addEventListener("click", closeHomeSidebar);
+        if (homeSidebarBackdrop) homeSidebarBackdrop.addEventListener("click", closeHomeSidebar);
 
         document.querySelectorAll(".drawer-nav-link").forEach((link) => {
             link.addEventListener("click", closeHomeSidebar);
@@ -1289,9 +1316,7 @@
         function scrollToLogin(planName) {
             const loginCard = document.getElementById("login-card");
             const statusBox = document.getElementById("auth-status");
-            if (loginCard) {
-                loginCard.scrollIntoView({ behavior: "smooth" });
-            }
+            if (loginCard) loginCard.scrollIntoView({ behavior: "smooth" });
             if (statusBox) {
                 statusBox.textContent = `"${planName}" चुनने के लिए पहले नीचे दिए गए बटन से Google लॉगिन करें।`;
                 statusBox.className = "status-info";
@@ -1300,13 +1325,14 @@
         }
     </script>
 
-    <!-- ================= Firebase Authentication ES Module (Admin + Student Safe Flow) ================= -->
+    <!-- ================= Firebase Authentication & Approval Redirect Logic ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getAuth,
             GoogleAuthProvider,
             signInWithPopup,
+            onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import {
@@ -1337,99 +1363,132 @@
         const loginBtnText = document.getElementById("loginBtnText");
         const statusBox = document.getElementById("auth-status");
 
-        let isAuthBusy = false;
+        let isRouting = false;
 
-        function setLoginButtonState(busy, text) {
-            isAuthBusy = busy;
+        function setLoginState(busy, label) {
             if (loginBtn) loginBtn.disabled = busy;
-            if (loginBtnText && text) loginBtnText.textContent = text;
+            if (loginBtnText && label) loginBtnText.textContent = label;
         }
 
-        function showAuthStatus(message, type) {
+        function showStatus(msg, type) {
             if (!statusBox) return;
-            statusBox.textContent = message;
+            statusBox.textContent = msg;
             statusBox.className = `status-${type}`;
             statusBox.style.display = "block";
         }
 
-        function mapAuthError(err) {
+        function formatAuthError(err) {
             const code = err && err.code ? err.code : "";
             switch (code) {
                 case "auth/unauthorized-domain":
-                    return "यह डोमेन Firebase Authorized Domains में जुड़ा नहीं है। Firebase Console → Authentication → Settings → Authorized domains में अपना डोमेन जोड़ें।";
+                    return "यह डोमेन Firebase Authorized Domains में जुड़ा नहीं है। Firebase Console → Authentication → Settings → Authorized domains में fireacount21-stack.github.io जोड़ें।";
                 case "auth/popup-blocked":
-                    return "ब्राउज़र ने लॉगिन पॉपअप ब्लॉक कर दिया है। कृपया पॉपअप अनुमति दें और पुनः प्रयास करें।";
+                    return "ब्राउज़र ने लॉगिन पॉपअप ब्लॉक कर दिया है। पॉपअप अनुमति दें और पुनः प्रयास करें।";
                 case "auth/popup-closed-by-user":
                     return "लॉगिन विंडो बंद कर दी गई थी। कृपया पुनः प्रयास करें।";
                 case "auth/network-request-failed":
-                    return "इंटरनेट कनेक्शन में समस्या है या ब्राउज़र एक्सटेंशन Google अनुरोध रोक रहा है।";
+                    return "नेटवर्क कनेक्शन में समस्या है या कोई एक्सटेंशन अनुरोध रोक रहा है।";
                 case "auth/operation-not-allowed":
-                    return "Firebase Authentication में Google Sign-In Provider चालू नहीं है।";
+                    return "Firebase Authentication में Google Sign-In Provider सक्षम नहीं है।";
                 default:
-                    return err && err.message ? `लॉगिन त्रुटि: ${err.message}` : "लॉगिन प्रक्रिया में अज्ञात त्रुटि हुई।";
+                    return err && err.message ? `लॉगिन त्रुटि: ${err.message}` : "लॉगिन में समस्या आई।";
             }
         }
 
-        async function routeAuthenticatedUser(user) {
-            if (!user || !user.uid) {
-                throw new Error("उपयोगकर्ता की जानकारी उपलब्ध नहीं है।");
-            }
+        async function handleUserRouting(user, source = "manual") {
+            if (!user || !user.uid || isRouting) return;
+            isRouting = true;
 
-            const emailLower = (user.email || "").trim().toLowerCase();
-            if (ADMIN_EMAILS.includes(emailLower)) {
-                showAuthStatus("एडमिन खाता सत्यापित हुआ! एडमिन पैनल खुल रहा है...", "info");
-                window.location.replace("admin.html");
-                return;
-            }
+            try {
+                const emailLower = (user.email || "").trim().toLowerCase();
+                if (ADMIN_EMAILS.includes(emailLower)) {
+                    showStatus("एडमिन खाता सत्यापित हुआ! एडमिन पैनल खुल रहा है...", "info");
+                    redirectToExamora("admin.html", true);
+                    return;
+                }
 
-            showAuthStatus("छात्र प्रोफ़ाइल की स्थिति जाँची जा रही है...", "info");
-            const userRef = doc(db, "users", user.uid);
-            const userSnap = await getDoc(userRef);
+                showStatus("छात्र का Approval स्टेटस जाँचा जा रहा है...", "info");
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
 
-            if (!userSnap.exists()) {
-                showAuthStatus("नया छात्र खाता मिला! रजिस्ट्रेशन फॉर्म खुल रहा है...", "info");
-                setTimeout(() => {
-                    window.location.replace("register.html");
-                }, 600);
-                return;
-            }
+                if (!userSnap.exists()) {
+                    showStatus("नया छात्र खाता मिला! रजिस्ट्रेशन फॉर्म खुल रहा है...", "info");
+                    setTimeout(() => {
+                        redirectToExamora("register.html", true);
+                    }, 500);
+                    return;
+                }
 
-            const userData = userSnap.data() || {};
-            const status = String(userData.status || "pending").toLowerCase();
+                const userData = userSnap.data() || {};
+                const status = String(userData.status || "pending").trim().toLowerCase();
 
-            if (status === "approved") {
-                showAuthStatus("अकाउंट अप्रूव्ड है! स्टूडेंट डैशबोर्ड खुल रहा है...", "info");
-                window.location.replace("student.html");
-            } else if (status === "pending") {
-                showAuthStatus(
-                    "आपका रजिस्ट्रेशन अभी School Admin के पास Approval के लिए लंबित (Pending) है। अप्रूवल मिलते ही आप परीक्षा दे सकेंगे।",
-                    "warning"
-                );
-                setLoginButtonState(false, "स्थिति दोबारा जाँचें");
-            } else {
-                showAuthStatus(
-                    "आपका खाता अस्वीकृत या निष्क्रिय कर दिया गया है। कृपया स्कूल एडमिन से संपर्क करें।",
+                if (status === "approved" || status === "active") {
+                    showStatus("आपका खाता Approved है! स्टूडेंट डैशबोर्ड खुल रहा है...", "info");
+                    redirectToExamora("student.html", true);
+                    return;
+                }
+
+                if (status === "pending") {
+                    isRouting = false;
+                    showStatus(
+                        "आपका खाता अभी Pending Approval में है। Admin द्वारा Approve होते ही 'स्थिति दोबारा जाँचें' दबाएं या पेज रिफ्रेश करें।",
+                        "warning"
+                    );
+                    setLoginState(false, "स्थिति दोबारा जाँचें");
+                    return;
+                }
+
+                isRouting = false;
+                showStatus("आपका खाता अस्वीकृत या निष्क्रिय है। कृपया एडमिन से संपर्क करें।", "error");
+                await signOut(auth);
+                setLoginState(false, "Google के साथ लॉगिन करें");
+            } catch (err) {
+                isRouting = false;
+                console.error("Routing Error:", err);
+                showStatus(
+                    source === "auto"
+                        ? "स्टेटस जाँचने में त्रुटि आई। कृपया 'Google के साथ लॉगिन करें' बटन दबाएँ।"
+                        : `डेटा जाँचने में त्रुटि: ${err.message || err}`,
                     "error"
                 );
-                await signOut(auth);
-                setLoginButtonState(false, "Google के साथ लॉगिन करें");
+                setLoginState(false, "Google के साथ लॉगिन करें");
             }
         }
 
+        // Auth State Listener: पेज खुलने या Approved होने के बाद स्थिति जाँचें
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                isRouting = false;
+                setLoginState(false, "Google के साथ लॉगिन करें");
+                return;
+            }
+            setLoginState(true, "स्थिति जाँची जा रही है...");
+            await handleUserRouting(user, "auto");
+        });
+
+        // Login Button Click Listener
         if (loginBtn) {
             loginBtn.addEventListener("click", async () => {
-                if (isAuthBusy) return;
-
+                if (isRouting) return;
                 try {
-                    setLoginButtonState(true, "Google से जुड़ रहा है...");
+                    setLoginState(true, "Google से जुड़ रहा है...");
                     if (statusBox) statusBox.style.display = "none";
 
-                    const cred = await signInWithPopup(auth, provider);
-                    await routeAuthenticatedUser(cred.user);
+                    // यदि यूज़र पहले से Google Auth से साइन-इन है (जैसे Pending के बाद Approve हुआ हो),
+                    // तो सीधे Firestore स्टेटस दोबारा जाँचें; वरना पॉपअप खोलें
+                    const currentUser = auth.currentUser;
+                    if (currentUser) {
+                        await handleUserRouting(currentUser, "manual");
+                        return;
+                    }
+
+                    const result = await signInWithPopup(auth, provider);
+                    await handleUserRouting(result.user, "manual");
                 } catch (err) {
-                    console.error("EXAMORA Login Error:", err);
-                    showAuthStatus(mapAuthError(err), "error");
-                    setLoginButtonState(false, "Google के साथ लॉगिन करें");
+                    isRouting = false;
+                    console.error("Login Error:", err);
+                    showStatus(formatAuthError(err), "error");
+                    setLoginState(false, "Google के साथ लॉगिन करें");
                 }
             });
         }
