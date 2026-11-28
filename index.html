@@ -3,136 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXAMORA – स्टूडेंट डैशबोर्ड</title>
+    <title>EXAMORA – स्मार्ट ऑनलाइन परीक्षा एवं लर्निंग प्लेटफॉर्म</title>
 
-    <!-- Google Fonts: Hindi + English -->
+    <!-- सुंदर हिंदी और आधुनिक अंग्रेजी फ़ॉन्ट्स -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        /* ================= डिज़ाइन वेरिएबल्स (सॉफ्ट और प्रीमियम थीम - No Pure Black) ================= */
         :root {
-            --bg-app: #f1f5fb;
-            --bg-card: #ffffff;
-            --bg-soft: #eef4ff;
-            --sidebar-bg: #152038;
+            --bg-main: #f3f6fc;
+            --bg-surface: #ffffff;
+            --bg-soft-blue: #eef4ff;
+            --navy-deep: #131c31;
+            --navy-medium: #283552;
+            --sidebar-bg: #162038;
             --sidebar-hover: #223254;
             --royal-blue: #2563eb;
+            --royal-light: #3b82f6;
             --violet-accent: #7c3aed;
-            --text-dark: #131c31;
-            --text-muted: #55657d;
+            --violet-glow: rgba(124, 58, 237, 0.35);
+            --blue-glow: rgba(37, 99, 235, 0.4);
+            --text-primary: #131c31;
+            --text-secondary: #4b5563;
             --border-subtle: #e2e8f0;
             --success: #10b981;
             --warning: #f59e0b;
-            --danger: #ef4444;
-            --blue-glow: rgba(37, 99, 235, 0.36);
-            --violet-glow: rgba(124, 58, 237, 0.3);
+            --error: #ef4444;
             --radius-md: 14px;
-            --radius-lg: 20px;
-            --shadow-card: 0 12px 30px -8px rgba(19, 28, 49, 0.08);
-            --shadow-float: 0 18px 40px -10px rgba(37, 99, 235, 0.16);
+            --radius-lg: 22px;
+            --shadow-card: 0 12px 32px -8px rgba(19, 28, 49, 0.08);
+            --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.16);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-app);
-            color: var(--text-dark);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
             line-height: 1.65;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         h1, h2, h3, h4, .brand-font {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            letter-spacing: -0.01em;
         }
 
-        /* ================= सुंदर ऐप लोडिंग पॉपअप ================= */
-        #appLoadingPopup {
-            position: fixed;
-            inset: 0;
-            background: rgba(19, 28, 49, 0.45);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 4000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 22px;
         }
 
-        #appLoadingPopup.show {
-            display: flex;
-            animation: fadePopup 0.2s ease;
-        }
-
-        @keyframes fadePopup {
-            from { opacity: 0; transform: scale(0.96); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .loading-popup-card {
-            background: #ffffff;
-            border-radius: 24px;
-            padding: 28px 32px;
-            max-width: 340px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 25px 60px rgba(19, 28, 49, 0.25);
-            border: 1px solid #ffffff;
-        }
-
-        .loader-ring {
-            width: 52px;
-            height: 52px;
-            margin: 0 auto 14px;
-            border-radius: 50%;
-            border: 4px solid #e2e8f0;
-            border-top-color: var(--royal-blue);
-            border-right-color: var(--violet-accent);
-            animation: spinRing 0.85s linear infinite;
-        }
-
-        @keyframes spinRing {
-            to { transform: rotate(360deg); }
-        }
-
-        .loading-popup-title {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 4px;
-        }
-
-        .loading-popup-sub {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        /* ================= चमकने वाले बटन ================= */
+        /* ================= चमकने वाले क्लिकेबल बटन्स (Glowing & Shimmer Buttons) ================= */
         .glow-btn {
             position: relative;
             overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
+            gap: 10px;
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--violet-accent) 100%);
             color: #ffffff;
             border: none;
-            padding: 11px 20px;
             border-radius: 12px;
             font-family: inherit;
-            font-size: 14.5px;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
-            box-shadow: 0 6px 18px var(--blue-glow), 0 0 10px var(--violet-glow);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 20px var(--blue-glow), 0 0 12px var(--violet-glow);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
         }
 
         .glow-btn::before {
@@ -140,22 +89,31 @@
             position: absolute;
             top: 0;
             left: -100%;
-            width: 55%;
+            width: 60%;
             height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.45) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
             transform: skewX(-25deg);
-            animation: shineSweep 3.5s infinite;
+            animation: buttonShine 3.5s infinite;
         }
 
-        @keyframes shineSweep {
+        @keyframes buttonShine {
             0% { left: -100%; }
             35% { left: 160%; }
             100% { left: 160%; }
         }
 
         .glow-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(37, 99, 235, 0.55), 0 0 18px rgba(124, 58, 237, 0.45);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.55), 0 0 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .glow-btn:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
         }
 
         .glow-btn:disabled {
@@ -168,182 +126,183 @@
             display: none;
         }
 
-        .btn-success {
-            background: linear-gradient(135deg, #059669, #10b981);
-            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.35);
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, #dc2626, #ef4444);
-            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.35);
-        }
-
-        .btn-sm {
-            padding: 8px 14px;
-            font-size: 13px;
-            border-radius: 10px;
-        }
-
-        /* ================= हेडर ================= */
-        .app-header {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(14px);
-            height: 72px;
-            padding: 0 22px;
-            display: flex;
+        .glow-btn-outline {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border-subtle);
+            justify-content: center;
+            gap: 8px;
+            background: var(--bg-surface);
+            color: var(--royal-blue);
+            border: 2px solid rgba(37, 99, 235, 0.35);
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        .glow-btn-outline:hover {
+            background: var(--bg-soft-blue);
+            border-color: var(--royal-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+        }
+
+        /* ================= नेविगेशन बार ================= */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
             position: sticky;
             top: 0;
-            z-index: 900;
+            z-index: 1000;
         }
 
-        .header-left {
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .header-left-group {
             display: flex;
             align-items: center;
             gap: 14px;
         }
 
-        .drawer-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+        .sidebar-open-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
             background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
             color: #ffffff;
             border: none;
-            font-size: 21px;
-            display: flex;
+            font-size: 20px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 5px 15px var(--blue-glow);
+            box-shadow: 0 4px 14px var(--blue-glow);
+            transition: transform 0.2s ease;
+        }
+
+        .sidebar-open-btn:hover {
+            transform: scale(1.05);
         }
 
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             text-decoration: none;
         }
 
         .logo-badge {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
+            width: 44px;
+            height: 44px;
             background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
             color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 800;
-            font-size: 20px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .brand-text {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 22px;
             font-weight: 800;
-            color: var(--text-dark);
+            font-size: 23px;
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
         }
 
-        .brand-text span {
+        .brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--navy-deep);
+        }
+
+        .brand-name span {
+            background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-menu a:not(.glow-btn) {
+            text-decoration: none;
+            color: var(--navy-medium);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:not(.glow-btn):hover {
             color: var(--royal-blue);
         }
 
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .header-student-chip {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--bg-soft);
-            padding: 5px 12px 5px 6px;
-            border-radius: 50px;
-            border: 1px solid #dbeafe;
-            cursor: pointer;
-        }
-
-        .avatar-circle {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
-            color: #ffffff;
-            font-weight: 800;
+        .nav-cta {
+            padding: 10px 22px;
             font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
         }
 
-        .avatar-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .header-student-name {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        /* ================= बायाँ साइडबार (UL Navigation) ================= */
-        .drawer-backdrop {
+        /* ================= साइडबार ड्रॉअर ================= */
+        .home-sidebar-backdrop {
             position: fixed;
             inset: 0;
             background: rgba(19, 28, 49, 0.5);
             backdrop-filter: blur(3px);
-            z-index: 1000;
+            z-index: 1400;
             display: none;
         }
 
-        .drawer-backdrop.active {
+        .home-sidebar-backdrop.open {
             display: block;
         }
 
-        .app-sidebar {
+        .home-sidebar-drawer {
             position: fixed;
             top: 0;
-            left: -290px;
-            width: 280px;
+            left: -300px;
+            width: 285px;
             height: 100vh;
             background: var(--sidebar-bg);
-            color: #ffffff;
-            z-index: 1050;
+            color: #f8fafc;
+            z-index: 1500;
             display: flex;
             flex-direction: column;
             transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 10px 0 35px rgba(19, 28, 49, 0.25);
+            box-shadow: 10px 0 35px rgba(19, 28, 49, 0.28);
         }
 
-        .app-sidebar.open {
+        .home-sidebar-drawer.open {
             left: 0;
         }
 
-        .sidebar-top {
+        .home-sidebar-header {
             padding: 20px 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .sidebar-top h3 {
+        .home-sidebar-header h3 {
             font-size: 19px;
             font-weight: 800;
+            color: #ffffff;
         }
 
-        .close-drawer-btn {
-            background: rgba(255, 255, 255, 0.12);
+        .home-sidebar-close {
+            background: rgba(255, 255, 255, 0.14);
             color: #ffffff;
             border: none;
             width: 34px;
@@ -353,614 +312,1006 @@
             cursor: pointer;
         }
 
-        .sidebar-nav-wrap {
+        .home-sidebar-list {
+            list-style: none;
             padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
             flex: 1;
             overflow-y: auto;
         }
 
-        .nav-ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .nav-item-btn {
-            width: 100%;
+        .home-sidebar-list a {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             padding: 12px 15px;
-            border-radius: 12px;
-            background: transparent;
-            border: none;
-            color: #cbd5e1;
-            font-family: inherit;
-            font-size: 14.5px;
+            border-radius: 11px;
+            color: #e2e8f0;
+            text-decoration: none;
             font-weight: 600;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            font-size: 14.5px;
+            transition: background 0.2s, transform 0.2s;
         }
 
-        .nav-item-btn:hover {
+        .home-sidebar-list a:hover {
             background: var(--sidebar-hover);
             color: #ffffff;
             transform: translateX(4px);
         }
 
-        .nav-item-btn.active {
+        .home-sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* ================= हीरो सेक्शन और लॉगिन कार्ड ================= */
+        .hero-wrapper {
+            padding: 64px 0 72px;
+            background:
+                radial-gradient(circle at 12% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 88% 75%, rgba(124, 58, 237, 0.1) 0%, transparent 45%),
+                linear-gradient(180deg, #eef4ff 0%, var(--bg-main) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: var(--violet-accent);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .hero-text h1 {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.24;
+            color: var(--navy-deep);
+            margin-bottom: 18px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn-primary {
+            padding: 14px 28px;
+            font-size: 16px;
+        }
+
+        .hero-btn-secondary {
+            padding: 14px 26px;
+            font-size: 16px;
+        }
+
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .trust-chip {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--navy-medium);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* लॉगिन कार्ड */
+        .auth-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 38px 32px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            position: relative;
+        }
+
+        .auth-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--royal-blue), var(--violet-accent));
+            border-radius: 0 0 6px 6px;
+        }
+
+        .auth-card h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .auth-card .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .google-login-btn {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+        }
+
+        .google-icon-box {
+            background: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        #auth-status {
+            margin-top: 16px;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status-info {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .status-warning {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .status-error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .student-notes {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .student-notes h4 {
+            font-size: 14.5px;
+            color: var(--navy-deep);
+            margin-bottom: 10px;
+        }
+
+        .student-notes ul {
+            list-style: none;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .student-notes ul li {
+            margin-bottom: 7px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .student-notes ul li::before {
+            content: "✦";
+            color: var(--royal-blue);
+            font-size: 12px;
+            position: absolute;
+            left: 0;
+            top: 1px;
+        }
+
+        /* ================= सामान्य सेक्शन हेडिंग ================= */
+        section {
+            padding: 72px 0;
+        }
+
+        .section-title-wrap {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 48px;
+        }
+
+        .section-title-wrap h2 {
+            font-size: 31px;
+            font-weight: 800;
+            color: var(--navy-deep);
+            margin-bottom: 12px;
+        }
+
+        .section-title-wrap p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* ================= सब्सक्रिप्शन / परीक्षा प्लान्स सेक्शन ================= */
+        .plans-section {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            background: #ffffff;
+        }
+
+        .plan-card.popular {
+            background: #ffffff;
+            border: 2px solid var(--royal-blue);
+            box-shadow: 0 18px 40px -10px rgba(37, 99, 235, 0.18);
+        }
+
+        .popular-ribbon {
+            position: absolute;
+            top: -14px;
+            right: 24px;
             background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
             color: #ffffff;
-            box-shadow: 0 6px 16px var(--blue-glow);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px var(--blue-glow);
         }
 
-        .sidebar-bottom {
-            padding: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 6px;
         }
 
-        /* ================= मुख्य कंटेंट ================= */
-        .app-main {
-            max-width: 1260px;
-            margin: 0 auto;
-            padding: 26px 20px 64px;
+        .plan-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
         }
 
-        /* Pending Approval बैनर */
-        #pendingNoticeCard {
-            display: none;
-            background: #fffbeb;
-            border: 1.5px solid #fcd34d;
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            margin-bottom: 24px;
-            color: #92400e;
+        .plan-price {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--navy-deep);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
         }
 
-        .tab-view {
-            display: none;
-            animation: viewFade 0.25s ease;
+        .plan-price span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
         }
 
-        .tab-view.active {
-            display: block;
+        .plan-features {
+            list-style: none;
+            margin-bottom: 28px;
         }
 
-        @keyframes viewFade {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+        .plan-features li {
+            font-size: 14.5px;
+            color: var(--navy-medium);
+            margin-bottom: 11px;
+            padding-left: 24px;
+            position: relative;
         }
 
-        .welcome-banner {
-            background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #7c3aed 100%);
+        .plan-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 800;
+            position: absolute;
+            left: 0;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 13px 18px;
+            font-size: 15px;
+        }
+
+        /* ================= कार्यप्रणाली (How It Works) ================= */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .step-box {
+            background: var(--bg-surface);
+            padding: 28px 22px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease;
+        }
+
+        .step-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--royal-light);
+        }
+
+        .step-badge {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--royal-blue), var(--violet-accent));
+            color: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 17px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px var(--blue-glow);
+        }
+
+        .step-box h3 {
+            font-size: 18px;
+            color: var(--navy-deep);
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* ================= प्रमुख विशेषताएँ (Features Grid) ================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-item {
+            background: var(--bg-surface);
+            padding: 30px 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            transition: all 0.25s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-num {
+            display: inline-block;
+            background: var(--bg-soft-blue);
+            color: var(--royal-blue);
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .feature-item h3 {
+            font-size: 18.5px;
+            color: var(--navy-deep);
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+        }
+
+        /* ================= सहायता बैनर ================= */
+        .support-banner {
+            background: linear-gradient(135deg, #1e293b 0%, #1e3a8a 60%, #4c1d95 100%);
             color: #ffffff;
             border-radius: var(--radius-lg);
-            padding: 28px 30px;
-            margin-bottom: 24px;
-            box-shadow: var(--shadow-float);
+            padding: 44px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 28px;
+            box-shadow: 0 20px 40px -12px rgba(30, 58, 138, 0.35);
+        }
+
+        .support-info h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .support-info p {
+            color: #e2e8f0;
+            font-size: 15.5px;
+            max-width: 580px;
+        }
+
+        .support-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 20px 26px;
+            border-radius: var(--radius-md);
+        }
+
+        .support-card p {
+            font-size: 14.5px;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        /* ================= फुटर ================= */
+        footer {
+            background-color: #172033;
+            color: #cbd5e1;
+            padding: 44px 0 28px;
+        }
+
+        .footer-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .welcome-banner h1 {
-            font-size: 25px;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .welcome-meta {
+        .footer-btns {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        .meta-pill {
-            background: rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(6px);
-            padding: 5px 13px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-bottom: 26px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            padding: 20px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--royal-blue), var(--violet-accent));
-        }
-
-        .stat-title {
-            font-size: 13.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        .stat-num {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--text-dark);
-        }
-
-        .section-heading {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 18px;
-        }
-
-        .card-panel {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-            margin-bottom: 24px;
-        }
-
-        .exams-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .exam-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            padding: 22px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .exam-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-float);
-        }
-
-        .exam-badge {
-            display: inline-block;
-            padding: 4px 11px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .badge-available { background: #d1fae5; color: #065f46; }
-        .badge-upcoming { background: #e0e7ff; color: #3730a3; }
-        .badge-completed { background: #f1f5f9; color: #475569; }
-        .badge-cancelled { background: #fee2e2; color: #991b1b; }
-
-        .exam-title {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
-
-        .exam-meta-list {
-            list-style: none;
-            font-size: 13.5px;
-            color: var(--text-muted);
-            margin: 12px 0 18px;
-        }
-
-        .exam-meta-list li {
-            margin-bottom: 5px;
-        }
-
-        .notif-ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .notif-li {
-            background: var(--bg-soft);
-            border: 1px solid #dbeafe;
-            border-left: 4px solid var(--royal-blue);
-            padding: 14px 18px;
-            border-radius: 12px;
-        }
-
-        .notif-li h4 {
-            font-size: 15px;
-            color: var(--text-dark);
-            margin-bottom: 4px;
-        }
-
-        .notif-li p {
-            font-size: 13.5px;
-            color: var(--text-muted);
-        }
-
-        .filter-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
             gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link-btn {
+            padding: 8px 16px;
+            font-size: 13.5px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .footer-link-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 22px;
+            font-size: 13.5px;
+            color: #94a3b8;
+        }
+
+        /* ================= मॉडल्स (Privacy & Terms) ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(19, 28, 49, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            max-width: 620px;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(19, 28, 49, 0.25);
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 14px;
             margin-bottom: 18px;
         }
 
-        select {
-            padding: 10px 13px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-subtle);
-            background: #f8fafc;
-            font-family: inherit;
-            font-size: 14px;
-            color: var(--text-dark);
+        .modal-top h3 {
+            font-size: 20px;
+            color: var(--navy-deep);
         }
 
-        .table-wrap {
-            overflow-x: auto;
+        .modal-close-btn {
+            padding: 6px 14px;
+            font-size: 16px;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
+        .modal-text p {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
         }
 
-        th {
-            background: #f1f5f9;
-            padding: 12px 14px;
-            text-align: left;
-            font-weight: 700;
-            border-bottom: 2px solid var(--border-subtle);
-        }
-
-        td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .profile-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
-        .profile-item {
-            background: var(--bg-soft);
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .profile-item span {
-            display: block;
-            font-size: 12.5px;
-            color: var(--text-muted);
-            margin-bottom: 3px;
-        }
-
-        .profile-item strong {
-            font-size: 15px;
-            color: var(--text-dark);
-        }
-
+        /* ================= मोबाइल रिस्पॉन्सिव ================= */
         @media (max-width: 992px) {
-            .stats-grid, .exams-grid { grid-template-columns: repeat(2, 1fr); }
-            .filter-row { grid-template-columns: repeat(2, 1fr); }
+            .hero-grid, .plans-grid {
+                grid-template-columns: 1fr;
+            }
+            .steps-grid, .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 640px) {
-            .stats-grid, .exams-grid, .filter-row, .profile-grid { grid-template-columns: 1fr; }
-            .header-student-name { display: none; }
-            .welcome-banner h1 { font-size: 21px; }
+            .nav-menu a:not(.glow-btn) {
+                display: none;
+            }
+            .hero-text h1 {
+                font-size: 30px;
+            }
+            .steps-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .auth-card {
+                padding: 28px 20px;
+            }
+            .support-banner {
+                padding: 30px 22px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- सुंदर लोडिंग पॉपअप -->
-    <div id="appLoadingPopup" class="show">
-        <div class="loading-popup-card">
-            <div class="loader-ring"></div>
-            <div id="loadingPopupTitle" class="loading-popup-title">EXAMORA लोड हो रहा है...</div>
-            <div id="loadingPopupSub" class="loading-popup-sub">आपका डैशबोर्ड तैयार किया जा रहा है</div>
-        </div>
-    </div>
-
-    <!-- टॉप हेडर -->
-    <header class="app-header">
-        <div class="header-left">
-            <button id="openDrawerBtn" type="button" class="drawer-btn" title="मेनू खोलें">☰</button>
-            <a href="student.html" class="brand-logo">
-                <div class="logo-badge">E</div>
-                <div class="brand-text">EXAM<span>ORA</span></div>
-            </a>
-        </div>
-
-        <div class="header-right">
-            <div class="header-student-chip" onclick="openTab('profile')">
-                <div class="avatar-circle" id="topAvatarBox">S</div>
-                <span id="topStudentName" class="header-student-name">छात्र</span>
+    <!-- ================= नेविगेशन बार ================= -->
+    <header>
+        <div class="container navbar">
+            <div class="header-left-group">
+                <button type="button" id="openHomeSidebarBtn" class="sidebar-open-btn" title="मेनू खोलें" aria-label="मेनू खोलें">☰</button>
+                <a href="index.html" class="brand-logo">
+                    <div class="logo-badge">E</div>
+                    <div class="brand-name">EXAM<span>ORA</span></div>
+                </a>
             </div>
-            <button type="button" onclick="openTab('exams')" class="glow-btn btn-sm">परीक्षाएँ</button>
+            <nav class="nav-menu">
+                <a href="#plans">सब्सक्रिप्शन प्लान्स</a>
+                <a href="#how-it-works">प्रक्रिया</a>
+                <a href="#features">विशेषताएँ</a>
+                <a href="#support">सहायता</a>
+                <a href="#login-card" class="glow-btn nav-cta">छात्र लॉगिन</a>
+            </nav>
         </div>
     </header>
 
-    <!-- बायाँ साइडबार (UL Navigation) -->
-    <div id="drawerBackdrop" class="drawer-backdrop"></div>
-    <aside id="appSidebar" class="app-sidebar">
-        <div class="sidebar-top">
-            <h3>स्टूडेंट मेनू</h3>
-            <button id="closeDrawerBtn" type="button" class="close-drawer-btn">&times;</button>
+    <!-- ================= स्लाइड-आउट साइडबार ड्रॉअर ================= -->
+    <div id="homeSidebarBackdrop" class="home-sidebar-backdrop"></div>
+    <aside id="homeSidebarDrawer" class="home-sidebar-drawer" aria-label="त्वरित नेविगेशन">
+        <div class="home-sidebar-header">
+            <h3>EXAMORA मेनू</h3>
+            <button type="button" id="closeHomeSidebarBtn" class="home-sidebar-close" aria-label="मेनू बंद करें">&times;</button>
         </div>
-        <nav class="sidebar-nav-wrap">
-            <ul class="nav-ul">
-                <li><button type="button" class="nav-item-btn active" data-tab="dashboard" onclick="openTab('dashboard')">🏠 Dashboard</button></li>
-                <li><button type="button" class="nav-item-btn" data-tab="exams" onclick="openTab('exams')">📝 Available Exams</button></li>
-                <li><button type="button" class="nav-item-btn" data-tab="upcoming" onclick="openTab('upcoming')">⏰ Upcoming Exams</button></li>
-                <li><button type="button" class="nav-item-btn" data-tab="results" onclick="openTab('results')">📊 My Results</button></li>
-                <li><button type="button" class="nav-item-btn" data-tab="leaderboard" onclick="openTab('leaderboard')">🏆 Leaderboard</button></li>
-                <li><button type="button" class="nav-item-btn" data-tab="history" onclick="openTab('history')">📜 Exam History</button></li>
-                <li><button type="button" class="nav-item-btn" data-tab="notifications" onclick="openTab('notifications')">🔔 Notifications</button></li>
-                <li><button type="button" class="nav-item-btn" data-tab="profile" onclick="openTab('profile')">👤 My Profile</button></li>
-            </ul>
-        </nav>
-        <div class="sidebar-bottom">
-            <button id="studentLogoutBtn" type="button" class="glow-btn btn-danger" style="width:100%;">🚪 Logout</button>
+        <ul class="home-sidebar-list">
+            <li><a href="#login-card" class="drawer-nav-link">🔐 छात्र लॉगिन</a></li>
+            <li><a href="#plans" class="drawer-nav-link">💎 सब्सक्रिप्शन प्लान्स</a></li>
+            <li><a href="#how-it-works" class="drawer-nav-link">⚡ कैसे काम करता है</a></li>
+            <li><a href="#features" class="drawer-nav-link">✨ प्रमुख विशेषताएँ</a></li>
+            <li><a href="#support" class="drawer-nav-link">🎧 सहायता एवं संपर्क</a></li>
+            <li><a href="register.html" class="drawer-nav-link">📝 छात्र रजिस्ट्रेशन</a></li>
+            <li><a href="student.html" class="drawer-nav-link">🎓 स्टूडेंट डैशबोर्ड</a></li>
+        </ul>
+        <div class="home-sidebar-footer">
+            <a href="#login-card" class="glow-btn drawer-nav-link" style="width:100%;padding:11px;">Google लॉगिन पर जाएँ</a>
         </div>
     </aside>
 
-    <!-- मुख्य कंटेंट -->
-    <main class="app-main">
-        <!-- Pending Approval सूचना कार्ड -->
-        <div id="pendingNoticeCard">
-            <h3>⏳ खाता अभी Pending Approval स्थिति में है</h3>
-            <p style="margin-top:6px;font-size:14.5px;">आपका रजिस्ट्रेशन सफलतापूर्वक दर्ज हो चुका है। स्कूल एडमिन द्वारा Approval मिलने के बाद आप परीक्षा दे सकेंगे।</p>
+    <!-- ================= हीरो एवं स्टूडेंट लॉगिन सेक्शन ================= -->
+    <section class="hero-wrapper">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="pill-tag">
+                    <span class="pulse-dot"></span>
+                    आधुनिक एवं सुरक्षित ऑनलाइन परीक्षा पोर्टल
+                </div>
+                <h1><span>EXAMORA</span> के साथ अपनी परीक्षा और तैयारी को दें नई रफ़्तार</h1>
+                <p>
+                    अपने स्कूल और कक्षा के अनुसार लाइव ऑनलाइन परीक्षाएँ दें, रीयल-टाइम रैंक देखें और बिना किसी पासवर्ड के झंझट के सीधे अपने Google अकाउंट से जुड़ें।
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#login-card" class="glow-btn hero-btn-primary">अभी परीक्षा शुरू करें</a>
+                    <a href="#plans" class="glow-btn-outline hero-btn-secondary">प्लान्स और सुविधाएँ देखें</a>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="trust-chip">✓ 100% मोबाइल रिस्पॉन्सिव</div>
+                    <div class="trust-chip">✓ ऑटो-सेव और टाइमर सुरक्षा</div>
+                    <div class="trust-chip">✓ सटीक लीडरबोर्ड</div>
+                </div>
+            </div>
+
+            <div class="auth-card" id="login-card">
+                <h2>छात्र पोर्टल लॉगिन</h2>
+                <p class="subtitle">अपने डैशबोर्ड और परीक्षाओं तक पहुँचने के लिए Google से साइन-इन करें</p>
+
+                <button type="button" id="googleLoginBtn" class="glow-btn google-login-btn">
+                    <span class="google-icon-box">
+                        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                        </svg>
+                    </span>
+                    <span id="loginBtnText">Google के साथ लॉगिन करें</span>
+                </button>
+
+                <div id="auth-status"></div>
+
+                <div class="student-notes">
+                    <h4>छात्रों के लिए आवश्यक जानकारी:</h4>
+                    <ul>
+                        <li>यह पोर्टल आपका कोई भी पासवर्ड सेव नहीं करता है।</li>
+                        <li>पहली बार लॉगिन करने पर <strong>रजिस्ट्रेशन फॉर्म</strong> खुलेगा।</li>
+                        <li>स्कूल एडमिन द्वारा <strong>Approval</strong> मिलने पर ही परीक्षा खुलेगी।</li>
+                        <li>सही स्कूल और कक्षा चुनें, अप्रूवल के बाद इसे बदला नहीं जा सकेगा।</li>
+                    </ul>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- 1. DASHBOARD -->
-        <section id="tab-dashboard" class="tab-view active">
-            <div class="welcome-banner">
-                <div>
-                    <h1 id="welcomeHeading">स्वागत है, छात्र!</h1>
-                    <p style="opacity:0.92;font-size:14.5px;">EXAMORA स्टूडेंट डैशबोर्ड में आपका हार्दिक स्वागत है।</p>
-                    <div class="welcome-meta">
-                        <span class="meta-pill" id="metaSchool">स्कूल: -</span>
-                        <span class="meta-pill" id="metaClass">कक्षा: -</span>
-                        <span class="meta-pill" id="metaSection">सेक्शन: -</span>
-                        <span class="meta-pill" id="metaRoll">रोल नं.: -</span>
+    <!-- ================= सब्सक्रिप्शन / परीक्षा प्लान्स सेक्शन ================= -->
+    <section id="plans" class="plans-section">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>छात्र सब्सक्रिप्शन एवं परीक्षा प्लान्स</h2>
+                <p>अपने स्कूल और पढ़ाई की ज़रूरत के अनुसार सही प्लान चुनें</p>
+            </div>
+
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div>
+                        <div class="plan-name">स्कूल बेसिक एक्सेस</div>
+                        <div class="plan-desc">पंजीकृत स्कूल के छात्रों के लिए नियमित कक्षा परीक्षाएँ</div>
+                        <div class="plan-price">₹0 <span>/ स्कूल द्वारा प्रायोजित</span></div>
+                        <ul class="plan-features">
+                            <li>स्कूल द्वारा निर्धारित सभी साप्ताहिक परीक्षाएँ</li>
+                            <li>रीयल-टाइम काउंटडाउन टाइमर</li>
+                            <li>परीक्षा के 30 मिनट बाद रिज़ल्ट कार्ड</li>
+                            <li>क्लास-वाइज लीडरबोर्ड रैंक</li>
+                        </ul>
                     </div>
+                    <button type="button" onclick="scrollToLogin('स्कूल बेसिक एक्सेस')" class="glow-btn-outline plan-btn">अभी जुड़ें</button>
                 </div>
-                <button type="button" onclick="openTab('exams')" class="glow-btn" style="background:#ffffff;color:#1d4ed8;">🚀 उपलब्ध परीक्षा देखें</button>
-            </div>
 
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-title">कुल परीक्षाएँ</div>
-                    <div id="statTotalExams" class="stat-num">0</div>
+                <div class="plan-card popular">
+                    <div class="popular-ribbon">सबसे लोकप्रिय</div>
+                    <div>
+                        <div class="plan-name">EXAMORA प्रो स्कॉलर</div>
+                        <div class="plan-desc">संपूर्ण प्रैक्टिस टेस्ट सीरीज़ और विस्तृत विश्लेषण के लिए</div>
+                        <div class="plan-price">₹199 <span>/ प्रति सत्र</span></div>
+                        <ul class="plan-features">
+                            <li>स्कूल परीक्षाओं के साथ अनलिमिटेड मॉक टेस्ट</li>
+                            <li>हर प्रश्न का विस्तृत उत्तर और व्याख्या</li>
+                            <li>अखिल भारतीय इंटर-स्कूल लीडरबोर्ड</li>
+                            <li>परफॉर्मेंस रिपोर्ट और कमज़ोर विषयों की पहचान</li>
+                            <li>प्राथमिकता तकनीकी सहायता</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="scrollToLogin('EXAMORA प्रो स्कॉलर')" class="glow-btn plan-btn">प्रो प्लान चुनें</button>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-title">आगामी परीक्षाएँ</div>
-                    <div id="statUpcomingExams" class="stat-num" style="color:var(--violet-accent);">0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-title">उपलब्ध परीक्षाएँ</div>
-                    <div id="statAvailableExams" class="stat-num" style="color:var(--success);">0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-title">पूर्ण परीक्षाएँ</div>
-                    <div id="statCompletedExams" class="stat-num" style="color:var(--royal-blue);">0</div>
-                </div>
-            </div>
 
-            <div class="card-panel">
-                <h3 class="section-heading" style="font-size:18px;margin-bottom:12px;">ताज़ा नोटिफिकेशन</h3>
-                <ul id="dashboardNotifList" class="notif-ul">
-                    <li class="notif-li"><p>सूचनाएँ लोड हो रही हैं...</p></li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- 2. AVAILABLE EXAMS -->
-        <section id="tab-exams" class="tab-view">
-            <h2 class="section-heading">उपलब्ध परीक्षाएँ</h2>
-            <div id="availableExamsGrid" class="exams-grid"></div>
-        </section>
-
-        <!-- 3. UPCOMING EXAMS -->
-        <section id="tab-upcoming" class="tab-view">
-            <h2 class="section-heading">आगामी परीक्षाएँ</h2>
-            <div id="upcomingExamsGrid" class="exams-grid"></div>
-        </section>
-
-        <!-- 4. MY RESULTS -->
-        <section id="tab-results" class="tab-view">
-            <h2 class="section-heading">मेरे परिणाम</h2>
-            <div class="card-panel">
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>परीक्षा का नाम</th>
-                                <th>विषय</th>
-                                <th>प्राप्तांक</th>
-                                <th>प्रतिशत</th>
-                                <th>स्थिति</th>
-                                <th>विवरण</th>
-                            </tr>
-                        </thead>
-                        <tbody id="myResultsBody">
-                            <tr><td colspan="6" style="text-align:center;">परिणाम लोड हो रहे हैं...</td></tr>
-                        </tbody>
-                    </table>
+                <div class="plan-card">
+                    <div>
+                        <div class="plan-name">स्कूल एवं कोचिंग बैच</div>
+                        <div class="plan-desc">पूरे स्कूल या संस्थान के सभी छात्रों के प्रबंधन हेतु</div>
+                        <div class="plan-price">कस्टम <span>/ प्रति विद्यालय</span></div>
+                        <ul class="plan-features">
+                            <li>डेडिकेटेड एडमिन कंट्रोल पैनल</li>
+                            <li>सभी कक्षाओं और सेक्शन का प्रबंधन</li>
+                            <li>कस्टम परीक्षा शेड्यूल और रिज़ल्ट कंट्रोल</li>
+                            <li>ऑटोमैटिक मेरिट लिस्ट जनरेशन</li>
+                        </ul>
+                    </div>
+                    <a href="#support" class="glow-btn-outline plan-btn">संपर्क करें</a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 5. LEADERBOARD -->
-        <section id="tab-leaderboard" class="tab-view">
-            <h2 class="section-heading">लीडरबोर्ड</h2>
-            <div class="card-panel">
-                <div class="filter-row">
-                    <select id="lbExamFilter" onchange="renderLeaderboard()">
-                        <option value="ALL">सभी परीक्षाएँ</option>
-                    </select>
-                    <select id="lbSchoolFilter" onchange="renderLeaderboard()">
-                        <option value="ALL">सभी स्कूल</option>
-                    </select>
-                    <select id="lbClassFilter" onchange="renderLeaderboard()">
-                        <option value="ALL">सभी कक्षाएँ</option>
-                    </select>
-                    <select id="lbSubjectFilter" onchange="renderLeaderboard()">
-                        <option value="ALL">सभी विषय</option>
-                    </select>
+    <!-- ================= कार्यप्रणाली (How It Works) ================= -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>EXAMORA कैसे काम करता है?</h2>
+                <p>केवल 4 सरल चरणों में अपनी ऑनलाइन परीक्षा पूरी करें</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-box">
+                    <div class="step-badge">1</div>
+                    <h3>Google लॉगिन</h3>
+                    <p>अपने सक्रिय Gmail अकाउंट से एक क्लिक में सुरक्षित प्रवेश करें।</p>
                 </div>
-
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>रैंक</th>
-                                <th>छात्र का नाम</th>
-                                <th>स्कूल</th>
-                                <th>कक्षा</th>
-                                <th>प्राप्तांक</th>
-                                <th>प्रतिशत</th>
-                            </tr>
-                        </thead>
-                        <tbody id="leaderboardBody">
-                            <tr><td colspan="6" style="text-align:center;">लीडरबोर्ड लोड हो रहा है...</td></tr>
-                        </tbody>
-                    </table>
+                <div class="step-box">
+                    <div class="step-badge">2</div>
+                    <h3>रजिस्ट्रेशन फॉर्म</h3>
+                    <p>अपना नाम, पिता का नाम, स्कूल, कक्षा और रोल नंबर दर्ज करें।</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-badge">3</div>
+                    <h3>एडमिन सत्यापन</h3>
+                    <p>स्कूल एडमिन द्वारा अप्रूवल मिलते ही आपका डैशबोर्ड सक्रिय हो जाएगा।</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-badge">4</div>
+                    <h3>परीक्षा और परिणाम</h3>
+                    <p>निर्धारित समय पर परीक्षा दें और 30 मिनट बाद अपना स्कोरकार्ड देखें।</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 6. EXAM HISTORY -->
-        <section id="tab-history" class="tab-view">
-            <h2 class="section-heading">परीक्षा इतिहास</h2>
-            <div class="card-panel">
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>परीक्षा का नाम</th>
-                                <th>विषय</th>
-                                <th>अंक</th>
-                                <th>प्रतिशत</th>
-                                <th>परिणाम स्थिति</th>
-                            </tr>
-                        </thead>
-                        <tbody id="examHistoryBody">
-                            <tr><td colspan="5" style="text-align:center;">इतिहास लोड हो रहा है...</td></tr>
-                        </tbody>
-                    </table>
+    <!-- ================= प्रमुख विशेषताएँ (Features) ================= -->
+    <section id="features" style="background-color: var(--bg-surface); border-top: 1px solid var(--border-subtle);">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>प्लेटफॉर्म की प्रमुख विशेषताएँ</h2>
+                <p>छात्रों को बिना किसी रुकावट के बेहतरीन परीक्षा अनुभव देने के लिए निर्मित</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-num">फीचर 01</span>
+                    <h3>स्मार्ट क्वेश्चन पैलेट</h3>
+                    <p>हल किए गए, छोड़े गए और समीक्षा (Mark for Review) के लिए चिह्नित प्रश्नों को एक नज़र में देखें।</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">फीचर 02</span>
+                    <h3>ऑटो-सेव और रिफ्रेश सुरक्षा</h3>
+                    <p>पेज रिफ्रेश होने पर भी आपके द्वारा चुने गए उत्तर सुरक्षित रूप से वापस आ जाते हैं।</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">फीचर 03</span>
+                    <h3>30-मिनट नियंत्रित रिज़ल्ट</h3>
+                    <p>परीक्षा समाप्त होने के 30 मिनट बाद परिणाम प्रकाशित होता है ताकि निष्पक्षता बनी रहे।</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">फीचर 04</span>
+                    <h3>फ़िल्टर युक्त लीडरबोर्ड</h3>
+                    <p>परीक्षा, विषय, कक्षा और स्कूल के अनुसार टॉप रैंकर्स की सूची देखें (ईमेल गोपनीय रहता है)।</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">फीचर 05</span>
+                    <h3>संपूर्ण परीक्षा इतिहास</h3>
+                    <p>पिछली सभी परीक्षाओं के अंक, प्रतिशत और पास/फेल की स्थिति डैशबोर्ड पर सुरक्षित रहती है।</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">फीचर 06</span>
+                    <h3>रीयल-टाइम अलर्ट्स</h3>
+                    <p>अप्रूवल, नई परीक्षा और रिज़ल्ट जारी होने की सूचना तुरंत आपके डैशबोर्ड पर मिलती है।</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 7. NOTIFICATIONS -->
-        <section id="tab-notifications" class="tab-view">
-            <h2 class="section-heading">सभी सूचनाएँ</h2>
-            <div class="card-panel">
-                <ul id="allNotificationsUl" class="notif-ul">
-                    <li class="notif-li"><p>सूचनाएँ लोड हो रही हैं...</p></li>
-                </ul>
+    <!-- ================= सहायता एवं संपर्क ================= -->
+    <section id="support">
+        <div class="container">
+            <div class="support-banner">
+                <div class="support-info">
+                    <h2>सहायता एवं तकनीकी संपर्क</h2>
+                    <p>
+                        लॉगिन, रजिस्ट्रेशन अप्रूवल, सब्सक्रिप्शन या परीक्षा से जुड़ी किसी भी सहायता के लिए अपने स्कूल के परीक्षा समन्वयक या हमारी सपोर्ट टीम से संपर्क करें।
+                    </p>
+                </div>
+                <div class="support-card">
+                    <p><strong>सहायता ईमेल:</strong> support@examora.in</p>
+                    <p><strong>कार्य समय:</strong> सोमवार – शनिवार (सुबह 8:00 से शाम 6:00 बजे तक)</p>
+                    <p><strong>सुझाव:</strong> कक्षा या स्कूल में सुधार के लिए स्कूल एडमिन से संपर्क करें।</p>
+                </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 8. MY PROFILE -->
-        <section id="tab-profile" class="tab-view">
-            <h2 class="section-heading">मेरी प्रोफ़ाइल</h2>
-            <div class="card-panel">
-                <div class="profile-grid" id="profileDetailsGrid"></div>
+    <!-- ================= फुटर ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-row">
+                <div class="brand-logo">
+                    <div class="logo-badge">E</div>
+                    <div class="brand-name" style="color: #ffffff;">EXAM<span>ORA</span></div>
+                </div>
+                <div class="footer-btns">
+                    <button type="button" onclick="openModal('privacyModal')" class="glow-btn-outline footer-link-btn">गोपनीयता नीति (Privacy Policy)</button>
+                    <button type="button" onclick="openModal('termsModal')" class="glow-btn-outline footer-link-btn">नियम एवं शर्तें (Terms & Conditions)</button>
+                </div>
             </div>
-        </section>
-    </main>
+            <div class="copyright">
+                &copy; 2026 EXAMORA ऑनलाइन परीक्षा प्लेटफॉर्म। सर्वाधिकार सुरक्षित।
+            </div>
+        </div>
+    </footer>
 
-    <!-- ================= UI Drawer & Loading Popup Script ================= -->
+    <!-- ================= गोपनीयता नीति मॉडेल ================= -->
+    <div id="privacyModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'privacyModal')">
+        <div class="modal-content">
+            <div class="modal-top">
+                <h3>गोपनीयता नीति (Privacy Policy)</h3>
+                <button type="button" onclick="closeModal('privacyModal')" class="glow-btn modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-text">
+                <p><strong>1. सुरक्षित प्रमाणीकरण:</strong> EXAMORA केवल Google Authentication के माध्यम से आपका नाम, ईमेल और प्रोफ़ाइल फ़ोटो प्राप्त करता है। हम आपका पासवर्ड कभी नहीं मांगते या सेव नहीं करते।</p>
+                <p><strong>2. डेटा उपयोग:</strong> छात्र का नाम, पिता का नाम, स्कूल, कक्षा और रोल नंबर केवल परीक्षा संचालन और परिणाम तैयार करने के लिए उपयोग किए जाते हैं।</p>
+                <p><strong>3. गोपनीयता:</strong> लीडरबोर्ड पर किसी भी छात्र का ईमेल पता सार्वजनिक नहीं किया जाता है।</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= नियम एवं शर्तें मॉडेल ================= -->
+    <div id="termsModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'termsModal')">
+        <div class="modal-content">
+            <div class="modal-top">
+                <h3>नियम एवं शर्तें (Terms & Conditions)</h3>
+                <button type="button" onclick="closeModal('termsModal')" class="glow-btn modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-text">
+                <p><strong>1. एक छात्र, एक खाता:</strong> प्रत्येक छात्र को केवल एक ही रजिस्ट्रेशन करने की अनुमति है। डुप्लीकेट अकाउंट अस्वीकार कर दिए जाएंगे।</p>
+                <p><strong>2. परीक्षा नियम:</strong> एक परीक्षा के लिए केवल एक ही प्रयास (Attempt) मान्य होगा। सबमिट होने के बाद उत्तर बदले नहीं जा सकते।</p>
+                <p><strong>3. तकनीकी तैयारी:</strong> परीक्षा प्रारंभ करने से पूर्व अपने डिवाइस में स्थिर इंटरनेट कनेक्शन सुनिश्चित करें।</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= UI इंटरैक्शन और साइडबार स्क्रिप्ट ================= -->
     <script>
-        const sidebar = document.getElementById('appSidebar');
-        const backdrop = document.getElementById('drawerBackdrop');
-        const loadingPopup = document.getElementById('appLoadingPopup');
+        const homeSidebarDrawer = document.getElementById("homeSidebarDrawer");
+        const homeSidebarBackdrop = document.getElementById("homeSidebarBackdrop");
+        const openHomeSidebarBtn = document.getElementById("openHomeSidebarBtn");
+        const closeHomeSidebarBtn = document.getElementById("closeHomeSidebarBtn");
 
-        window.showLoadingPopup = function(title = "लोड हो रहा है...", sub = "कृपया प्रतीक्षा करें...") {
-            document.getElementById('loadingPopupTitle').textContent = title;
-            document.getElementById('loadingPopupSub').textContent = sub;
-            loadingPopup.classList.add('show');
-        };
-
-        window.hideLoadingPopup = function() {
-            loadingPopup.classList.remove('show');
-        };
-
-        document.getElementById('openDrawerBtn').addEventListener('click', () => {
-            sidebar.classList.add('open');
-            backdrop.classList.add('active');
-        });
-
-        function closeDrawer() {
-            sidebar.classList.remove('open');
-            backdrop.classList.remove('active');
+        function openHomeSidebar() {
+            if (homeSidebarDrawer) homeSidebarDrawer.classList.add("open");
+            if (homeSidebarBackdrop) homeSidebarBackdrop.classList.add("open");
         }
 
-        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
-        backdrop.addEventListener('click', closeDrawer);
+        function closeHomeSidebar() {
+            if (homeSidebarDrawer) homeSidebarDrawer.classList.remove("open");
+            if (homeSidebarBackdrop) homeSidebarBackdrop.classList.remove("open");
+        }
 
-        window.openTab = function(tabName) {
-            document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-item-btn').forEach(btn => btn.classList.remove('active'));
+        if (openHomeSidebarBtn) {
+            openHomeSidebarBtn.addEventListener("click", openHomeSidebar);
+        }
 
-            const targetSec = document.getElementById(`tab-${tabName}`);
-            if (targetSec) targetSec.classList.add('active');
+        if (closeHomeSidebarBtn) {
+            closeHomeSidebarBtn.addEventListener("click", closeHomeSidebar);
+        }
 
-            const activeNav = document.querySelector(`.nav-item-btn[data-tab="${tabName}"]`);
-            if (activeNav) activeNav.classList.add('active');
+        if (homeSidebarBackdrop) {
+            homeSidebarBackdrop.addEventListener("click", closeHomeSidebar);
+        }
 
-            closeDrawer();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
+        document.querySelectorAll(".drawer-nav-link").forEach((link) => {
+            link.addEventListener("click", closeHomeSidebar);
+        });
 
-        function escapeText(str) {
-            return String(str || "").replace(/[&<>"']/g, s => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[s]));
+        function openModal(id) {
+            const modalEl = document.getElementById(id);
+            if (modalEl) modalEl.style.display = "flex";
+        }
+
+        function closeModal(id) {
+            const modalEl = document.getElementById(id);
+            if (modalEl) modalEl.style.display = "none";
+        }
+
+        function closeOnBackdrop(event, id) {
+            if (event.target && event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        function scrollToLogin(planName) {
+            const loginCard = document.getElementById("login-card");
+            const statusBox = document.getElementById("auth-status");
+            if (loginCard) {
+                loginCard.scrollIntoView({ behavior: "smooth" });
+            }
+            if (statusBox) {
+                statusBox.textContent = `"${planName}" चुनने के लिए पहले नीचे दिए गए बटन से Google लॉगिन करें।`;
+                statusBox.className = "status-info";
+                statusBox.style.display = "block";
+            }
         }
     </script>
 
-    <!-- ================= Firebase ES Module Student Logic ================= -->
+    <!-- ================= Firebase Authentication ES Module ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { 
-            getFirestore, doc, getDoc, collection, getDocs, query, where 
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -976,323 +1327,85 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
 
-        let publishedResults = [];
+        const loginBtn = document.getElementById("googleLoginBtn");
+        const loginBtnText = document.getElementById("loginBtnText");
+        const statusBox = document.getElementById("auth-status");
 
-        document.getElementById('studentLogoutBtn').addEventListener('click', async () => {
-            showLoadingPopup("लॉगआउट हो रहा है...", "सुरक्षित रूप से बाहर जा रहे हैं");
-            await signOut(auth);
-            window.location.href = "index.html";
-        });
+        function showStatus(message, type) {
+            if (!statusBox) return;
+            statusBox.textContent = message;
+            statusBox.className = `status-${type}`;
+            statusBox.style.display = "block";
+        }
 
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.location.href = "index.html";
-                return;
-            }
-
+        async function checkUserAndRedirect(user) {
             try {
-                showLoadingPopup("प्रोफ़ाइल लोड हो रही है...", "आपका खाता सत्यापित किया जा रहा है");
-                const userSnap = await getDoc(doc(db, "users", user.uid));
+                showStatus("आपके खाते की स्थिति जाँची जा रही है...", "info");
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
 
                 if (!userSnap.exists()) {
-                    window.location.href = "register.html";
+                    showStatus("नया खाता पाया गया! रजिस्ट्रेशन फॉर्म खुल रहा है...", "info");
+                    setTimeout(() => {
+                        window.location.href = "register.html";
+                    }, 800);
                     return;
                 }
 
-                const studentData = userSnap.data() || {};
-                renderProfileUI(studentData, user);
+                const userData = userSnap.data() || {};
 
-                if (studentData.status !== "approved") {
-                    document.getElementById('pendingNoticeCard').style.display = 'block';
-                    await loadNotifications(user.uid, studentData.schoolId || "ALL");
-                    return;
+                if (userData.status === "approved") {
+                    showStatus("सत्यापन सफल! डैशबोर्ड पर ले जाया जा रहा है...", "info");
+                    window.location.href = "student.html";
+                } else if (userData.status === "pending") {
+                    showStatus("आपका रजिस्ट्रेशन अभी School Admin के पास Approval के लिए लंबित (Pending) है। अप्रूवल मिलते ही आप परीक्षा दे सकेंगे।", "warning");
+                    if (loginBtn) loginBtn.disabled = false;
+                    if (loginBtnText) loginBtnText.textContent = "दोबारा स्थिति जाँचें";
+                } else {
+                    showStatus("आपका खाता अस्वीकृत या निष्क्रिय कर दिया गया है। कृपया स्कूल एडमिन से संपर्क करें।", "error");
+                    await signOut(auth);
+                    if (loginBtn) loginBtn.disabled = false;
+                    if (loginBtnText) loginBtnText.textContent = "Google के साथ लॉगिन करें";
                 }
+            } catch (error) {
+                console.error("Firestore Error:", error);
+                showStatus("डेटा जाँचने में समस्या हुई। कृपया इंटरनेट या Firebase सेटिंग जाँचें।", "error");
+                if (loginBtn) loginBtn.disabled = false;
+                if (loginBtnText) loginBtnText.textContent = "Google के साथ लॉगिन करें";
+            }
+        }
 
-                await Promise.all([
-                    loadStudentExams(studentData),
-                    loadStudentResultsAndLeaderboard(user.uid),
-                    loadNotifications(user.uid, studentData.schoolId || "ALL")
-                ]);
-            } catch (err) {
-                console.error("Student dashboard error:", err);
-                document.getElementById('dashboardNotifList').innerHTML =
-                    `<li class="notif-li"><p>डेटा लोड करने में समस्या आई। कृपया पेज रिफ्रेश करें।</p></li>`;
-            } finally {
-                hideLoadingPopup();
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                if (loginBtn) loginBtn.disabled = true;
+                if (loginBtnText) loginBtnText.textContent = "सत्यापित किया जा रहा है...";
+                checkUserAndRedirect(user);
             }
         });
 
-        function renderProfileUI(data, authUser) {
-            const name = data.fullName || authUser.displayName || "छात्र";
-            const initial = escapeText(name.trim().charAt(0).toUpperCase() || "S");
-            const photoUrl = data.photoURL || authUser.photoURL || "";
+        if (loginBtn) {
+            loginBtn.addEventListener("click", async () => {
+                try {
+                    loginBtn.disabled = true;
+                    if (loginBtnText) loginBtnText.textContent = "Google से जुड़ रहा है...";
+                    if (statusBox) statusBox.style.display = "none";
 
-            const avatarBox = document.getElementById('topAvatarBox');
-            if (photoUrl) {
-                const img = document.createElement("img");
-                img.src = photoUrl;
-                img.alt = name;
-                img.onerror = () => { avatarBox.textContent = initial; };
-                avatarBox.innerHTML = "";
-                avatarBox.appendChild(img);
-            } else {
-                avatarBox.textContent = initial;
-            }
+                    const result = await signInWithPopup(auth, provider);
+                    await checkUserAndRedirect(result.user);
+                } catch (error) {
+                    console.error("Login Error:", error);
+                    loginBtn.disabled = false;
+                    if (loginBtnText) loginBtnText.textContent = "Google के साथ लॉगिन करें";
 
-            document.getElementById('topStudentName').textContent = name;
-            document.getElementById('welcomeHeading').textContent = `स्वागत है, ${name}!`;
-            document.getElementById('metaSchool').textContent = `स्कूल: ${data.schoolName || '-'}`;
-            document.getElementById('metaClass').textContent = `कक्षा: ${data.className || '-'}`;
-            document.getElementById('metaSection').textContent = `सेक्शन: ${data.section || '-'}`;
-            document.getElementById('metaRoll').textContent = `रोल नं.: ${data.rollNumber || '-'}`;
-
-            document.getElementById('profileDetailsGrid').innerHTML = `
-                <div class="profile-item"><span>पूरा नाम</span><strong>${escapeText(name)}</strong></div>
-                <div class="profile-item"><span>पिता का नाम</span><strong>${escapeText(data.fatherName || '-')}</strong></div>
-                <div class="profile-item"><span>स्कूल</span><strong>${escapeText(data.schoolName || '-')}</strong></div>
-                <div class="profile-item"><span>कक्षा</span><strong>${escapeText(data.className || '-')}</strong></div>
-                <div class="profile-item"><span>सेक्शन</span><strong>${escapeText(data.section || '-')}</strong></div>
-                <div class="profile-item"><span>रोल नंबर</span><strong>${escapeText(data.rollNumber || '-')}</strong></div>
-                <div class="profile-item"><span>Google ईमेल</span><strong>${escapeText(data.email || authUser.email || '-')}</strong></div>
-                <div class="profile-item"><span>अकाउंट स्थिति</span><strong>${escapeText((data.status || 'pending').toUpperCase())}</strong></div>
-            `;
-        }
-
-        async function loadStudentExams(student) {
-            const availGrid = document.getElementById('availableExamsGrid');
-            const upGrid = document.getElementById('upcomingExamsGrid');
-            availGrid.innerHTML = "";
-            upGrid.innerHTML = "";
-
-            if (!student.schoolId || !student.classId) {
-                availGrid.innerHTML = `<div class="card-panel"><p>स्कूल या कक्षा की जानकारी अधूरी है।</p></div>`;
-                return;
-            }
-
-            const qExams = query(
-                collection(db, "examinations"),
-                where("schoolId", "==", student.schoolId),
-                where("classId", "==", student.classId)
-            );
-            const snap = await getDocs(qExams);
-
-            const now = Date.now();
-            let total = 0, upcomingCount = 0, availableCount = 0, completedCount = 0;
-
-            snap.forEach(docSnap => {
-                const ex = docSnap.data();
-                if (ex.status === "draft") return;
-                total++;
-
-                const startMs = ex.startTime?.toMillis ? ex.startTime.toMillis() : 0;
-                const endMs = ex.endTime?.toMillis ? ex.endTime.toMillis() : 0;
-
-                let stateLabel = "Upcoming";
-                let badgeCls = "badge-upcoming";
-                let actionBtn = `<button type="button" class="glow-btn btn-sm" disabled>शुरू होने का इंतज़ार</button>`;
-
-                if (ex.status === "cancelled") {
-                    stateLabel = "Cancelled";
-                    badgeCls = "badge-cancelled";
-                    actionBtn = `<button type="button" class="glow-btn btn-sm" disabled>रद्द (Cancelled)</button>`;
-                } else if (startMs && now < startMs) {
-                    stateLabel = "Upcoming";
-                    badgeCls = "badge-upcoming";
-                    upcomingCount++;
-                } else if ((startMs && endMs && now >= startMs && now <= endMs) || (!startMs && !endMs && ex.status === "published")) {
-                    stateLabel = "Available / Live";
-                    badgeCls = "badge-available";
-                    availableCount++;
-                    actionBtn = `<a href="exam.html?examId=${encodeURIComponent(docSnap.id)}" class="glow-btn btn-success btn-sm">▶ Start Exam</a>`;
-                } else {
-                    stateLabel = "Completed";
-                    badgeCls = "badge-completed";
-                    completedCount++;
-                    actionBtn = `<button type="button" class="glow-btn btn-sm" disabled>समाप्त (Completed)</button>`;
-                }
-
-                const cardHTML = `
-                    <div class="exam-card">
-                        <div>
-                            <span class="exam-badge ${badgeCls}">${stateLabel}</span>
-                            <div class="exam-title">${escapeText(ex.title)}</div>
-                            <div style="font-size:13.5px;font-weight:600;color:var(--royal-blue);">${escapeText(ex.subjectName)} • ${escapeText(ex.className)}</div>
-                            <ul class="exam-meta-list">
-                                <li><strong>कुल अंक:</strong> ${escapeText(ex.totalMarks)}</li>
-                                <li><strong>अवधि:</strong> ${escapeText(ex.durationMinutes)} मिनट</li>
-                                <li><strong>शुरू:</strong> ${startMs ? new Date(startMs).toLocaleString('hi-IN') : '-'}</li>
-                                <li><strong>अंत:</strong> ${endMs ? new Date(endMs).toLocaleString('hi-IN') : '-'}</li>
-                            </ul>
-                        </div>
-                        <div>${actionBtn}</div>
-                    </div>
-                `;
-
-                if (stateLabel === "Upcoming") {
-                    upGrid.innerHTML += cardHTML;
-                } else {
-                    availGrid.innerHTML += cardHTML;
+                    if (error.code === "auth/popup-closed-by-user") {
+                        showStatus("लॉगिन विंडो बंद कर दी गई थी। कृपया पुनः प्रयास करें।", "warning");
+                    } else {
+                        showStatus("लॉगिन विफल रहा: " + error.message, "error");
+                    }
                 }
             });
-
-            document.getElementById('statTotalExams').textContent = total;
-            document.getElementById('statUpcomingExams').textContent = upcomingCount;
-            document.getElementById('statAvailableExams').textContent = availableCount;
-            document.getElementById('statCompletedExams').textContent = completedCount;
-
-            if (!availGrid.innerHTML) availGrid.innerHTML = `<div class="card-panel"><p>अभी कोई उपलब्ध परीक्षा नहीं है।</p></div>`;
-            if (!upGrid.innerHTML) upGrid.innerHTML = `<div class="card-panel"><p>अभी कोई आगामी परीक्षा शेड्यूल नहीं है।</p></div>`;
-        }
-
-        async function loadStudentResultsAndLeaderboard(uid) {
-            const snap = await getDocs(collection(db, "results"));
-            const now = Date.now();
-            publishedResults = [];
-
-            snap.forEach(docSnap => {
-                const r = docSnap.data();
-                const relMs = r.resultReleaseTime?.toMillis ? r.resultReleaseTime.toMillis() : 0;
-                if (!relMs || now >= relMs) {
-                    publishedResults.push({ id: docSnap.id, ...r });
-                }
-            });
-
-            const myRes = publishedResults.filter(r => r.uid === uid);
-            const myBody = document.getElementById('myResultsBody');
-            const histBody = document.getElementById('examHistoryBody');
-            myBody.innerHTML = "";
-            histBody.innerHTML = "";
-
-            if (myRes.length === 0) {
-                myBody.innerHTML = `<tr><td colspan="6" style="text-align:center;">अभी कोई प्रकाशित परिणाम उपलब्ध नहीं है।</td></tr>`;
-                histBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">कोई परीक्षा इतिहास नहीं मिला।</td></tr>`;
-            } else {
-                myRes.forEach(r => {
-                    const statusBadge = r.passed
-                        ? `<span class="exam-badge badge-available" style="margin:0;">PASS</span>`
-                        : `<span class="exam-badge badge-cancelled" style="margin:0;">FAIL</span>`;
-
-                    myBody.innerHTML += `
-                        <tr>
-                            <td><strong>${escapeText(r.examTitle)}</strong></td>
-                            <td>${escapeText(r.subjectName)}</td>
-                            <td>${escapeText(r.obtainedMarks)} / ${escapeText(r.totalMarks)}</td>
-                            <td>${escapeText(r.percentage)}%</td>
-                            <td>${statusBadge}</td>
-                            <td><a href="result.html?examId=${encodeURIComponent(r.examId)}" class="glow-btn btn-sm">रिज़ल्ट देखें</a></td>
-                        </tr>
-                    `;
-
-                    histBody.innerHTML += `
-                        <tr>
-                            <td><strong>${escapeText(r.examTitle)}</strong></td>
-                            <td>${escapeText(r.subjectName)}</td>
-                            <td>${escapeText(r.obtainedMarks)} / ${escapeText(r.totalMarks)}</td>
-                            <td>${escapeText(r.percentage)}%</td>
-                            <td>${statusBadge}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            populateLeaderboardFilters();
-            renderLeaderboard();
-        }
-
-        function populateLeaderboardFilters() {
-            const exams = new Map(), schools = new Map(), classes = new Map(), subjects = new Map();
-            publishedResults.forEach(r => {
-                if (r.examId) exams.set(r.examId, r.examTitle);
-                if (r.schoolId) schools.set(r.schoolId, r.schoolName);
-                if (r.classId) classes.set(r.classId, r.className);
-                if (r.subjectName) subjects.set(r.subjectName, r.subjectName);
-            });
-
-            fillSelect('lbExamFilter', exams, "सभी परीक्षाएँ");
-            fillSelect('lbSchoolFilter', schools, "सभी स्कूल");
-            fillSelect('lbClassFilter', classes, "सभी कक्षाएँ");
-            fillSelect('lbSubjectFilter', subjects, "सभी विषय");
-        }
-
-        function fillSelect(id, mapObj, defaultLabel) {
-            const sel = document.getElementById(id);
-            sel.innerHTML = `<option value="ALL">${defaultLabel}</option>`;
-            mapObj.forEach((val, key) => {
-                sel.innerHTML += `<option value="${escapeText(key)}">${escapeText(val)}</option>`;
-            });
-        }
-
-        window.renderLeaderboard = function() {
-            const exVal = document.getElementById('lbExamFilter').value;
-            const schVal = document.getElementById('lbSchoolFilter').value;
-            const clsVal = document.getElementById('lbClassFilter').value;
-            const subVal = document.getElementById('lbSubjectFilter').value;
-
-            const filtered = publishedResults
-                .filter(r => (exVal === "ALL" || r.examId === exVal))
-                .filter(r => (schVal === "ALL" || r.schoolId === schVal))
-                .filter(r => (clsVal === "ALL" || r.classId === clsVal))
-                .filter(r => (subVal === "ALL" || r.subjectName === subVal))
-                .sort((a, b) => (Number(b.percentage || 0) - Number(a.percentage || 0)) || (Number(b.obtainedMarks || 0) - Number(a.obtainedMarks || 0)));
-
-            const tbody = document.getElementById('leaderboardBody');
-            tbody.innerHTML = "";
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">इस फ़िल्टर के लिए कोई रैंक डेटा नहीं है।</td></tr>`;
-                return;
-            }
-
-            filtered.forEach((item, idx) => {
-                const rank = idx + 1;
-                const medal = rank === 1 ? "🥇 1st" : (rank === 2 ? "🥈 2nd" : (rank === 3 ? "🥉 3rd" : `#${rank}`));
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>${medal}</strong></td>
-                        <td><strong>${escapeText(item.studentName || "छात्र")}</strong></td>
-                        <td>${escapeText(item.schoolName || "-")}</td>
-                        <td>${escapeText(item.className || "-")}</td>
-                        <td>${escapeText(item.obtainedMarks)} / ${escapeText(item.totalMarks)}</td>
-                        <td><strong>${escapeText(item.percentage)}%</strong></td>
-                    </tr>
-                `;
-            });
-        };
-
-        async function loadNotifications(uid, schoolId) {
-            const snap = await getDocs(collection(db, "notifications"));
-            const items = [];
-            snap.forEach(d => {
-                const n = d.data();
-                if (n.uid === uid || n.targetSchool === "ALL" || n.targetSchool === schoolId) {
-                    items.push(n);
-                }
-            });
-
-            const dashUl = document.getElementById('dashboardNotifList');
-            const allUl = document.getElementById('allNotificationsUl');
-
-            if (items.length === 0) {
-                const emptyLi = `<li class="notif-li"><p>अभी कोई नई सूचना नहीं है।</p></li>`;
-                dashUl.innerHTML = emptyLi;
-                allUl.innerHTML = emptyLi;
-                return;
-            }
-
-            dashUl.innerHTML = items.slice(0, 3).map(n => `
-                <li class="notif-li">
-                    <h4>${escapeText(n.title)}</h4>
-                    <p>${escapeText(n.message)}</p>
-                </li>
-            `).join("");
-
-            allUl.innerHTML = items.map(n => `
-                <li class="notif-li">
-                    <h4>${escapeText(n.title)}</h4>
-                    <p>${escapeText(n.message)}</p>
-                </li>
-            `).join("");
         }
     </script>
 </body>
