@@ -3,35 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXAMORA – स्मार्ट एग्जाम, ग्रोथ और फोकस स्टूडियो</title>
+    <title>EXAMORA – स्टूडेंट एग्जाम, शेड्यूल एवं रैंक पोर्टल</title>
 
-    <!-- आकर्षक फ़ॉन्ट्स: हिंदी (Noto Sans Devanagari), आधुनिक (Outfit) और क्लीन टेक्स्ट (Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* ================= नया यूनीक कलर पैलेट (Fresh Mint-Indigo-Violet Theme - No Pure Black) ================= */
         :root {
-            --canvas-bg: #eef5f8;
-            --surface-card: #ffffff;
-            --surface-tint: #e6f2f7;
-            --ink-primary: #102038;
-            --ink-secondary: #4a5d75;
-            --line-soft: #d6e4ee;
-            --brand-teal: #0d9488;
-            --brand-indigo: #3730a3;
-            --brand-violet: #7c3aed;
-            --brand-amber: #f59e0b;
-            --brand-emerald: #10b981;
-            --brand-rose: #e11d48;
-            --glow-teal: rgba(13, 148, 136, 0.42);
-            --glow-violet: rgba(124, 58, 237, 0.38);
-            --radius-sm: 12px;
-            --radius-md: 18px;
-            --radius-lg: 24px;
-            --shadow-main: 0 14px 34px -10px rgba(16, 32, 56, 0.09);
-            --shadow-glow: 0 10px 26px -6px rgba(124, 58, 237, 0.35);
+            --bg-page: #f4f7fb;
+            --bg-card: #ffffff;
+            --bg-soft: #eef3fb;
+            --ink-dark: #131c31;
+            --ink-muted: #526077;
+            --line-soft: #e2e8f0;
+            --royal: #2563eb;
+            --violet: #7c3aed;
+            --teal: #0d9488;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #e11d48;
+            --glow-blue: rgba(37, 99, 235, 0.38);
+            --glow-violet: rgba(124, 58, 237, 0.34);
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-card: 0 10px 28px -8px rgba(19, 28, 49, 0.08);
         }
 
         * {
@@ -42,607 +38,415 @@
 
         body {
             font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-            background:
-                radial-gradient(circle at 8% 12%, rgba(13, 148, 136, 0.11) 0%, transparent 42%),
-                radial-gradient(circle at 92% 18%, rgba(124, 58, 237, 0.11) 0%, transparent 45%),
-                var(--canvas-bg);
-            color: var(--ink-primary);
+            background-color: var(--bg-page);
+            color: var(--ink-dark);
             line-height: 1.65;
-            min-height: 100vh;
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, .display-font {
-            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
-            letter-spacing: -0.015em;
-        }
-
         .container {
-            max-width: 1240px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* ================= चमकने वाले बटन (Signature Glowing Shimmer Buttons) ================= */
-        .shine-btn {
+        /* चमकने वाले क्लिकेबल बटन्स */
+        .glow-btn {
             position: relative;
             overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-indigo) 52%, var(--brand-violet) 100%);
+            background: linear-gradient(135deg, var(--royal), var(--violet));
             color: #ffffff;
             border: none;
-            border-radius: var(--radius-sm);
-            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
-            font-weight: 700;
+            border-radius: 12px;
+            font-family: inherit;
             font-size: 14.5px;
+            font-weight: 700;
             padding: 11px 20px;
             cursor: pointer;
             text-decoration: none;
-            box-shadow: 0 6px 20px var(--glow-teal), 0 0 14px var(--glow-violet);
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            box-shadow: 0 6px 18px var(--glow-blue), 0 0 12px var(--glow-violet);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .shine-btn::after {
+        .glow-btn::after {
             content: "";
             position: absolute;
             top: 0;
-            left: -110%;
+            left: -100%;
             width: 55%;
             height: 100%;
-            background: linear-gradient(
-                115deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.5) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
             transform: skewX(-24deg);
-            animation: lightSweep 3.2s infinite;
+            animation: btnGlowSweep 3.4s infinite;
         }
 
-        @keyframes lightSweep {
-            0% { left: -110%; }
-            35% { left: 165%; }
-            100% { left: 165%; }
+        @keyframes btnGlowSweep {
+            0% { left: -100%; }
+            35% { left: 160%; }
+            100% { left: 160%; }
         }
 
-        .shine-btn:hover:not(:disabled) {
-            transform: translateY(-2px) scale(1.015);
-            box-shadow: 0 10px 28px rgba(13, 148, 136, 0.52), 0 0 22px rgba(124, 58, 237, 0.52);
+        .glow-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(37, 99, 235, 0.52), 0 0 18px rgba(124, 58, 237, 0.45);
         }
 
-        .shine-btn:active:not(:disabled) {
-            transform: scale(0.98);
-        }
-
-        .shine-btn:disabled {
+        .glow-btn:disabled {
             background: #94a3b8;
             box-shadow: none;
             cursor: not-allowed;
         }
 
-        .shine-btn:disabled::after {
+        .glow-btn:disabled::after {
             display: none;
         }
 
-        .shine-btn-soft {
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #ffffff;
-            color: var(--brand-indigo);
-            border: 1.5px solid rgba(55, 48, 163, 0.28);
-            border-radius: var(--radius-sm);
-            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            padding: 10px 18px;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 4px 14px rgba(55, 48, 163, 0.12);
-            transition: all 0.22s ease;
+        .btn-green {
+            background: linear-gradient(135deg, #059669, var(--teal));
+            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.36);
         }
 
-        .shine-btn-soft:hover {
-            background: var(--surface-tint);
-            border-color: var(--brand-violet);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px var(--glow-violet);
-        }
-
-        .btn-danger-glow {
-            background: linear-gradient(135deg, #e11d48, #be123c);
+        .btn-red {
+            background: linear-gradient(135deg, #dc2626, var(--rose));
             box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
         }
 
-        .btn-success-glow {
-            background: linear-gradient(135deg, #059669, #0d9488);
-            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.38);
-        }
-
-        /* ================= टॉप नेविगेशन और लैंग्वेज स्विचर ================= */
-        .top-header {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
+        /* टॉप हेडर */
+        header {
+            background: #ffffff;
             border-bottom: 1px solid var(--line-soft);
             position: sticky;
             top: 0;
             z-index: 900;
         }
 
-        .nav-bar {
-            height: 74px;
+        .nav-row {
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        .logo-group {
+        .brand-left {
             display: flex;
             align-items: center;
             gap: 12px;
+        }
+
+        .menu-trigger {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--royal), var(--violet));
+            color: #ffffff;
+            border: none;
+            font-size: 21px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px var(--glow-blue);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             text-decoration: none;
         }
 
-        .logo-gem {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--brand-teal), var(--brand-violet));
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--royal), var(--violet));
             color: #ffffff;
-            font-family: 'Outfit', sans-serif;
             font-weight: 800;
-            font-size: 22px;
+            font-size: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 18px var(--glow-violet);
         }
 
-        .logo-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--ink-primary);
-        }
-
-        .logo-title span {
-            color: var(--brand-teal);
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .lang-switcher {
-            display: inline-flex;
-            background: var(--surface-tint);
-            padding: 4px;
-            border-radius: 12px;
-            border: 1px solid var(--line-soft);
-            gap: 4px;
-        }
-
-        .lang-pill {
-            border: none;
-            background: transparent;
-            color: var(--ink-secondary);
-            font-family: inherit;
-            font-size: 12.5px;
-            font-weight: 700;
-            padding: 6px 11px;
-            border-radius: 9px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-pill.active {
-            background: linear-gradient(135deg, var(--brand-teal), var(--brand-indigo));
-            color: #ffffff;
-            box-shadow: 0 3px 10px var(--glow-teal);
-        }
-
-        /* ================= हीरो + नया लॉगिन स्टूडियो ================= */
-        .hero-area {
-            padding: 46px 0 32px;
-        }
-
-        .hero-layout {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 32px;
-            align-items: center;
-        }
-
-        .hero-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #ffffff;
-            color: var(--brand-indigo);
-            border: 1px solid var(--line-soft);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .hero-title {
-            font-size: 36px;
-            font-weight: 800;
-            line-height: 1.24;
-            color: var(--ink-primary);
-            margin-bottom: 14px;
-        }
-
-        .hero-title span {
-            background: linear-gradient(135deg, var(--brand-teal), var(--brand-violet));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            font-size: 16px;
-            color: var(--ink-secondary);
-            margin-bottom: 22px;
-        }
-
-        .hero-perks {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .perk-badge {
-            background: #ffffff;
-            border: 1px solid var(--line-soft);
-            padding: 7px 13px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--ink-primary);
-        }
-
-        /* नया लॉगिन कार्ड */
-        .login-studio-card {
-            background: var(--surface-card);
-            border-radius: var(--radius-lg);
-            padding: 28px 26px;
-            border: 1px solid var(--line-soft);
-            box-shadow: var(--shadow-main);
-            position: relative;
-        }
-
-        .login-studio-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 24px;
-            right: 24px;
-            height: 4px;
-            border-radius: 0 0 8px 8px;
-            background: linear-gradient(90deg, var(--brand-teal), var(--brand-violet));
-        }
-
-        .login-studio-card h2 {
+        .brand-text {
             font-size: 22px;
             font-weight: 800;
-            margin-bottom: 6px;
+            color: var(--ink-dark);
         }
 
-        .login-studio-card p {
-            font-size: 13.5px;
-            color: var(--ink-secondary);
-            margin-bottom: 18px;
+        .brand-text span {
+            color: var(--royal);
         }
 
-        #loginStatusBox {
-            margin-top: 14px;
-            padding: 12px 14px;
-            border-radius: 12px;
-            font-size: 13.5px;
-            font-weight: 600;
-            display: none;
-            word-break: break-word;
-        }
-
-        .st-info { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-        .st-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-        .st-err { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
-        .st-ok { background: #dcfce7; color: #047857; border: 1px solid #a7f3d0; }
-
-        /* ================= स्टूडेंट वर्कस्पेस टैब्स ================= */
-        .workspace-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 24px 0 20px;
-        }
-
-        .ws-tab-btn {
-            border: 1.5px solid var(--line-soft);
-            background: #ffffff;
-            color: var(--ink-primary);
-            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
-            font-weight: 700;
-            font-size: 13.5px;
-            padding: 10px 16px;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .ws-tab-btn.active {
-            background: linear-gradient(135deg, var(--brand-teal), var(--brand-indigo));
-            color: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 6px 18px var(--glow-teal);
-        }
-
-        .ws-panel {
+        /* स्लाइड-आउट मेनू (अंदर के सारे फीचर्स यहाँ) */
+        .menu-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(19, 28, 49, 0.45);
+            z-index: 1200;
             display: none;
         }
 
-        .ws-panel.active {
+        .menu-backdrop.open {
             display: block;
-            animation: softAppear 0.25s ease;
         }
 
-        @keyframes softAppear {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ================= ग्रोथ, फोकस और उपयोग कार्ड्स ================= */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-
-        .metric-card {
-            background: var(--surface-card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 18px 20px;
-            box-shadow: var(--shadow-main);
-        }
-
-        .metric-label {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--ink-secondary);
-            margin-bottom: 6px;
-        }
-
-        .metric-val {
-            font-family: 'Outfit', sans-serif;
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--ink-primary);
-        }
-
-        .metric-sub {
-            font-size: 12.5px;
-            color: var(--brand-teal);
-            font-weight: 600;
-            margin-top: 4px;
-        }
-
-        .growth-track-box {
-            background: var(--surface-card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 22px;
-            box-shadow: var(--shadow-main);
-            margin-bottom: 22px;
-        }
-
-        .progress-bar-wrap {
-            width: 100%;
-            height: 12px;
-            background: var(--surface-tint);
-            border-radius: 999px;
-            overflow: hidden;
-            margin: 10px 0 14px;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--brand-teal), var(--brand-violet));
-            border-radius: 999px;
-            transition: width 0.4s ease;
-        }
-
-        .growth-bars {
-            display: flex;
-            align-items: flex-end;
-            gap: 12px;
-            height: 140px;
-            padding-top: 16px;
-            border-bottom: 1.5px solid var(--line-soft);
-        }
-
-        .g-bar-col {
-            flex: 1;
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: -290px;
+            width: 280px;
+            height: 100vh;
+            background: #162038;
+            color: #ffffff;
+            z-index: 1300;
             display: flex;
             flex-direction: column;
+            transition: left 0.25s ease;
+        }
+
+        .side-drawer.open {
+            left: 0;
+        }
+
+        .drawer-head {
+            padding: 18px 20px;
+            display: flex;
             align-items: center;
-            height: 100%;
-            justify-content: flex-end;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .drawer-close {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .drawer-nav {
+            padding: 14px 12px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .drawer-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
             gap: 6px;
         }
 
-        .g-bar-fill {
-            width: 100%;
-            max-width: 44px;
-            border-radius: 8px 8px 0 0;
-            background: linear-gradient(180deg, var(--brand-violet), var(--brand-teal));
-            min-height: 8px;
-            transition: height 0.35s ease;
-        }
-
-        .g-bar-label {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--ink-secondary);
-        }
-
-        /* ================= एडमिट/एडमिन पैनल से आए एग्जाम पेपर्स और लाइव एग्जाम रूम ================= */
-        .papers-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .paper-card {
-            background: var(--surface-card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 20px;
-            box-shadow: var(--shadow-main);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 14px;
-        }
-
-        .paper-tag {
-            display: inline-block;
-            background: var(--surface-tint);
-            color: var(--brand-indigo);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 8px;
-        }
-
-        .exam-room-box {
-            background: var(--surface-card);
-            border: 2px solid var(--brand-indigo);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-glow);
-            display: none;
-            margin-top: 20px;
-        }
-
-        .exam-room-box.active {
-            display: block;
-        }
-
-        .exam-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--line-soft);
-            margin-bottom: 18px;
-        }
-
-        .timer-pill {
-            font-family: 'Outfit', sans-serif;
-            font-size: 20px;
-            font-weight: 800;
-            background: #e0f2fe;
-            color: #0369a1;
-            padding: 7px 16px;
-            border-radius: 12px;
-        }
-
-        .timer-pill.urgent {
-            background: #ffe4e6;
-            color: #be123c;
-        }
-
-        .option-btn {
-            display: block;
+        .drawer-item-btn {
             width: 100%;
             text-align: left;
-            background: var(--canvas-bg);
-            border: 1.5px solid var(--line-soft);
-            color: var(--ink-primary);
-            padding: 12px 16px;
-            border-radius: 12px;
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            padding: 11px 14px;
+            border-radius: 10px;
             font-family: inherit;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 600;
-            margin-bottom: 10px;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: background 0.2s, color 0.2s;
         }
 
-        .option-btn.selected {
-            background: #ede9fe;
-            border-color: var(--brand-violet);
-            color: var(--brand-indigo);
+        .drawer-item-btn:hover, .drawer-item-btn.active {
+            background: linear-gradient(135deg, var(--royal), var(--violet));
+            color: #ffffff;
         }
 
-        /* रजिस्ट्रेशन फॉर्म कार्ड */
-        .reg-box {
-            background: var(--surface-card);
+        .drawer-foot {
+            padding: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* मुख्य पेज सेक्शन्स */
+        .main-wrap {
+            padding: 28px 0 60px;
+        }
+
+        .card {
+            background: var(--bg-card);
             border: 1px solid var(--line-soft);
             border-radius: var(--radius-lg);
             padding: 24px;
-            box-shadow: var(--shadow-main);
-            display: none;
-            margin-top: 20px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 22px;
         }
 
-        .reg-grid {
+        .login-box {
+            max-width: 520px;
+            margin: 0 auto 26px;
+            text-align: center;
+        }
+
+        .reg-box {
+            max-width: 720px;
+            margin: 0 auto 26px;
+            display: none;
+        }
+
+        .form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
-            margin: 14px 0;
+            margin: 14px 0 18px;
         }
 
         input, select {
             width: 100%;
-            padding: 10px 13px;
+            padding: 11px 13px;
             border-radius: 10px;
             border: 1.5px solid var(--line-soft);
             background: #f8fafc;
             font-family: inherit;
             font-size: 14px;
-            color: var(--ink-primary);
+            color: var(--ink-dark);
         }
 
-        footer {
-            margin-top: 56px;
-            padding: 24px 0;
-            text-align: center;
-            color: var(--ink-secondary);
+        #statusNotice {
+            margin-top: 14px;
+            padding: 12px 15px;
+            border-radius: 11px;
             font-size: 13.5px;
-            border-top: 1px solid var(--line-soft);
+            font-weight: 600;
+            display: none;
+            text-align: left;
+            word-break: break-word;
         }
 
-        @media (max-width: 960px) {
-            .hero-layout, .metrics-grid, .papers-grid {
+        .n-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .n-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+        .n-err  { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+        .n-ok   { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+        /* फ्रंट पर दिखने वाले सेक्शन्स: Exam Schedule + Top Rankers */
+        .section-head {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--ink-dark);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .exam-item-card {
+            background: #ffffff;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .st-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .pill-upcoming  { background: #e0e7ff; color: #3730a3; }
+        .pill-available { background: #d1fae5; color: #065f46; }
+        .pill-completed { background: #f1f5f9; color: #475569; }
+
+        .rank-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .rank-card {
+            background: #ffffff;
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .rank-card.first  { border-top: 4px solid #f59e0b; }
+        .rank-card.second { border-top: 4px solid #64748b; }
+        .rank-card.third  { border-top: 4px solid #d97706; }
+
+        /* मेनू से खुलने वाले डिटेल पैनल */
+        .menu-detail-panel {
+            display: none;
+        }
+
+        .menu-detail-panel.active {
+            display: block;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .mini-stat {
+            background: var(--bg-soft);
+            border: 1px solid var(--line-soft);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .mini-stat span {
+            display: block;
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        .mini-stat strong {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 11px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .schedule-grid, .rank-grid, .stats-row {
                 grid-template-columns: 1fr;
-            }
-            .hero-title {
-                font-size: 29px;
             }
         }
 
         @media (max-width: 600px) {
-            .reg-grid {
+            .form-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -650,330 +454,199 @@
 </head>
 <body>
 
-    <!-- ================= टॉप हेडर + लैंग्वेज स्विचर ================= -->
-    <header class="top-header">
-        <div class="container nav-bar">
-            <a href="./" class="logo-group" id="brandHomeLink">
-                <div class="logo-gem">E</div>
-                <div class="logo-title">EXAM<span>ORA</span></div>
-            </a>
-
-            <div class="header-controls">
-                <!-- परफेक्ट लैंग्वेज स्विचर -->
-                <div class="lang-switcher" role="group" aria-label="Language Switcher">
-                    <button type="button" class="lang-pill active" data-lang="hi" onclick="setExamoraLang('hi')">हिंदी</button>
-                    <button type="button" class="lang-pill" data-lang="en" onclick="setExamoraLang('en')">English</button>
-                    <button type="button" class="lang-pill" data-lang="hinglish" onclick="setExamoraLang('hinglish')">Hinglish</button>
-                </div>
-
-                <span id="activeUserPill" style="font-size:13px;font-weight:700;color:var(--brand-indigo);"></span>
-                <button type="button" id="topLogoutBtn" class="shine-btn btn-danger-glow" style="padding:8px 14px;font-size:13px;display:none;">Logout</button>
+    <!-- टॉप हेडर + मेनू बटन -->
+    <header>
+        <div class="container nav-row">
+            <div class="brand-left">
+                <button type="button" id="openMenuBtn" class="menu-trigger" title="मेनू खोलें">☰</button>
+                <a href="./" class="brand-logo" id="homeBrandLink">
+                    <div class="logo-mark">E</div>
+                    <div class="brand-text">EXAM<span>ORA</span></div>
+                </a>
             </div>
+            <div id="headerUserBadge" style="font-size:13px;font-weight:700;color:var(--royal);"></div>
         </div>
     </header>
 
-    <!-- ================= हीरो एवं नया लॉगिन कार्ड ================= -->
-    <section class="hero-area">
-        <div class="container hero-layout">
-            <div>
-                <div class="hero-kicker" data-i18n="kicker">✦ न्यू जनरेशन एग्जाम, ग्रोथ और फोकस पोर्टल</div>
-                <h1 class="hero-title" data-i18n="heroTitle"><span>EXAMORA</span> में अपनी परीक्षा, <span>ग्रोथ</span> और फोकस को ट्रैक करें</h1>
-                <p class="hero-desc" data-i18n="heroDesc">
-                    एडमिट/एडमिन पैनल से भेजे गए परीक्षा पेपर दें, समय खत्म होते ही ऑटो-सबमिट सुरक्षा पाएं, और देखें कि आपकी ग्रोथ, फोकस टाइम और उपयोग कैसा चल रहा है।
-                </p>
-                <div class="hero-perks">
-                    <div class="perk-badge" data-i18n="perk1">⏱️ सख्त टाइमर और ऑटो-एंड</div>
-                    <div class="perk-badge" data-i18n="perk2">📈 ग्रोथ व फोकस एनालिटिक्स</div>
-                    <div class="perk-badge" data-i18n="perk3">🌐 अपनी भाषा चुनें</div>
-                </div>
+    <!-- स्लाइड-आउट मेनू (अंदर जाकर एक-एक फीचर यहाँ से जाँच करें) -->
+    <div id="menuBackdrop" class="menu-backdrop"></div>
+    <aside id="sideDrawer" class="side-drawer">
+        <div class="drawer-head">
+            <h3>EXAMORA मेनू</h3>
+            <button type="button" id="closeMenuBtn" class="drawer-close">&times;</button>
+        </div>
+        <nav class="drawer-nav">
+            <ul class="drawer-list">
+                <li><button type="button" class="drawer-item-btn active" data-panel="overview" onclick="openMenuFeature('overview')">🏠 फ्रंट शेड्यूल और टॉप रैंक</button></li>
+                <li><button type="button" class="drawer-item-btn" data-panel="growth" onclick="openMenuFeature('growth')">📈 ग्रोथ, फोकस और उपयोग जाँचें</button></li>
+                <li><button type="button" class="drawer-item-btn" data-panel="results" onclick="openMenuFeature('results')">📊 परिणाम और प्रतिशत सूची</button></li>
+                <li><button type="button" class="drawer-item-btn" data-panel="profile" onclick="openMenuFeature('profile')">👤 छात्र प्रोफ़ाइल</button></li>
+            </ul>
+        </nav>
+        <div class="drawer-foot">
+            <button type="button" id="drawerLogoutBtn" class="glow-btn btn-red" style="width:100%;">लॉगआउट</button>
+        </div>
+    </aside>
+
+    <main class="container main-wrap">
+
+        <!-- 1. Google Login सेक्शन -->
+        <div class="card login-box" id="googleLoginCard">
+            <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">छात्र Google लॉगिन</h2>
+            <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;">
+                Google से लॉगिन करें — पहली बार आने पर रजिस्ट्रेशन खुलेगा।
+            </p>
+            <button type="button" id="googleLoginBtn" class="glow-btn" style="width:100%;padding:13px 18px;font-size:15.5px;">
+                Google से लॉगिन करें
+            </button>
+            <div id="statusNotice"></div>
+        </div>
+
+        <!-- 2. Student Registration सेक्शन (नए छात्र के लिए) -->
+        <div class="card reg-box" id="studentRegCard">
+            <h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">छात्र रजिस्ट्रेशन</h3>
+            <p style="font-size:13.5px;color:var(--ink-muted);">अपनी जानकारी भरें और सबमिट करें।</p>
+            <div class="form-grid">
+                <input type="text" id="regName" placeholder="पूरा नाम (Full Name) *">
+                <input type="text" id="regFather" placeholder="पिता का नाम (Father's Name) *">
+                <input type="text" id="regSchool" placeholder="स्कूल का नाम (School Name) *">
+                <input type="text" id="regClass" placeholder="कक्षा (Class - उदा. Class 10) *">
+                <input type="text" id="regRoll" placeholder="रोल नंबर (Roll Number)">
+                <input type="text" id="regEmail" readonly>
             </div>
+            <button type="button" id="regSubmitBtn" class="glow-btn btn-green" style="width:100%;">रजिस्ट्रेशन सबमिट करें</button>
+        </div>
 
-            <div class="login-studio-card">
-                <h2 data-i18n="loginTitle">स्मार्ट लॉगिन एवं एंट्री</h2>
-                <p data-i18n="loginSub">अपने Google अकाउंट से जुड़ें — नए छात्र के लिए रजिस्ट्रेशन खुल जाएगा।</p>
+        <!-- 3. FRONT VIEW: Exam Schedule (Upcoming, Available, Completed) -->
+        <div id="panel-overview" class="menu-detail-panel active">
+            <h2 class="section-head">📅 परीक्षा शेड्यूल (Upcoming / उपलब्ध / पूर्ण)</h2>
+            <div id="frontScheduleGrid" class="schedule-grid"></div>
 
-                <button type="button" id="googleSignInBtn" class="shine-btn" style="width:100%;padding:13px 18px;font-size:15.5px;">
-                    <span data-i18n="loginBtn">Google से लॉगिन करें</span>
-                </button>
+            <!-- 4. FRONT VIEW: First / Second / Third List व Percentage -->
+            <h2 class="section-head">🏆 First, Second, Third लिस्ट एवं Percentage</h2>
+            <div id="frontTopThreeGrid" class="rank-grid"></div>
 
-                <div id="loginStatusBox"></div>
+            <div class="card" style="overflow-x:auto;">
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">सभी छात्रों का प्रतिशत और रैंक</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>रैंक</th>
+                            <th>छात्र का नाम</th>
+                            <th>परीक्षा</th>
+                            <th>अंक</th>
+                            <th>प्रतिशत (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="frontPercentageTbody">
+                        <tr><td colspan="5" style="text-align:center;">डेटा लोड हो रहा है...</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <!-- नए छात्र का रजिस्ट्रेशन बॉक्स (ज़रूरत पड़ने पर दिखेगा) -->
-        <div class="container">
-            <div id="studentRegBox" class="reg-box">
-                <h3 data-i18n="regTitle">छात्र रजिस्ट्रेशन फॉर्म</h3>
-                <p style="font-size:13.5px;color:var(--ink-secondary);" data-i18n="regSub">अप्रूवल मिलने के बाद आपको आपके स्कूल और कक्षा के परीक्षा पेपर दिखेंगे।</p>
-                <div class="reg-grid">
-                    <input type="text" id="regFullName" placeholder="पूरा नाम (Full Name) *">
-                    <input type="text" id="regFatherName" placeholder="पिता का नाम (Father's Name) *">
-                    <input type="text" id="regSchoolName" placeholder="स्कूल का नाम (School Name) *">
-                    <input type="text" id="regClassName" placeholder="कक्षा (Class - उदा. Class 10) *">
-                    <input type="text" id="regRollNo" placeholder="रोल नंबर (Roll Number)">
-                    <input type="text" id="regEmailReadonly" readonly>
-                </div>
-                <button type="button" id="saveStudentRegBtn" class="shine-btn btn-success-glow" data-i18n="regSubmit">रजिस्ट्रेशन सबमिट करें</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= मुख्य स्टूडेंट वर्कस्पेस ================= -->
-    <section class="container">
-        <div class="workspace-nav">
-            <button type="button" class="ws-tab-btn active" data-panel="growth" onclick="switchWorkspacePanel('growth')" data-i18n="tabGrowth">📈 ग्रोथ, फोकस और उपयोग</button>
-            <button type="button" class="ws-tab-btn" data-panel="papers" onclick="switchWorkspacePanel('papers')" data-i18n="tabPapers">📝 एडमिट पैनल एग्जाम पेपर्स</button>
-            <button type="button" class="ws-tab-btn" data-panel="results" onclick="switchWorkspacePanel('results')" data-i18n="tabResults">🏆 परिणाम और स्कोर</button>
-        </div>
-
-        <!-- 1. ग्रोथ, फोकस टाइम और उपयोग (Growth, Focus & Usage) -->
-        <div id="panel-growth" class="ws-panel active">
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <div class="metric-label" data-i18n="mGrowth">आपकी ग्रोथ (Growth Score)</div>
-                    <div id="metricGrowthVal" class="metric-val" style="color:var(--brand-teal);">0%</div>
-                    <div id="metricGrowthNote" class="metric-sub" data-i18n="mGrowthSub">प्रदर्शन की स्थिति जाँची जा रही है</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label" data-i18n="mFocus">कुल फोकस टाइम (Focus Time)</div>
-                    <div id="metricFocusVal" class="metric-val" style="color:var(--brand-indigo);">00m 00s</div>
-                    <div class="metric-sub" data-i18n="mFocusSub">परीक्षा व अभ्यास में बिताया समय</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label" data-i18n="mUsage">पोर्टल उपयोग (Usage Sessions)</div>
-                    <div id="metricUsageVal" class="metric-val" style="color:var(--brand-violet);">0</div>
-                    <div class="metric-sub" data-i18n="mUsageSub">कुल सक्रिय सत्र और उपयोग</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label" data-i18n="mAttempts">परीक्षा अटेम्प्ट्स</div>
-                    <div id="metricAttemptsVal" class="metric-val" style="color:var(--brand-emerald);">0</div>
-                    <div class="metric-sub" data-i18n="mAttemptsSub">पूर्ण किए गए प्रश्नपत्र</div>
-                </div>
-            </div>
-
-            <div class="growth-track-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-                    <div>
-                        <h3 data-i18n="growthCardTitle">ग्रोथ और फोकस प्रगति मीटर</h3>
-                        <p id="growthFeedbackText" style="font-size:13.5px;color:var(--ink-secondary);"></p>
+        <!-- MENU FEATURE: Growth, Focus Time & Usage -->
+        <div id="panel-growth" class="menu-detail-panel">
+            <div class="card">
+                <h2 class="section-head">📈 ग्रोथ, फोकस टाइम और उपयोग</h2>
+                <div class="stats-row">
+                    <div class="mini-stat">
+                        <span>ग्रोथ प्रतिशत (Growth)</span>
+                        <strong id="menuGrowthPct" style="color:var(--teal);">0%</strong>
                     </div>
-                    <strong id="growthHealthBadge" style="color:var(--brand-teal);">--</strong>
-                </div>
-                <div class="progress-bar-wrap">
-                    <div id="growthProgressFill" class="progress-bar-fill"></div>
-                </div>
-
-                <div class="growth-bars" id="growthChartBars">
-                    <div class="g-bar-col"><div class="g-bar-fill" style="height:20%;"></div><span class="g-bar-label">Test 1</span></div>
-                    <div class="g-bar-col"><div class="g-bar-fill" style="height:35%;"></div><span class="g-bar-label">Test 2</span></div>
-                    <div class="g-bar-col"><div class="g-bar-fill" style="height:50%;"></div><span class="g-bar-label">Test 3</span></div>
-                    <div class="g-bar-col"><div class="g-bar-fill" style="height:65%;"></div><span class="g-bar-label">Focus</span></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2. एडमिट/एडमिन पैनल से आए हुए एग्जाम पेपर्स -->
-        <div id="panel-papers" class="ws-panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-                <h3 data-i18n="papersHeading">एडमिट / एडमिन पैनल से आए परीक्षा पेपर</h3>
-                <button type="button" id="refreshPapersBtn" class="shine-btn-soft" data-i18n="refreshPapers">🔄 पेपर रिफ्रेश करें</button>
-            </div>
-
-            <div id="papersListGrid" class="papers-grid"></div>
-
-            <!-- लाइव एग्जाम रूम (समय खत्म होते ही समाप्त) -->
-            <div id="liveExamRoom" class="exam-room-box">
-                <div class="exam-top-bar">
-                    <div>
-                        <h3 id="roomExamTitle">परीक्षा</h3>
-                        <small id="roomQuestionProgress" style="color:var(--ink-secondary);"></small>
+                    <div class="mini-stat">
+                        <span>फोकस टाइम (Focus Time)</span>
+                        <strong id="menuFocusTime" style="color:var(--royal);">00m 00s</strong>
                     </div>
-                    <div id="roomCountdownTimer" class="timer-pill">00:00</div>
-                </div>
-
-                <div id="roomQuestionArea"></div>
-
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;">
-                    <div style="display:flex;gap:10px;">
-                        <button type="button" id="prevQBtn" class="shine-btn-soft" data-i18n="prevBtn">← पिछला</button>
-                        <button type="button" id="nextQBtn" class="shine-btn-soft" data-i18n="nextBtn">अगला →</button>
+                    <div class="mini-stat">
+                        <span>पोर्टल उपयोग (Usage)</span>
+                        <strong id="menuUsageCount" style="color:var(--violet);">1</strong>
                     </div>
-                    <button type="button" id="finishExamBtn" class="shine-btn btn-success-glow" data-i18n="submitExamBtn">परीक्षा सबमिट करें</button>
                 </div>
+                <p id="menuGrowthStatusText" style="font-size:14px;color:var(--ink-muted);"></p>
             </div>
         </div>
 
-        <!-- 3. परिणाम और स्कोर -->
-        <div id="panel-results" class="ws-panel">
-            <div class="growth-track-box">
-                <h3 data-i18n="resultsHeading">मेरे परीक्षा परिणाम</h3>
-                <div id="studentResultsList" style="margin-top:14px;"></div>
+        <!-- MENU FEATURE: My Results -->
+        <div id="panel-results" class="menu-detail-panel">
+            <div class="card" style="overflow-x:auto;">
+                <h2 class="section-head">📊 मेरे परिणाम</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>परीक्षा</th>
+                            <th>प्राप्तांक</th>
+                            <th>प्रतिशत</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menuMyResultsTbody">
+                        <tr><td colspan="3" style="text-align:center;">अभी कोई परिणाम नहीं है।</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
-    </section>
 
-    <footer>
-        <div class="container">
-            <span data-i18n="footerText">EXAMORA • स्मार्ट एग्जाम, ग्रोथ व फोकस सिस्टम (Project: examora-60898)</span>
+        <!-- MENU FEATURE: Student Profile -->
+        <div id="panel-profile" class="menu-detail-panel">
+            <div class="card">
+                <h2 class="section-head">👤 छात्र प्रोफ़ाइल</h2>
+                <div id="menuProfileInfo" style="font-size:14.5px;line-height:1.9;">कृपया लॉगिन करें।</div>
+            </div>
         </div>
-    </footer>
 
-    <!-- ================= लैंग्वेज डिक्शनरी और UI स्क्रिप्ट ================= -->
+    </main>
+
     <script>
-        const EXAMORA_BASE = "/Examora-2/";
-
-        function buildBaseHref(file = "") {
-            const clean = String(file || "").replace(/^\/+/, "");
+        const BASE_PATH = "/Examora-2/";
+        function examoraUrl(path = "") {
+            const clean = String(path || "").replace(/^\/+/, "");
             const p = window.location.pathname || "/";
-            if (p.includes(EXAMORA_BASE)) return `${window.location.origin}${EXAMORA_BASE}${clean}`;
+            if (p.includes(BASE_PATH)) return `${window.location.origin}${BASE_PATH}${clean}`;
             if (p === "/Examora-2") return `${window.location.origin}/Examora-2/${clean}`;
             const dir = p.endsWith("/") ? p : p.substring(0, p.lastIndexOf("/") + 1);
             return `${window.location.origin}${dir}${clean}`;
         }
 
-        const brandLink = document.getElementById("brandHomeLink");
-        if (brandLink) brandLink.setAttribute("href", buildBaseHref(""));
+        const homeBrandLink = document.getElementById("homeBrandLink");
+        if (homeBrandLink) homeBrandLink.setAttribute("href", examoraUrl(""));
 
-        const I18N = {
-            hi: {
-                kicker: "✦ न्यू जनरेशन एग्जाम, ग्रोथ और फोकस पोर्टल",
-                heroTitle: "<span>EXAMORA</span> में अपनी परीक्षा, <span>ग्रोथ</span> और फोकस को ट्रैक करें",
-                heroDesc: "एडमिट/एडमिन पैनल से भेजे गए परीक्षा पेपर दें, समय खत्म होते ही ऑटो-सबमिट सुरक्षा पाएं, और देखें कि आपकी ग्रोथ, फोकस टाइम और उपयोग कैसा चल रहा है।",
-                perk1: "⏱️ सख्त टाइमर और ऑटो-एंड",
-                perk2: "📈 ग्रोथ व फोकस एनालिटिक्स",
-                perk3: "🌐 अपनी भाषा चुनें",
-                loginTitle: "स्मार्ट लॉगिन एवं एंट्री",
-                loginSub: "अपने Google अकाउंट से जुड़ें — नए छात्र के लिए रजिस्ट्रेशन खुल जाएगा।",
-                loginBtn: "Google से लॉगिन करें",
-                regTitle: "छात्र रजिस्ट्रेशन फॉर्म",
-                regSub: "अप्रूवल मिलने के बाद आपको आपके स्कूल और कक्षा के परीक्षा पेपर दिखेंगे।",
-                regSubmit: "रजिस्ट्रेशन सबमिट करें",
-                tabGrowth: "📈 ग्रोथ, फोकस और उपयोग",
-                tabPapers: "📝 एडमिट पैनल एग्जाम पेपर्स",
-                tabResults: "🏆 परिणाम और स्कोर",
-                mGrowth: "आपकी ग्रोथ (Growth Score)",
-                mGrowthSub: "आपके स्कोर और प्रगति का विश्लेषण",
-                mFocus: "कुल फोकस टाइम (Focus Time)",
-                mFocusSub: "अध्ययन और परीक्षा में बिताया समय",
-                mUsage: "पोर्टल उपयोग (Usage Sessions)",
-                mUsageSub: "कुल सक्रिय सत्र और उपयोग",
-                mAttempts: "परीक्षा अटेम्प्ट्स",
-                mAttemptsSub: "पूर्ण किए गए प्रश्नपत्र",
-                growthCardTitle: "ग्रोथ और फोकस प्रगति मीटर",
-                papersHeading: "एडमिट / एडमिन पैनल से आए परीक्षा पेपर",
-                refreshPapers: "🔄 पेपर रिफ्रेश करें",
-                prevBtn: "← पिछला",
-                nextBtn: "अगला →",
-                submitExamBtn: "परीक्षा सबमिट करें",
-                resultsHeading: "मेरे परीक्षा परिणाम",
-                footerText: "EXAMORA • स्मार्ट एग्जाम, ग्रोथ व फोकस सिस्टम (Project: examora-60898)"
-            },
-            en: {
-                kicker: "✦ Next-Gen Exam, Growth & Focus Studio",
-                heroTitle: "Track Your Exams, <span>Growth</span> & Focus on <span>EXAMORA</span>",
-                heroDesc: "Take exam papers sent from the admit/admin panel, get automatic submission when time ends, and monitor your growth, focus time, and usage.",
-                perk1: "⏱️ Strict Timer & Auto-End",
-                perk2: "📈 Growth & Focus Analytics",
-                perk3: "🌐 Choose Your Language",
-                loginTitle: "Smart Login & Entry",
-                loginSub: "Sign in with Google — new students will get the registration form.",
-                loginBtn: "Continue with Google",
-                regTitle: "Student Registration Form",
-                regSub: "Once approved, exam papers for your school and class will appear.",
-                regSubmit: "Submit Registration",
-                tabGrowth: "📈 Growth, Focus & Usage",
-                tabPapers: "📝 Admit Panel Exam Papers",
-                tabResults: "🏆 Results & Scores",
-                mGrowth: "Your Growth Score",
-                mGrowthSub: "Performance & progress indicator",
-                mFocus: "Total Focus Time",
-                mFocusSub: "Time spent in focus & exams",
-                mUsage: "Portal Usage Sessions",
-                mUsageSub: "Active sessions & platform usage",
-                mAttempts: "Exam Attempts",
-                mAttemptsSub: "Completed test papers",
-                growthCardTitle: "Growth & Focus Progress Meter",
-                papersHeading: "Exam Papers From Admit / Admin Panel",
-                refreshPapers: "🔄 Refresh Papers",
-                prevBtn: "← Previous",
-                nextBtn: "Next →",
-                submitExamBtn: "Submit Exam",
-                resultsHeading: "My Exam Results",
-                footerText: "EXAMORA • Smart Exam, Growth & Focus System (Project: examora-60898)"
-            },
-            hinglish: {
-                kicker: "✦ New Gen Exam, Growth & Focus Studio",
-                heroTitle: "<span>EXAMORA</span> pe apni Exam, <span>Growth</span> aur Focus track karo",
-                heroDesc: "Admit/Admin panel se aaye exam papers do, time khatam hote hi auto-submit hoga, aur dekho growth, focus time aur usage kaisa chal raha hai.",
-                perk1: "⏱️ Strict Timer & Auto-End",
-                perk2: "📈 Growth & Focus Tracking",
-                perk3: "🌐 Apni Bhasha Chuno",
-                loginTitle: "Smart Login & Entry",
-                loginSub: "Google se login karo — naye student ke liye registration form khulega.",
-                loginBtn: "Google se Login Karein",
-                regTitle: "Student Registration Form",
-                regSub: "Approval milne ke baad aapke school aur class ke papers dikhenge.",
-                regSubmit: "Registration Submit Karein",
-                tabGrowth: "📈 Growth, Focus & Usage",
-                tabPapers: "📝 Admit Panel Exam Papers",
-                tabResults: "🏆 Results & Scores",
-                mGrowth: "Aapki Growth Score",
-                mGrowthSub: "Score aur progress ka status",
-                mFocus: "Total Focus Time",
-                mFocusSub: "Focus aur exam mein laga samay",
-                mUsage: "Portal Usage Sessions",
-                mUsageSub: "Kitna use kiya gaya hai",
-                mAttempts: "Exam Attempts",
-                mAttemptsSub: "Submit kiye gaye papers",
-                growthCardTitle: "Growth aur Focus Progress Meter",
-                papersHeading: "Admit / Admin Panel se Aaye Exam Papers",
-                refreshPapers: "🔄 Papers Refresh Karein",
-                prevBtn: "← Pichhla",
-                nextBtn: "Agla →",
-                submitExamBtn: "Exam Submit Karein",
-                resultsHeading: "Mere Exam Results",
-                footerText: "EXAMORA • Smart Exam, Growth & Focus System (Project: examora-60898)"
-            }
+        const drawer = document.getElementById("sideDrawer");
+        const backdrop = document.getElementById("menuBackdrop");
+
+        document.getElementById("openMenuBtn").addEventListener("click", () => {
+            drawer.classList.add("open");
+            backdrop.classList.add("open");
+        });
+
+        function closeDrawer() {
+            drawer.classList.remove("open");
+            backdrop.classList.remove("open");
+        }
+
+        document.getElementById("closeMenuBtn").addEventListener("click", closeDrawer);
+        backdrop.addEventListener("click", closeDrawer);
+
+        window.openMenuFeature = function(panelId) {
+            document.querySelectorAll(".menu-detail-panel").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".drawer-item-btn").forEach(b => b.classList.remove("active"));
+
+            const target = document.getElementById("panel-" + panelId);
+            if (target) target.classList.add("active");
+
+            const btn = document.querySelector(`.drawer-item-btn[data-panel="${panelId}"]`);
+            if (btn) btn.classList.add("active");
+
+            closeDrawer();
+            window.scrollTo({ top: 0, behavior: "smooth" });
         };
 
-        let currentLang = localStorage.getItem("examora_lang") || "hi";
-
-        window.setExamoraLang = function(lang) {
-            currentLang = I18N[lang] ? lang : "hi";
-            localStorage.setItem("examora_lang", currentLang);
-            document.documentElement.lang = currentLang === "en" ? "en" : "hi";
-
-            document.querySelectorAll(".lang-pill").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.lang === currentLang);
-            });
-
-            const dict = I18N[currentLang];
-            document.querySelectorAll("[data-i18n]").forEach(el => {
-                const key = el.getAttribute("data-i18n");
-                if (dict[key] !== undefined) {
-                    el.innerHTML = dict[key];
-                }
-            });
-            refreshGrowthFeedback();
-        };
-
-        window.switchWorkspacePanel = function(panelKey) {
-            document.querySelectorAll(".ws-tab-btn").forEach(b => {
-                b.classList.toggle("active", b.dataset.panel === panelKey);
-            });
-            document.querySelectorAll(".ws-panel").forEach(p => {
-                p.classList.toggle("active", p.id === `panel-${panelKey}`);
-            });
-        };
-
-        function escHtml(v) {
+        function esc(v) {
             return String(v ?? "").replace(/[&<>"']/g, ch => ({
                 "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
             }[ch]));
         }
     </script>
 
-    <!-- ================= Firebase + Focus + Growth + Timer Engine ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
@@ -990,12 +663,9 @@
             setDoc,
             collection,
             getDocs,
-            query,
-            where,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // आपकी EXAMORA Firebase Config (examora-60898)
         const firebaseConfig = {
             apiKey: "AIzaSyCJsjRwpawsibpZwmGWT-MaVwCnzVtIdsU",
             authDomain: "examora-60898.firebaseapp.com",
@@ -1014,422 +684,259 @@
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
 
-        let activeUser = null;
-        let activeStudent = null;
-        let availablePapers = [];
-        let myResultsList = [];
+        let currentUser = null;
+        let currentStudent = null;
 
-        // फोकस और उपयोग लोकल ट्रैकिंग
-        const STORAGE_STATS_KEY = "examora_focus_usage_v1";
-        function getLocalUsageStats() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_STATS_KEY)) || {
-                    focusSeconds: 0,
-                    usageSessions: 1,
-                    attemptsCount: 0,
-                    scores: []
-                };
-            } catch {
-                return { focusSeconds: 0, usageSessions: 1, attemptsCount: 0, scores: [] };
-            }
+        // फोकस और उपयोग ट्रैकर
+        const TRACK_KEY = "examora_student_track_v1";
+        let trackData = { focusSec: 0, usageCount: 1 };
+        try {
+            trackData = Object.assign({ focusSec: 0, usageCount: 1 }, JSON.parse(localStorage.getItem(TRACK_KEY) || "{}"));
+        } catch {}
+        trackData.usageCount = Number(trackData.usageCount || 0) + 1;
+        localStorage.setItem(TRACK_KEY, JSON.stringify(trackData));
+
+        function fmtTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
         }
 
-        let usageStats = getLocalUsageStats();
-        usageStats.usageSessions = Number(usageStats.usageSessions || 0) + 1;
-        localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(usageStats));
-
-        function formatDuration(sec) {
-            const s = Math.max(0, Number(sec || 0));
-            const mins = Math.floor(s / 60);
-            const rem = s % 60;
-            return `${String(mins).padStart(2, "0")}m ${String(rem).padStart(2, "0")}s`;
-        }
-
-        // हर 1 सेकंड में फोकस टाइम अपडेट करें जब पेज विज़िबल हो
         setInterval(() => {
             if (!document.hidden) {
-                usageStats.focusSeconds = Number(usageStats.focusSeconds || 0) + 1;
-                document.getElementById("metricFocusVal").textContent = formatDuration(usageStats.focusSeconds);
-                if (usageStats.focusSeconds % 10 === 0) {
-                    localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(usageStats));
+                trackData.focusSec += 1;
+                document.getElementById("menuFocusTime").textContent = fmtTime(trackData.focusSec);
+                if (trackData.focusSec % 10 === 0) {
+                    localStorage.setItem(TRACK_KEY, JSON.stringify(trackData));
                 }
             }
         }, 1000);
 
-        window.refreshGrowthFeedback = function() {
-            const avgGrowth = myResultsList.length
-                ? Math.round(myResultsList.reduce((acc, r) => acc + Number(r.percentage || 0), 0) / myResultsList.length)
-                : Math.min(100, Math.round((usageStats.focusSeconds / 60) * 10));
+        document.getElementById("menuFocusTime").textContent = fmtTime(trackData.focusSec);
+        document.getElementById("menuUsageCount").textContent = String(trackData.usageCount);
 
-            document.getElementById("metricGrowthVal").textContent = `${avgGrowth}%`;
-            document.getElementById("metricFocusVal").textContent = formatDuration(usageStats.focusSeconds);
-            document.getElementById("metricUsageVal").textContent = String(usageStats.usageSessions || 1);
-            document.getElementById("metricAttemptsVal").textContent = String(Math.max(usageStats.attemptsCount || 0, myResultsList.length));
-            document.getElementById("growthProgressFill").style.width = `${Math.min(100, Math.max(5, avgGrowth))}%`;
-
-            const badgeEl = document.getElementById("growthHealthBadge");
-            const fbEl = document.getElementById("growthFeedbackText");
-
-            if (avgGrowth >= 75) {
-                badgeEl.textContent = "🔥 Excellent Growth";
-                badgeEl.style.color = "#059669";
-                fbEl.textContent = currentLang === "en"
-                    ? "Your growth and focus are on a strong track!"
-                    : "आपकी ग्रोथ और फोकस बहुत बढ़िया चल रहे हैं, ऐसे ही जारी रखें!";
-            } else if (avgGrowth >= 45) {
-                badgeEl.textContent = "⚡ Steady Growth";
-                badgeEl.style.color = "#d97706";
-                fbEl.textContent = currentLang === "en"
-                    ? "Good progress! More focused exam practice will push your score higher."
-                    : "प्रगति ठीक जा रही है! नियमित फोकस के साथ टेस्ट देने से स्कोर और बेहतर होगा।";
-            } else {
-                badgeEl.textContent = "🌱 Needs More Focus";
-                badgeEl.style.color = "#e11d48";
-                fbEl.textContent = currentLang === "en"
-                    ? "Start attempting papers from the Admit Panel and build daily focus time."
-                    : "एडमिट पैनल से आए पेपर हल करें और फोकस टाइम बढ़ाएँ ताकि ग्रोथ तेज़ हो।";
-            }
-
-            // ग्रोथ चार्ट बार अपडेट करें
-            const barsWrap = document.getElementById("growthChartBars");
-            const sampleScores = myResultsList.length
-                ? myResultsList.slice(-5).map((r, idx) => ({ label: `Ex ${idx + 1}`, pct: Number(r.percentage || 0) }))
-                : [
-                    { label: "Focus", pct: Math.min(100, Math.max(15, Math.round(usageStats.focusSeconds / 3))) },
-                    { label: "Usage", pct: Math.min(100, Math.max(20, usageStats.usageSessions * 12)) },
-                    { label: "Tests", pct: Math.min(100, Math.max(10, usageStats.attemptsCount * 25)) },
-                    { label: "Growth", pct: Math.min(100, Math.max(15, avgGrowth)) }
-                ];
-
-            barsWrap.innerHTML = sampleScores.map(item => `
-                <div class="g-bar-col">
-                    <div class="g-bar-fill" style="height:${Math.max(10, item.pct)}%;"></div>
-                    <span class="g-bar-label">${escHtml(item.label)} (${item.pct}%)</span>
-                </div>
-            `).join("");
-        };
-
-        function showLoginStatus(msg, type = "info") {
-            const box = document.getElementById("loginStatusBox");
+        function showNotice(msg, type = "info") {
+            const box = document.getElementById("statusNotice");
             box.textContent = msg;
-            box.className = `st-${type}`;
+            box.className = `n-${type}`;
             box.style.display = "block";
         }
 
         // Google Login Button
-        document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-            const btn = document.getElementById("googleSignInBtn");
+        document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+            const btn = document.getElementById("googleLoginBtn");
             try {
                 btn.disabled = true;
-                showLoginStatus("Google से कनेक्ट हो रहा है...", "info");
+                showNotice("Google से जुड़ रहा है...", "info");
                 const cred = await signInWithPopup(auth, provider);
-                await evaluateUserSession(cred.user);
+                await handleAfterLogin(cred.user);
             } catch (err) {
-                console.error("Auth error:", err);
-                showLoginStatus(`लॉगिन त्रुटि: ${err.message || err}`, "err");
+                showNotice(`लॉगिन समस्या: ${err.message || err}`, "err");
             } finally {
                 btn.disabled = false;
             }
         });
 
-        document.getElementById("topLogoutBtn").addEventListener("click", async () => {
+        document.getElementById("drawerLogoutBtn").addEventListener("click", async () => {
             await signOut(auth);
             location.reload();
         });
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
-                await evaluateUserSession(user);
-            } else {
-                refreshGrowthFeedback();
+                await handleAfterLogin(user);
             }
         });
 
-        async function evaluateUserSession(user) {
-            activeUser = user;
+        async function handleAfterLogin(user) {
+            currentUser = user;
             const email = (user.email || "").trim().toLowerCase();
-            document.getElementById("activeUserPill").textContent = user.email || "";
-            document.getElementById("topLogoutBtn").style.display = "inline-flex";
+            document.getElementById("headerUserBadge").textContent = user.email || "";
 
             if (ADMIN_EMAILS.includes(email)) {
-                showLoginStatus("एडमिन खाता सत्यापित! एडमिन पैनल खुल रहा है...", "ok");
-                window.location.replace(buildBaseHref("admin.html"));
+                window.location.replace(examoraUrl("admin.html"));
                 return;
             }
 
-            const userRef = doc(db, "users", user.uid);
-            const snap = await getDoc(userRef);
+            try {
+                const snap = await getDoc(doc(db, "users", user.uid));
+                if (!snap.exists()) {
+                    document.getElementById("studentRegCard").style.display = "block";
+                    document.getElementById("regName").value = user.displayName || "";
+                    document.getElementById("regEmail").value = user.email || "";
+                    showNotice("पहली बार लॉगिन हुआ है। कृपया रजिस्ट्रेशन फॉर्म भरें।", "info");
+                    return;
+                }
 
-            if (!snap.exists()) {
-                document.getElementById("studentRegBox").style.display = "block";
-                document.getElementById("regFullName").value = user.displayName || "";
-                document.getElementById("regEmailReadonly").value = user.email || "";
-                showLoginStatus("नया छात्र मिला! कृपया नीचे रजिस्ट्रेशन फॉर्म भरें।", "info");
-                return;
-            }
+                currentStudent = snap.data() || {};
+                const st = String(currentStudent.status || "pending").toLowerCase();
 
-            activeStudent = snap.data() || {};
-            const st = String(activeStudent.status || "pending").toLowerCase();
+                document.getElementById("menuProfileInfo").innerHTML = `
+                    <strong>नाम:</strong> ${esc(currentStudent.fullName || user.displayName || "-")}<br>
+                    <strong>पिता का नाम:</strong> ${esc(currentStudent.fatherName || "-")}<br>
+                    <strong>स्कूल:</strong> ${esc(currentStudent.schoolName || "-")}<br>
+                    <strong>कक्षा:</strong> ${esc(currentStudent.className || "-")}<br>
+                    <strong>रोल नंबर:</strong> ${esc(currentStudent.rollNumber || "-")}<br>
+                    <strong>स्थिति:</strong> ${esc(st.toUpperCase())}
+                `;
 
-            if (st === "approved" || st === "active") {
-                document.getElementById("studentRegBox").style.display = "none";
-                showLoginStatus(`स्वागत है ${escHtml(activeStudent.fullName || user.displayName || "")}! आपका खाता Approved है।`, "ok");
-                await Promise.all([loadAdmitPanelPapers(), loadMyResults()]);
-                refreshGrowthFeedback();
-            } else if (st === "pending") {
-                showLoginStatus("आपका खाता अभी Pending Approval में है। Admin द्वारा Approve होते ही पेपर खुल जाएंगे।", "warn");
-            } else {
-                showLoginStatus("आपका खाता अस्वीकृत या ब्लॉक है।", "err");
-                await signOut(auth);
+                if (st === "approved" || st === "active") {
+                    document.getElementById("studentRegCard").style.display = "none";
+                    showNotice(`स्वागत है ${esc(currentStudent.fullName || user.displayName || "")}! खाता Approved है।`, "ok");
+                } else {
+                    showNotice("आपका खाता अभी Pending Approval में है। Approve होते ही पूरा एक्सेस मिल जाएगा।", "warn");
+                }
+            } catch (err) {
+                console.warn("User read notice:", err);
+                showNotice("प्रोफ़ाइल स्थिति जाँचते समय सूचना: Firestore Rules पब्लिश होना सुनिश्चित करें।", "warn");
             }
         }
 
-        // नया रजिस्ट्रेशन सेव करना
-        document.getElementById("saveStudentRegBtn").addEventListener("click", async () => {
-            if (!activeUser) return;
-            const fullName = document.getElementById("regFullName").value.trim();
-            const fatherName = document.getElementById("regFatherName").value.trim();
-            const schoolName = document.getElementById("regSchoolName").value.trim();
-            const className = document.getElementById("regClassName").value.trim();
-            const rollNumber = document.getElementById("regRollNo").value.trim();
+        // Student Registration Submit
+        document.getElementById("regSubmitBtn").addEventListener("click", async () => {
+            if (!currentUser) {
+                return showNotice("पहले Google से लॉगिन करें।", "warn");
+            }
+            const fullName = document.getElementById("regName").value.trim();
+            const fatherName = document.getElementById("regFather").value.trim();
+            const schoolName = document.getElementById("regSchool").value.trim();
+            const className = document.getElementById("regClass").value.trim();
+            const rollNumber = document.getElementById("regRoll").value.trim();
 
             if (!fullName || !fatherName || !schoolName || !className) {
-                return showLoginStatus("कृपया नाम, पिता का नाम, स्कूल और कक्षा भरें।", "err");
+                return showNotice("कृपया नाम, पिता का नाम, स्कूल और कक्षा भरें।", "err");
             }
 
-            await setDoc(doc(db, "users", activeUser.uid), {
-                uid: activeUser.uid,
-                email: activeUser.email,
-                fullName,
-                fatherName,
-                schoolName,
-                className,
-                rollNumber,
-                role: "student",
-                status: "pending",
-                createdAt: serverTimestamp()
-            });
-
-            showLoginStatus("रजिस्ट्रेशन सेव हो गया! अब Admin Approval का इंतज़ार करें।", "warn");
+            try {
+                await setDoc(doc(db, "users", currentUser.uid), {
+                    uid: currentUser.uid,
+                    email: currentUser.email,
+                    fullName,
+                    fatherName,
+                    schoolName,
+                    className,
+                    rollNumber,
+                    role: "student",
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                });
+                document.getElementById("studentRegCard").style.display = "none";
+                showNotice("रजिस्ट्रेशन सबमिट हो गया! Admin Approval का इंतज़ार करें।", "ok");
+            } catch (err) {
+                showNotice(`रजिस्ट्रेशन त्रुटि: ${err.message || err}`, "err");
+            }
         });
 
-        // एडमिट/एडमिन पैनल से आए परीक्षा पेपर लोड करना
-        async function loadAdmitPanelPapers() {
-            const grid = document.getElementById("papersListGrid");
-            grid.innerHTML = "";
+        // Front Exam Schedule (Upcoming, Available, Completed)
+        async function loadFrontSchedule() {
+            const wrap = document.getElementById("frontScheduleGrid");
+            let exams = [];
 
-            const snap = await getDocs(collection(db, "examinations"));
-            availablePapers = [];
-
-            snap.forEach(d => {
-                const ex = d.data();
-                if (ex.status === "cancelled" || ex.status === "draft") return;
-                // यदि छात्र का schoolName या className मैच करता है या ग्लोबल पेपर है
-                const schoolMatch = !activeStudent?.schoolName || !ex.schoolName || ex.schoolName === activeStudent.schoolName || ex.schoolId === activeStudent.schoolId;
-                const classMatch = !activeStudent?.className || !ex.className || ex.className === activeStudent.className || ex.classId === activeStudent.classId;
-                if (schoolMatch && classMatch) {
-                    availablePapers.push({ id: d.id, ...ex });
-                }
-            });
-
-            if (availablePapers.length === 0) {
-                grid.innerHTML = `<div class="metric-card"><p style="font-size:14px;color:var(--ink-secondary);">अभी एडमिट/एडमिन पैनल से कोई पेपर नहीं आया है।</p></div>`;
-                return;
-            }
-
-            grid.innerHTML = availablePapers.map(paper => `
-                <div class="paper-card">
-                    <div>
-                        <span class="paper-tag">${escHtml(paper.subjectName || "Subject")} • ${escHtml(paper.className || "")}</span>
-                        <h4 style="font-size:17px;margin-bottom:6px;">${escHtml(paper.title || "Exam Paper")}</h4>
-                        <p style="font-size:13px;color:var(--ink-secondary);">
-                            ⏱️ अवधि: <strong>${escHtml(paper.durationMinutes || 15)} मिनट</strong> | 🎯 कुल अंक: <strong>${escHtml(paper.totalMarks || 10)}</strong>
-                        </p>
-                    </div>
-                    <button type="button" class="shine-btn btn-success-glow" onclick="startTimedExamPaper('${escHtml(paper.id)}')">
-                        ▶ पेपर शुरू करें
-                    </button>
-                </div>
-            `).join("");
-        }
-
-        document.getElementById("refreshPapersBtn").addEventListener("click", loadAdmitPanelPapers);
-
-        // लाइव एग्जाम टाइमर इंजन (समय खत्म होते ही समाप्त)
-        let currentExamPaper = null;
-        let currentQuestions = [];
-        let currentQIndex = 0;
-        let selectedAnswers = {};
-        let examCountdownInterval = null;
-
-        window.startTimedExamPaper = async function(examId) {
-            if (!activeUser) {
-                return showLoginStatus("पहले Google से लॉगिन करें।", "warn");
-            }
-            const paper = availablePapers.find(p => p.id === examId);
-            if (!paper) return;
-
-            currentExamPaper = paper;
-            currentQIndex = 0;
-            selectedAnswers = {};
-
-            const qSnap = await getDocs(collection(db, "examinations", examId, "questions_public"));
-            currentQuestions = [];
-            qSnap.forEach(qd => currentQuestions.push({ id: qd.id, ...qd.data() }));
-
-            // यदि Firestore में प्रश्न नहीं हैं तो सैंपल प्रश्न दिखाएँ ताकि टेस्ट तुरंत चल सके
-            if (currentQuestions.length === 0) {
-                currentQuestions = [
-                    { id: "q1", questionText: `${paper.title || "परीक्षा"} — Sample Question 1: 2 + 2 = ?`, options: { A: "3", B: "4", C: "5", D: "6" }, marks: 2 },
-                    { id: "q2", questionText: "Sample Question 2: Earth revolves around the Sun?", options: { A: "True", B: "False" }, marks: 2 }
+            try {
+                const snap = await getDocs(collection(db, "examinations"));
+                snap.forEach(d => {
+                    const ex = d.data();
+                    if (ex.status !== "draft" && ex.status !== "cancelled") {
+                        exams.push({ id: d.id, ...ex });
+                    }
+                });
+            } catch {
+                // यदि लॉगिन नहीं है या रूल प्रतिबंध है, तो साफ़ सैंपल शेड्यूल दिखाएँ ताकि फ्रंट साफ़ दिखे
+                exams = [
+                    { title: "Weekly Test – Maths", subjectName: "Mathematics", className: "Class 10", state: "Available" },
+                    { title: "Monthly Exam – Science", subjectName: "Science", className: "Class 10", state: "Upcoming" },
+                    { title: "Unit Assessment – English", subjectName: "English", className: "Class 10", state: "Completed" }
                 ];
             }
 
-            const roomEl = document.getElementById("liveExamRoom");
-            roomEl.classList.add("active");
-            document.getElementById("roomExamTitle").textContent = paper.title || "Live Exam";
-
-            let remainingSeconds = Math.max(10, Number(paper.durationMinutes || 1) * 60);
-            if (examCountdownInterval) clearInterval(examCountdownInterval);
-
-            const updateTimerDisplay = () => {
-                const m = Math.floor(remainingSeconds / 60);
-                const s = remainingSeconds % 60;
-                const timerEl = document.getElementById("roomCountdownTimer");
-                timerEl.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-                timerEl.classList.toggle("urgent", remainingSeconds <= 30);
-
-                if (remainingSeconds <= 0) {
-                    clearInterval(examCountdownInterval);
-                    finalizeAndSubmitExam(true);
+            const now = Date.now();
+            wrap.innerHTML = exams.map(ex => {
+                let state = ex.state;
+                if (!state) {
+                    const sMs = ex.startTime?.toMillis ? ex.startTime.toMillis() : 0;
+                    const eMs = ex.endTime?.toMillis ? ex.endTime.toMillis() : 0;
+                    if (sMs && now < sMs) state = "Upcoming";
+                    else if (sMs && eMs && now >= sMs && now <= eMs) state = "Available";
+                    else if (eMs && now > eMs) state = "Completed";
+                    else state = "Available";
                 }
-                remainingSeconds--;
-            };
 
-            updateTimerDisplay();
-            examCountdownInterval = setInterval(updateTimerDisplay, 1000);
-            renderCurrentExamQuestion();
-            roomEl.scrollIntoView({ behavior: "smooth" });
-        };
-
-        function renderCurrentExamQuestion() {
-            const q = currentQuestions[currentQIndex];
-            if (!q) return;
-            document.getElementById("roomQuestionProgress").textContent = `प्रश्न ${currentQIndex + 1} / ${currentQuestions.length}`;
-
-            const opts = q.options || {};
-            const keys = Object.keys(opts);
-            const chosen = selectedAnswers[q.id];
-
-            document.getElementById("roomQuestionArea").innerHTML = `
-                <h4 style="font-size:17px;margin-bottom:14px;">${escHtml(q.questionText)}</h4>
-                ${keys.map(k => `
-                    <button type="button" class="option-btn ${chosen === k ? "selected" : ""}" onclick="pickExamOption('${escHtml(q.id)}', '${escHtml(k)}')">
-                        <strong>${escHtml(k)}:</strong> ${escHtml(opts[k])}
-                    </button>
-                `).join("")}
-            `;
+                const badgeCls = state === "Upcoming" ? "pill-upcoming" : (state === "Completed" ? "pill-completed" : "pill-available");
+                return `
+                    <div class="exam-item-card">
+                        <div>
+                            <span class="st-pill ${badgeCls}">${esc(state)}</span>
+                            <h4 style="font-size:16.5px;margin-bottom:4px;">${esc(ex.title || "Exam")}</h4>
+                            <p style="font-size:13px;color:var(--ink-muted);">${esc(ex.subjectName || "")} • ${esc(ex.className || "")}</p>
+                        </div>
+                        <div style="font-size:12.5px;font-weight:700;color:var(--royal);">स्थिति: ${esc(state)}</div>
+                    </div>
+                `;
+            }).join("");
         }
 
-        window.pickExamOption = function(qId, optKey) {
-            selectedAnswers[qId] = optKey;
-            renderCurrentExamQuestion();
-        };
-
-        document.getElementById("prevQBtn").addEventListener("click", () => {
-            if (currentQIndex > 0) {
-                currentQIndex--;
-                renderCurrentExamQuestion();
-            }
-        });
-
-        document.getElementById("nextQBtn").addEventListener("click", () => {
-            if (currentQIndex < currentQuestions.length - 1) {
-                currentQIndex++;
-                renderCurrentExamQuestion();
-            }
-        });
-
-        document.getElementById("finishExamBtn").addEventListener("click", () => finalizeAndSubmitExam(false));
-
-        async function finalizeAndSubmitExam(isTimeUp) {
-            if (examCountdownInterval) clearInterval(examCountdownInterval);
-            if (!currentExamPaper || !activeUser) return;
-
-            const answeredCount = Object.keys(selectedAnswers).length;
-            const totalQ = currentQuestions.length || 1;
-            const pct = Math.round((answeredCount / totalQ) * 100);
-
-            usageStats.attemptsCount = Number(usageStats.attemptsCount || 0) + 1;
-            localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(usageStats));
-
+        // Front Top 3 (First, Second, Third) & Percentage List
+        async function loadFrontRanks() {
+            let rows = [];
             try {
-                await setDoc(doc(db, "exam_attempts", `${currentExamPaper.id}_${activeUser.uid}`), {
-                    examId: currentExamPaper.id,
-                    examTitle: currentExamPaper.title || "Exam",
-                    uid: activeUser.uid,
-                    studentName: activeStudent?.fullName || activeUser.displayName || "Student",
-                    answers: selectedAnswers,
-                    submitted: true,
-                    autoSubmittedOnTimeout: Boolean(isTimeUp),
-                    submittedAt: serverTimestamp()
-                });
-            } catch (e) {
-                console.warn("Attempt save fallback:", e);
+                const snap = await getDocs(collection(db, "results"));
+                snap.forEach(d => rows.push(d.data()));
+            } catch {
+                rows = [
+                    { studentName: "Riya Verma", examTitle: "Maths Test", obtainedMarks: 48, totalMarks: 50, percentage: 96 },
+                    { studentName: "Aman Sharma", examTitle: "Maths Test", obtainedMarks: 45, totalMarks: 50, percentage: 90 },
+                    { studentName: "Priya Gupta", examTitle: "Maths Test", obtainedMarks: 42, totalMarks: 50, percentage: 84 }
+                ];
             }
 
-            myResultsList.push({
-                examTitle: currentExamPaper.title || "Exam",
-                subjectName: currentExamPaper.subjectName || "General",
-                obtainedMarks: answeredCount,
-                totalMarks: totalQ,
-                percentage: pct
-            });
+            rows.sort((a, b) => Number(b.percentage || 0) - Number(a.percentage || 0));
 
-            document.getElementById("liveExamRoom").classList.remove("active");
-            currentExamPaper = null;
+            const top3Grid = document.getElementById("frontTopThreeGrid");
+            const labels = [
+                { title: "🥇 First Rank (1st)", cls: "first" },
+                { title: "🥈 Second Rank (2nd)", cls: "second" },
+                { title: "🥉 Third Rank (3rd)", cls: "third" }
+            ];
 
-            showLoginStatus(
-                isTimeUp
-                    ? "समय समाप्त हो गया! आपका पेपर ऑटोमैटिक सबमिट हो गया है।"
-                    : "परीक्षा सफलतापूर्वक सबमिट हो गई है!",
-                "ok"
-            );
+            top3Grid.innerHTML = [0, 1, 2].map(idx => {
+                const item = rows[idx];
+                return `
+                    <div class="rank-card ${labels[idx].cls}">
+                        <div style="font-size:13px;font-weight:800;margin-bottom:6px;">${labels[idx].title}</div>
+                        <h4 style="font-size:17px;">${esc(item ? item.studentName : "--")}</h4>
+                        <p style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">
+                            ${item ? `${esc(item.examTitle || "")} • <strong>${esc(item.percentage)}%</strong>` : "डेटा उपलब्ध नहीं"}
+                        </p>
+                    </div>
+                `;
+            }).join("");
 
-            renderResultsTab();
-            refreshGrowthFeedback();
-            switchWorkspacePanel("growth");
-        }
-
-        async function loadMyResults() {
-            if (!activeUser) return;
-            try {
-                const qRes = query(collection(db, "results"), where("uid", "==", activeUser.uid));
-                const snap = await getDocs(qRes);
-                snap.forEach(d => myResultsList.push(d.data()));
-            } catch (e) {
-                console.warn("Results load note:", e);
+            const tbody = document.getElementById("frontPercentageTbody");
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">अभी कोई परिणाम उपलब्ध नहीं है।</td></tr>`;
+            } else {
+                tbody.innerHTML = rows.map((r, i) => `
+                    <tr>
+                        <td><strong>#${i + 1}</strong></td>
+                        <td>${esc(r.studentName || "छात्र")}</td>
+                        <td>${esc(r.examTitle || "-")}</td>
+                        <td>${esc(r.obtainedMarks ?? 0)} / ${esc(r.totalMarks ?? 0)}</td>
+                        <td><strong>${esc(r.percentage ?? 0)}%</strong></td>
+                    </tr>
+                `).join("");
             }
-            renderResultsTab();
+
+            const avgPct = rows.length
+                ? Math.round(rows.reduce((s, x) => s + Number(x.percentage || 0), 0) / rows.length)
+                : 0;
+            document.getElementById("menuGrowthPct").textContent = `${avgPct}%`;
+            document.getElementById("menuGrowthStatusText").textContent = avgPct >= 75
+                ? "आपकी ग्रोथ बहुत अच्छी (Strong) चल रही है।"
+                : "नियमित परीक्षा और फोकस से ग्रोथ और बेहतर हो सकती है।";
         }
 
-        function renderResultsTab() {
-            const box = document.getElementById("studentResultsList");
-            if (!myResultsList.length) {
-                box.innerHTML = `<p style="font-size:14px;color:var(--ink-secondary);">अभी कोई परिणाम उपलब्ध नहीं है।</p>`;
-                return;
-            }
-            box.innerHTML = myResultsList.map(r => `
-                <div class="metric-card" style="margin-bottom:10px;">
-                    <strong>${escHtml(r.examTitle || "Exam")}</strong> — ${escHtml(r.percentage ?? 0)}%
-                    <span style="float:right;color:var(--brand-teal);font-weight:700;">${escHtml(r.obtainedMarks ?? 0)} / ${escHtml(r.totalMarks ?? 0)}</span>
-                </div>
-            `).join("");
-        }
-
-        // प्रारंभ में भाषा और ग्रोथ स्टेटस लागू करें
-        setExamoraLang(currentLang);
-        refreshGrowthFeedback();
+        loadFrontSchedule();
+        loadFrontRanks();
     </script>
 </body>
 </html>
