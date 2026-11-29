@@ -1,942 +1,2983 @@
+```html
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXAMORA – स्टूडेंट एग्जाम, शेड्यूल एवं रैंक पोर्टल</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXAMORA — Next-Gen Student Learning & Examination Portal</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --bg-page: #f4f7fb;
-            --bg-card: #ffffff;
-            --bg-soft: #eef3fb;
-            --ink-dark: #131c31;
-            --ink-muted: #526077;
-            --line-soft: #e2e8f0;
-            --royal: #2563eb;
-            --violet: #7c3aed;
-            --teal: #0d9488;
-            --emerald: #10b981;
-            --amber: #f59e0b;
-            --rose: #e11d48;
-            --glow-blue: rgba(37, 99, 235, 0.38);
-            --glow-violet: rgba(124, 58, 237, 0.34);
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --shadow-card: 0 10px 28px -8px rgba(19, 28, 49, 0.08);
-        }
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-        body {
-            font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-page);
-            color: var(--ink-dark);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
+  <!-- jsPDF for Official Downloadable Result Marksheet PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* चमकने वाले क्लिकेबल बटन्स */
-        .glow-btn {
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: linear-gradient(135deg, var(--royal), var(--violet));
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 14.5px;
-            font-weight: 700;
-            padding: 11px 20px;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 6px 18px var(--glow-blue), 0 0 12px var(--glow-violet);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .glow-btn::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 55%;
-            height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
-            transform: skewX(-24deg);
-            animation: btnGlowSweep 3.4s infinite;
-        }
-
-        @keyframes btnGlowSweep {
-            0% { left: -100%; }
-            35% { left: 160%; }
-            100% { left: 160%; }
-        }
-
-        .glow-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(37, 99, 235, 0.52), 0 0 18px rgba(124, 58, 237, 0.45);
-        }
-
-        .glow-btn:disabled {
-            background: #94a3b8;
-            box-shadow: none;
-            cursor: not-allowed;
-        }
-
-        .glow-btn:disabled::after {
-            display: none;
-        }
-
-        .btn-green {
-            background: linear-gradient(135deg, #059669, var(--teal));
-            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.36);
-        }
-
-        .btn-red {
-            background: linear-gradient(135deg, #dc2626, var(--rose));
-            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
-        }
-
-        /* टॉप हेडर */
-        header {
-            background: #ffffff;
-            border-bottom: 1px solid var(--line-soft);
-            position: sticky;
-            top: 0;
-            z-index: 900;
-        }
-
-        .nav-row {
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .brand-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .menu-trigger {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, var(--royal), var(--violet));
-            color: #ffffff;
-            border: none;
-            font-size: 21px;
-            cursor: pointer;
-            box-shadow: 0 4px 14px var(--glow-blue);
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .logo-mark {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, var(--royal), var(--violet));
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .brand-text {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--ink-dark);
-        }
-
-        .brand-text span {
-            color: var(--royal);
-        }
-
-        /* स्लाइड-आउट मेनू (अंदर के सारे फीचर्स यहाँ) */
-        .menu-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(19, 28, 49, 0.45);
-            z-index: 1200;
-            display: none;
-        }
-
-        .menu-backdrop.open {
-            display: block;
-        }
-
-        .side-drawer {
-            position: fixed;
-            top: 0;
-            left: -290px;
-            width: 280px;
-            height: 100vh;
-            background: #162038;
-            color: #ffffff;
-            z-index: 1300;
-            display: flex;
-            flex-direction: column;
-            transition: left 0.25s ease;
-        }
-
-        .side-drawer.open {
-            left: 0;
-        }
-
-        .drawer-head {
-            padding: 18px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .drawer-close {
-            background: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-        }
-
-        .drawer-nav {
-            padding: 14px 12px;
-            flex: 1;
-            overflow-y: auto;
-        }
-
-        .drawer-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .drawer-item-btn {
-            width: 100%;
-            text-align: left;
-            background: transparent;
-            border: none;
-            color: #cbd5e1;
-            padding: 11px 14px;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .drawer-item-btn:hover, .drawer-item-btn.active {
-            background: linear-gradient(135deg, var(--royal), var(--violet));
-            color: #ffffff;
-        }
-
-        .drawer-foot {
-            padding: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        /* मुख्य पेज सेक्शन्स */
-        .main-wrap {
-            padding: 28px 0 60px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-card);
-            margin-bottom: 22px;
-        }
-
-        .login-box {
-            max-width: 520px;
-            margin: 0 auto 26px;
-            text-align: center;
-        }
-
-        .reg-box {
-            max-width: 720px;
-            margin: 0 auto 26px;
-            display: none;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            margin: 14px 0 18px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 11px 13px;
-            border-radius: 10px;
-            border: 1.5px solid var(--line-soft);
-            background: #f8fafc;
-            font-family: inherit;
-            font-size: 14px;
-            color: var(--ink-dark);
-        }
-
-        #statusNotice {
-            margin-top: 14px;
-            padding: 12px 15px;
-            border-radius: 11px;
-            font-size: 13.5px;
-            font-weight: 600;
-            display: none;
-            text-align: left;
-            word-break: break-word;
-        }
-
-        .n-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-        .n-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
-        .n-err  { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-        .n-ok   { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-
-        /* फ्रंट पर दिखने वाले सेक्शन्स: Exam Schedule + Top Rankers */
-        .section-head {
-            font-size: 21px;
-            font-weight: 800;
-            margin-bottom: 14px;
-            color: var(--ink-dark);
-        }
-
-        .schedule-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 26px;
-        }
-
-        .exam-item-card {
-            background: #ffffff;
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 18px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .st-pill {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .pill-upcoming  { background: #e0e7ff; color: #3730a3; }
-        .pill-available { background: #d1fae5; color: #065f46; }
-        .pill-completed { background: #f1f5f9; color: #475569; }
-
-        .rank-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .rank-card {
-            background: #ffffff;
-            border: 1px solid var(--line-soft);
-            border-radius: var(--radius-md);
-            padding: 18px;
-            box-shadow: var(--shadow-card);
-        }
-
-        .rank-card.first  { border-top: 4px solid #f59e0b; }
-        .rank-card.second { border-top: 4px solid #64748b; }
-        .rank-card.third  { border-top: 4px solid #d97706; }
-
-        /* मेनू से खुलने वाले डिटेल पैनल */
-        .menu-detail-panel {
-            display: none;
-        }
-
-        .menu-detail-panel.active {
-            display: block;
-        }
-
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-
-        .mini-stat {
-            background: var(--bg-soft);
-            border: 1px solid var(--line-soft);
-            border-radius: 12px;
-            padding: 16px;
-        }
-
-        .mini-stat span {
-            display: block;
-            font-size: 12.5px;
-            color: var(--ink-muted);
-            font-weight: 600;
-        }
-
-        .mini-stat strong {
-            font-size: 24px;
-            font-weight: 800;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
-
-        th, td {
-            padding: 11px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--line-soft);
-        }
-
-        th {
-            background: #f8fafc;
-            font-weight: 700;
-        }
-
-        @media (max-width: 900px) {
-            .schedule-grid, .rank-grid, .stats-row {
-                grid-template-columns: 1fr;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#2563EB',
+              indigo: '#4F46E5',
+              purple: '#7C3AED',
+              violet: '#9333EA',
+              light: '#F8FAFF',
             }
+          },
+          boxShadow: {
+            'glow-blue': '0 10px 30px -5px rgba(37, 99, 235, 0.35)',
+            'glow-purple': '0 10px 30px -5px rgba(124, 58, 237, 0.40)',
+            'card-soft': '0 10px 40px -10px rgba(30, 41, 59, 0.08)',
+          }
         }
+      }
+    };
+  </script>
 
-        @media (max-width: 600px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F7FE;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* "Chamkila" Glossy Glowing Button with Light Sweep Effect */
+    .btn-chamkila {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2563EB 0%, #6366F1 48%, #9333EA 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 8px 25px -4px rgba(99, 102, 241, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-chamkila::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.48) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-25deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn-chamkila:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -4px rgba(124, 58, 237, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-chamkila:hover::before {
+      left: 140%;
+    }
+
+    .btn-chamkila:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Secondary Glossy Pill Button */
+    .btn-chamkila-outline {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+      border: 1.5px solid rgba(124, 58, 237, 0.25);
+      color: #4F46E5;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.12);
+      transition: all 0.25s ease;
+    }
+
+    .btn-chamkila-outline:hover {
+      border-color: #7C3AED;
+      background: linear-gradient(135deg, #EEF2FF 0%, #F3E8FF 100%);
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Glass & Glossy Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 36px -8px rgba(37, 99, 235, 0.08);
+    }
+
+    .chamkila-banner {
+      background: linear-gradient(125deg, #1D4ED8 0%, #4F46E5 50%, #7E22CE 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chamkila-banner::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -15%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Animated Shimmer Loader */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(99, 102, 241, 0.45); }
+      50% { box-shadow: 0 0 34px rgba(168, 85, 247, 0.75); }
+    }
+
+    .glow-ring {
+      animation: pulseGlow 2.6s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EEF2FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3B82F6, #8B5CF6);
+      border-radius: 9999px;
+    }
+
+    /* Hide scrollbar for mobile horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen antialiased selection:bg-purple-600 selection:text-white">
 
-    <!-- टॉप हेडर + मेनू बटन -->
-    <header>
-        <div class="container nav-row">
-            <div class="brand-left">
-                <button type="button" id="openMenuBtn" class="menu-trigger" title="मेनू खोलें">☰</button>
-                <a href="./" class="brand-logo" id="homeBrandLink">
-                    <div class="logo-mark">E</div>
-                    <div class="brand-text">EXAM<span>ORA</span></div>
-                </a>
+  <!-- GLOBAL TOAST / NOTIFICATION BANNER (Replaces alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- INITIAL SPLASH / AUTH CHECK LOADER -->
+  <div id="global-loader" class="fixed inset-0 z-[9000] bg-gradient-to-br from-blue-950 via-indigo-950 to-purple-950 flex flex-col items-center justify-center text-white transition-opacity duration-500">
+    <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center shadow-glow-purple glow-ring mb-5">
+      <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
+    </div>
+    <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">EXAMORA</h1>
+    <p class="text-blue-200/80 text-sm mt-1.5 font-medium">Connecting securely to Student Cloud...</p>
+    <div class="mt-6 w-48 h-1.5 bg-white/15 rounded-full overflow-hidden">
+      <div class="h-full w-1/2 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 rounded-full animate-pulse"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 1 & 2: AUTHENTICATION & STUDENT REGISTRATION PORTAL
+  ====================================================================== -->
+  <section id="auth-view" class="hidden min-h-screen flex flex-col lg:flex-row bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950 relative overflow-hidden">
+    <!-- Decorative Ambient Glowing Orbs -->
+    <div class="absolute top-[-10%] left-[-8%] w-96 h-96 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-[-12%] right-[-6%] w-[28rem] h-[28rem] bg-purple-600/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Left Branding & Highlights Column -->
+    <div class="lg:w-5/12 p-8 sm:p-12 lg:p-16 flex flex-col justify-between text-white relative z-10">
+      <div>
+        <div class="inline-flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center shadow-glow-purple glow-ring">
+            <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
+          </div>
+          <div>
+            <span class="text-2xl font-extrabold tracking-tight block leading-none">EXAMORA</span>
+            <span class="text-[11px] uppercase tracking-[0.22em] text-blue-300 font-semibold">Student Facility</span>
+          </div>
+        </div>
+
+        <div class="mt-10 lg:mt-16">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Live AI-Powered Learning & CBT Suite
+          </span>
+          <h1 class="mt-5 text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-tight">
+            Unlock Your <span class="bg-gradient-to-r from-cyan-300 via-blue-300 to-purple-300 bg-clip-text text-transparent">Academic Excellence</span> with Examora.
+          </h1>
+          <p class="mt-4 text-blue-100/80 text-sm sm:text-base leading-relaxed max-w-md">
+            Access interactive courses, live classes, curated study PDFs, real-time CBT mock exams, and instant downloadable performance scorecards in one unified portal.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature Highlights -->
+      <div class="hidden sm:grid grid-cols-2 gap-4 mt-10">
+        <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md">
+          <div class="w-9 h-9 rounded-xl bg-blue-500/30 flex items-center justify-center text-cyan-300 mb-2.5">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3 class="font-bold text-sm">Real CBT Exam Engine</h3>
+          <p class="text-xs text-blue-200/75 mt-1">Auto-save, countdown timer & instant analytics.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md">
+          <div class="w-9 h-9 rounded-xl bg-purple-500/30 flex items-center justify-center text-purple-300 mb-2.5">
+            <i class="fa-solid fa-file-pdf"></i>
+          </div>
+          <h3 class="font-bold text-sm">Digital Marksheets</h3>
+          <p class="text-xs text-blue-200/75 mt-1">One-click official PDF scorecards & certificates.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Auth Card Column -->
+    <div class="lg:w-7/12 flex items-center justify-center p-5 sm:p-10 relative z-10">
+      <div class="w-full max-w-xl bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white p-6 sm:p-10">
+        <!-- Mode Switch Tabs -->
+        <div class="flex p-1.5 bg-slate-100 rounded-2xl mb-7">
+          <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all btn-chamkila">
+            <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Student Login
+          </button>
+          <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition-all">
+            <i class="fa-solid fa-user-plus mr-1.5"></i> New Registration
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="space-y-5" onsubmit="handleLogin(event)">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Welcome Back, Scholar!</h2>
+            <p class="text-sm text-slate-500 mt-1">Sign in with your registered email or mobile ID to enter your portal.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address or Mobile Number</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-indigo-500">
+                <i class="fa-solid fa-envelope"></i>
+              </span>
+              <input id="login-identifier" type="text" required placeholder="student@examora.edu or 9876543210"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm font-medium transition-all" />
             </div>
-            <div id="headerUserBadge" style="font-size:13px;font-weight:700;color:var(--royal);"></div>
-        </div>
-    </header>
+          </div>
 
-    <!-- स्लाइड-आउट मेनू (अंदर जाकर एक-एक फीचर यहाँ से जाँच करें) -->
-    <div id="menuBackdrop" class="menu-backdrop"></div>
-    <aside id="sideDrawer" class="side-drawer">
-        <div class="drawer-head">
-            <h3>EXAMORA मेनू</h3>
-            <button type="button" id="closeMenuBtn" class="drawer-close">&times;</button>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Password</label>
+              <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-bold text-indigo-600 hover:text-purple-600 transition-colors">
+                Forgot Password?
+              </button>
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-indigo-500">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input id="login-password" type="password" required placeholder="••••••••"
+                class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm font-medium transition-all" />
+              <button type="button" onclick="togglePasswordVisibility('login-password', 'login-eye-icon')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-indigo-600">
+                <i id="login-eye-icon" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="login-remember" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500" />
+              <span class="text-xs font-semibold text-slate-600">Remember me on this device</span>
+            </label>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="w-full py-3.5 px-6 rounded-xl btn-chamkila text-sm tracking-wide flex items-center justify-center gap-2">
+            <span>Login to Student Dashboard</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <div class="relative flex py-2 items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Or continue with</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+
+          <button type="button" onclick="handleGoogleLogin()" class="w-full py-3 px-4 rounded-xl btn-chamkila-outline text-sm flex items-center justify-center gap-2.5">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5" onerror="this.style.display='none'" />
+            <span>Continue with Google Account</span>
+          </button>
+
+          <p class="text-center text-xs text-slate-500 pt-1">
+            Don't have a student account yet?
+            <button type="button" onclick="switchAuthTab('register')" class="font-bold text-indigo-600 hover:text-purple-600 underline">Register Now</button>
+          </p>
+        </form>
+
+        <!-- REGISTRATION FORM -->
+        <form id="register-form" class="hidden space-y-4" onsubmit="handleRegister(event)">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Create Student Account</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Enroll in EXAMORA to unlock personalized courses, exams & analytics.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+              <input id="reg-name" type="text" required placeholder="Aarav Sharma"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Mobile Number *</label>
+              <input id="reg-mobile" type="tel" required placeholder="+91 9876543210"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm font-medium" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email Address *</label>
+            <input id="reg-email" type="email" required placeholder="aarav.sharma@student.edu"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none text-sm font-medium" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Course / Class *</label>
+              <select id="reg-course" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium">
+                <option value="Class 10 (Foundation)">Class 10 (Foundation)</option>
+                <option value="Class 11 (Science)">Class 11 (Science)</option>
+                <option value="Class 12 (Science & Maths)" selected>Class 12 (Science & Maths)</option>
+                <option value="JEE / NEET Target">JEE / NEET Target</option>
+                <option value="B.Tech / B.Sc Computer Science">B.Tech / B.Sc Computer Science</option>
+                <option value="Competitive Aptitude">Competitive Aptitude</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Board / University *</label>
+              <select id="reg-board" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium">
+                <option value="CBSE Board" selected>CBSE Board</option>
+                <option value="ICSE / ISC Board">ICSE / ISC Board</option>
+                <option value="State Board">State Board</option>
+                <option value="NTA National Testing">NTA National Testing</option>
+                <option value="State Technical University">State Technical University</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password *</label>
+              <div class="relative">
+                <input id="reg-password" type="password" required minlength="6" placeholder="Min 6 characters"
+                  class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium" />
+                <button type="button" onclick="togglePasswordVisibility('reg-password', 'reg-eye-1')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-indigo-600">
+                  <i id="reg-eye-1" class="fa-solid fa-eye text-xs"></i>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Confirm Password *</label>
+              <div class="relative">
+                <input id="reg-confirm-password" type="password" required minlength="6" placeholder="Re-enter password"
+                  class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium" />
+                <button type="button" onclick="togglePasswordVisibility('reg-confirm-password', 'reg-eye-2')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-indigo-600">
+                  <i id="reg-eye-2" class="fa-solid fa-eye text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="w-full py-3.5 px-6 rounded-xl btn-chamkila text-sm tracking-wide flex items-center justify-center gap-2 mt-2">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Create My Student Account</span>
+          </button>
+
+          <p class="text-center text-xs text-slate-500">
+            Already registered with Examora?
+            <button type="button" onclick="switchAuthTab('login')" class="font-bold text-indigo-600 hover:text-purple-600 underline">Sign In Here</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3 & 4: AUTHENTICATED STUDENT PORTAL SHELL
+  ====================================================================== -->
+  <div id="portal-shell" class="hidden min-h-screen flex bg-[#F4F7FE]">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- SIDEBAR NAVIGATION (13 ITEMS) -->
+    <aside id="portal-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-slate-950 via-indigo-950 to-purple-950 text-white flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl">
+      <!-- Brand Header -->
+      <div class="p-5 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center shadow-glow-purple">
+            <i class="fa-solid fa-graduation-cap text-lg text-white"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight block leading-none">EXAMORA</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-blue-300 font-semibold">Student Portal</span>
+          </div>
         </div>
-        <nav class="drawer-nav">
-            <ul class="drawer-list">
-                <li><button type="button" class="drawer-item-btn active" data-panel="overview" onclick="openMenuFeature('overview')">🏠 फ्रंट शेड्यूल और टॉप रैंक</button></li>
-                <li><button type="button" class="drawer-item-btn" data-panel="growth" onclick="openMenuFeature('growth')">📈 ग्रोथ, फोकस और उपयोग जाँचें</button></li>
-                <li><button type="button" class="drawer-item-btn" data-panel="results" onclick="openMenuFeature('results')">📊 परिणाम और प्रतिशत सूची</button></li>
-                <li><button type="button" class="drawer-item-btn" data-panel="profile" onclick="openMenuFeature('profile')">👤 छात्र प्रोफ़ाइल</button></li>
-            </ul>
-        </nav>
-        <div class="drawer-foot">
-            <button type="button" id="drawerLogoutBtn" class="glow-btn btn-red" style="width:100%;">लॉगआउट</button>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Student Mini Card in Sidebar -->
+      <div class="mx-4 mt-4 p-3.5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md flex items-center gap-3">
+        <div id="sidebar-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center font-extrabold text-sm text-white shrink-0 shadow-md">
+          ST
         </div>
+        <div class="min-w-0 flex-1">
+          <p id="sidebar-student-name" class="text-sm font-bold truncate">Loading Student...</p>
+          <p id="sidebar-student-course" class="text-[11px] text-blue-200/80 truncate">Syncing Profile...</p>
+        </div>
+      </div>
+
+      <!-- 13 Navigation Links -->
+      <nav id="sidebar-nav-list" class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm font-medium">
+        <!-- Populated dynamically for clean active state management -->
+      </nav>
+
+      <!-- Logout Button (Item 13) -->
+      <div class="p-4 border-t border-white/10">
+        <button onclick="handleLogout()" class="w-full py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-500/30 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout Account</span>
+        </button>
+      </div>
     </aside>
 
-    <main class="container main-wrap">
+    <!-- MAIN CONTENT WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+      <!-- Top Sticky Header -->
+      <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+          <div>
+            <h2 id="header-page-title" class="text-lg sm:text-xl font-extrabold text-slate-900">Student Dashboard</h2>
+            <p id="header-page-subtitle" class="text-xs text-slate-500 hidden sm:block">Welcome back to your personalized learning command center</p>
+          </div>
+        </div>
 
-        <!-- 1. Google Login सेक्शन -->
-        <div class="card login-box" id="googleLoginCard">
-            <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">छात्र Google लॉगिन</h2>
-            <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;">
-                Google से लॉगिन करें — पहली बार आने पर रजिस्ट्रेशन खुलेगा।
-            </p>
-            <button type="button" id="googleLoginBtn" class="glow-btn" style="width:100%;padding:13px 18px;font-size:15.5px;">
-                Google से लॉगिन करें
+        <div class="flex items-center gap-2.5 sm:gap-3.5">
+          <!-- Sync Button -->
+          <button onclick="refreshStudentData(true)" title="Sync with Firebase Cloud" class="p-2.5 rounded-xl btn-chamkila-outline text-xs sm:text-sm flex items-center gap-1.5">
+            <i id="sync-icon" class="fa-solid fa-rotate"></i>
+            <span class="hidden md:inline">Sync Cloud</span>
+          </button>
+
+          <!-- Notification Bell -->
+          <button onclick="navigateTo('notifications')" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 transition-colors">
+            <i class="fa-solid fa-bell text-base"></i>
+            <span id="notif-badge-count" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Quick Take Exam CTA -->
+          <button onclick="navigateTo('mock-exams')" class="py-2.5 px-4 rounded-xl btn-chamkila text-xs sm:text-sm flex items-center gap-2">
+            <i class="fa-solid fa-bolt"></i>
+            <span class="hidden sm:inline">Attempt Exam</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- DYNAMIC MODULE VIEWPORT -->
+      <main id="module-container" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Active view rendered here -->
+      </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_25px_rgba(15,23,42,0.08)]">
+      <button onclick="navigateTo('dashboard')" data-mobile-nav="dashboard" class="mobile-nav-btn flex flex-col items-center py-1 px-2.5 rounded-xl text-indigo-600">
+        <i class="fa-solid fa-house text-base"></i>
+        <span class="text-[10px] font-bold mt-0.5">Home</span>
+      </button>
+      <button onclick="navigateTo('courses')" data-mobile-nav="courses" class="mobile-nav-btn flex flex-col items-center py-1 px-2.5 rounded-xl text-slate-500">
+        <i class="fa-solid fa-book-open text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Courses</span>
+      </button>
+      <button onclick="navigateTo('mock-exams')" data-mobile-nav="mock-exams" class="mobile-nav-btn flex flex-col items-center py-1 px-3 rounded-2xl btn-chamkila -mt-4 shadow-glow-purple">
+        <i class="fa-solid fa-pen-to-square text-base"></i>
+        <span class="text-[10px] font-bold mt-0.5">Exams</span>
+      </button>
+      <button onclick="navigateTo('results')" data-mobile-nav="results" class="mobile-nav-btn flex flex-col items-center py-1 px-2.5 rounded-xl text-slate-500">
+        <i class="fa-solid fa-chart-line text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Results</span>
+      </button>
+      <button onclick="navigateTo('settings')" data-mobile-nav="settings" class="mobile-nav-btn flex flex-col items-center py-1 px-2.5 rounded-xl text-slate-500">
+        <i class="fa-solid fa-user-gear text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 7: FULL-SCREEN CBT EXAMINATION ENGINE OVERLAY
+  ====================================================================== -->
+  <div id="cbt-exam-overlay" class="hidden fixed inset-0 z-[100] bg-slate-100 flex flex-col">
+    <!-- Top CBT Header -->
+    <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 text-white px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-lg">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-shield-halved text-cyan-300"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 id="cbt-exam-title" class="font-extrabold text-sm sm:text-lg truncate">Examination Title</h3>
+          <p id="cbt-exam-subject" class="text-xs text-blue-200 truncate">Subject • Auto-Save Active</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Auto-save indicator -->
+        <span id="cbt-autosave-badge" class="hidden md:inline-flex items-center gap-1.5 text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full">
+          <i class="fa-solid fa-cloud-check"></i> Saved
+        </span>
+
+        <!-- Countdown Timer -->
+        <div class="bg-slate-950/60 border border-white/20 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
+          <i class="fa-regular fa-clock text-amber-400 animate-pulse"></i>
+          <span id="cbt-timer-display" class="font-mono font-extrabold text-base sm:text-lg tracking-wider text-amber-300">30:00</span>
+        </div>
+
+        <button onclick="openSubmitConfirmModal()" class="py-2 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg transition-all">
+          Submit Exam
+        </button>
+      </div>
+    </div>
+
+    <!-- CBT Body -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Question Display Area -->
+      <div class="lg:col-span-8 bg-white rounded-3xl shadow-card-soft border border-slate-200/80 p-5 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <span id="cbt-q-number" class="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">Question 1 of 10</span>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">+<span id="cbt-q-marks">4</span> Marks</span>
+              <span id="cbt-q-status-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Not Answered</span>
+            </div>
+          </div>
+
+          <h4 id="cbt-q-text" class="mt-6 text-base sm:text-xl font-bold text-slate-900 leading-relaxed">
+            Question prompt loads here...
+          </h4>
+
+          <!-- Options Container -->
+          <div id="cbt-options-container" class="mt-6 space-y-3">
+            <!-- MCQ Options injected here -->
+          </div>
+        </div>
+
+        <!-- CBT Footer Navigation Controls -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="cbtPrevQuestion()" id="cbt-prev-btn" class="py-2.5 px-4 rounded-xl btn-chamkila-outline text-xs sm:text-sm">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Previous
             </button>
-            <div id="statusNotice"></div>
+            <button type="button" onclick="cbtClearResponse()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs sm:text-sm">
+              Clear
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="cbtMarkReviewAndNext()" class="py-2.5 px-4 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-xs sm:text-sm transition-colors">
+              <i class="fa-solid fa-bookmark mr-1"></i> Mark for Review & Next
+            </button>
+            <button type="button" onclick="cbtNextQuestion()" id="cbt-next-btn" class="py-2.5 px-5 rounded-xl btn-chamkila text-xs sm:text-sm">
+              Save & Next <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Question Palette Sidebar -->
+      <div class="lg:col-span-4 bg-white rounded-3xl shadow-card-soft border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-grid-2 text-indigo-600"></i> Question Palette
+          </h4>
+          <p class="text-xs text-slate-500 mt-0.5">Tap any question number to jump directly</p>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 mt-4 p-3 rounded-2xl bg-slate-50 text-[11px] font-semibold">
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span> Answered</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-md bg-purple-600 inline-block"></span> Marked Review</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-md bg-rose-500 inline-block"></span> Not Answered</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-md bg-slate-200 inline-block"></span> Not Visited</div>
+          </div>
+
+          <!-- Number Grid -->
+          <div id="cbt-palette-grid" class="grid grid-cols-5 gap-2.5 mt-5">
+            <!-- Buttons injected dynamically -->
+          </div>
         </div>
 
-        <!-- 2. Student Registration सेक्शन (नए छात्र के लिए) -->
-        <div class="card reg-box" id="studentRegCard">
-            <h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">छात्र रजिस्ट्रेशन</h3>
-            <p style="font-size:13.5px;color:var(--ink-muted);">अपनी जानकारी भरें और सबमिट करें।</p>
-            <div class="form-grid">
-                <input type="text" id="regName" placeholder="पूरा नाम (Full Name) *">
-                <input type="text" id="regFather" placeholder="पिता का नाम (Father's Name) *">
-                <input type="text" id="regSchool" placeholder="स्कूल का नाम (School Name) *">
-                <input type="text" id="regClass" placeholder="कक्षा (Class - उदा. Class 10) *">
-                <input type="text" id="regRoll" placeholder="रोल नंबर (Roll Number)">
-                <input type="text" id="regEmail" readonly>
-            </div>
-            <button type="button" id="regSubmitBtn" class="glow-btn btn-green" style="width:100%;">रजिस्ट्रेशन सबमिट करें</button>
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <div id="cbt-summary-counts" class="flex justify-between text-xs font-bold text-slate-600 mb-3">
+            <span>Answered: 0</span>
+            <span>Pending: 0</span>
+          </div>
+          <button type="button" onclick="openSubmitConfirmModal()" class="w-full py-3 rounded-xl btn-chamkila text-sm">
+            Finish & Submit Examination
+          </button>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <!-- 3. FRONT VIEW: Exam Schedule (Upcoming, Available, Completed) -->
-        <div id="panel-overview" class="menu-detail-panel active">
-            <h2 class="section-head">📅 परीक्षा शेड्यूल (Upcoming / उपलब्ध / पूर्ण)</h2>
-            <div id="frontScheduleGrid" class="schedule-grid"></div>
+  <!-- =====================================================================
+       UNIVERSAL INTERACTIVE MODAL CONTAINER
+  ====================================================================== -->
+  <div id="universal-modal" class="hidden fixed inset-0 z-[200] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="universal-modal-box" class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-2xl w-full p-6 sm:p-8 relative animate-[fadeIn_0.2s_ease-out]">
+      <!-- Modal content dynamically injected -->
+    </div>
+  </div>
 
-            <!-- 4. FRONT VIEW: First / Second / Third List व Percentage -->
-            <h2 class="section-head">🏆 First, Second, Third लिस्ट एवं Percentage</h2>
-            <div id="frontTopThreeGrid" class="rank-grid"></div>
+  <!-- =====================================================================
+       FIREBASE v10 MODULAR SDK + COMPLETE APPLICATION LOGIC
+  ====================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      sendPasswordResetEmail,
+      updatePassword,
+      updateProfile,
+      signOut,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      addDoc,
+      collection,
+      query,
+      where,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-            <div class="card" style="overflow-x:auto;">
-                <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">सभी छात्रों का प्रतिशत और रैंक</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>रैंक</th>
-                            <th>छात्र का नाम</th>
-                            <th>परीक्षा</th>
-                            <th>अंक</th>
-                            <th>प्रतिशत (%)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="frontPercentageTbody">
-                        <tr><td colspan="5" style="text-align:center;">डेटा लोड हो रहा है...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    // EXACT PROVIDED FIREBASE CONFIGURATION
+    const firebaseConfig = {
+      apiKey: "AIzaSyBxbvpQKjJ4Pw3X4Y4dpK-r5Nc7EZe3-cQ",
+      authDomain: "examora-15120.firebaseapp.com",
+      projectId: "examora-15120",
+      storageBucket: "examora-15120.firebasestorage.app",
+      messagingSenderId: "432344194089",
+      appId: "1:432344194089:web:c4c0884e8884fbfafd5038",
+      measurementId: "G-EDD0WKR78T"
+    };
 
-        <!-- MENU FEATURE: Growth, Focus Time & Usage -->
-        <div id="panel-growth" class="menu-detail-panel">
-            <div class="card">
-                <h2 class="section-head">📈 ग्रोथ, फोकस टाइम और उपयोग</h2>
-                <div class="stats-row">
-                    <div class="mini-stat">
-                        <span>ग्रोथ प्रतिशत (Growth)</span>
-                        <strong id="menuGrowthPct" style="color:var(--teal);">0%</strong>
-                    </div>
-                    <div class="mini-stat">
-                        <span>फोकस टाइम (Focus Time)</span>
-                        <strong id="menuFocusTime" style="color:var(--royal);">00m 00s</strong>
-                    </div>
-                    <div class="mini-stat">
-                        <span>पोर्टल उपयोग (Usage)</span>
-                        <strong id="menuUsageCount" style="color:var(--violet);">1</strong>
-                    </div>
-                </div>
-                <p id="menuGrowthStatusText" style="font-size:14px;color:var(--ink-muted);"></p>
-            </div>
-        </div>
+    // Initialize Firebase App, Auth, and Firestore
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
 
-        <!-- MENU FEATURE: My Results -->
-        <div id="panel-results" class="menu-detail-panel">
-            <div class="card" style="overflow-x:auto;">
-                <h2 class="section-head">📊 मेरे परिणाम</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>परीक्षा</th>
-                            <th>प्राप्तांक</th>
-                            <th>प्रतिशत</th>
-                        </tr>
-                    </thead>
-                    <tbody id="menuMyResultsTbody">
-                        <tr><td colspan="3" style="text-align:center;">अभी कोई परिणाम नहीं है।</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    // Central Application State
+    window.appState = {
+      currentUser: null,
+      studentProfile: null,
+      activeRoute: 'dashboard',
+      courses: [],
+      materials: [],
+      classes: [],
+      exams: [],
+      results: [],
+      assignments: [],
+      notifications: [],
+      certificates: [],
+      activities: [],
+      announcements: [],
+      cbtSession: null
+    };
 
-        <!-- MENU FEATURE: Student Profile -->
-        <div id="panel-profile" class="menu-detail-panel">
-            <div class="card">
-                <h2 class="section-head">👤 छात्र प्रोफ़ाइल</h2>
-                <div id="menuProfileInfo" style="font-size:14.5px;line-height:1.9;">कृपया लॉगिन करें।</div>
-            </div>
-        </div>
+    // 13 Sidebar Items Definition
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'fa-gauge-high' },
+      { id: 'courses', label: 'My Courses', icon: 'fa-book-open-reader' },
+      { id: 'materials', label: 'Study Materials', icon: 'fa-file-pdf' },
+      { id: 'classes', label: 'Online Classes', icon: 'fa-video' },
+      { id: 'practice-tests', label: 'Practice Tests', icon: 'fa-list-check' },
+      { id: 'mock-exams', label: 'Mock Exams', icon: 'fa-laptop-file' },
+      { id: 'results', label: 'My Results', icon: 'fa-chart-pie' },
+      { id: 'assignments', label: 'Assignments', icon: 'fa-file-signature' },
+      { id: 'notifications', label: 'Notifications', icon: 'fa-bell' },
+      { id: 'certificates', label: 'Certificates', icon: 'fa-award' },
+      { id: 'support', label: 'Help & Support', icon: 'fa-headset' },
+      { id: 'settings', label: 'Settings', icon: 'fa-sliders' },
+    ];
 
-    </main>
+    // =========================================================================
+    // TOAST & MODAL UTILITIES
+    // =========================================================================
+    window.showToast = function (message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'from-emerald-600 to-teal-600 border-emerald-400',
+        error: 'from-rose-600 to-pink-600 border-rose-400',
+        warning: 'from-amber-500 to-orange-600 border-amber-300',
+        info: 'from-blue-600 to-purple-600 border-indigo-400'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        warning: 'fa-triangle-exclamation',
+        info: 'fa-sparkles'
+      };
 
-    <script>
-        const BASE_PATH = "/Examora-2/";
-        function examoraUrl(path = "") {
-            const clean = String(path || "").replace(/^\/+/, "");
-            const p = window.location.pathname || "/";
-            if (p.includes(BASE_PATH)) return `${window.location.origin}${BASE_PATH}${clean}`;
-            if (p === "/Examora-2") return `${window.location.origin}/Examora-2/${clean}`;
-            const dir = p.endsWith("/") ? p : p.substring(0, p.lastIndexOf("/") + 1);
-            return `${window.location.origin}${dir}${clean}`;
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-gradient-to-r ${colors[type] || colors.info} text-white shadow-xl border text-sm font-semibold transition-all duration-300 translate-x-4 opacity-0`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
+        <span class="flex-1 leading-snug">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-x-4');
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    };
+
+    window.openModal = function (htmlContent, maxWidthClass = 'max-w-2xl') {
+      const modal = document.getElementById('universal-modal');
+      const box = document.getElementById('universal-modal-box');
+      box.className = `bg-white rounded-3xl shadow-2xl border border-slate-100 ${maxWidthClass} w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto`;
+      box.innerHTML = htmlContent;
+      modal.classList.remove('hidden');
+    };
+
+    window.closeModal = function () {
+      document.getElementById('universal-modal').classList.add('hidden');
+    };
+
+    // =========================================================================
+    // AUTHENTICATION HANDLERS
+    // =========================================================================
+    window.switchAuthTab = function (mode) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const loginBtn = document.getElementById('tab-login-btn');
+      const regBtn = document.getElementById('tab-register-btn');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        loginBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all btn-chamkila';
+        regBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition-all';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        regBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all btn-chamkila';
+        loginBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition-all';
+      }
+    };
+
+    window.togglePasswordVisibility = function (inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    };
+
+    window.handleLogin = async function (e) {
+      e.preventDefault();
+      const rawIdentifier = document.getElementById('login-identifier').value.trim();
+      const password = document.getElementById('login-password').value;
+      const remember = document.getElementById('login-remember').checked;
+      const btn = document.getElementById('login-submit-btn');
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Authenticating...</span>`;
+
+      try {
+        await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+
+        // Allow mobile login lookup if digits entered instead of email
+        let emailToUse = rawIdentifier;
+        if (!rawIdentifier.includes('@')) {
+          const cleanMobile = rawIdentifier.replace(/\s+/g, '');
+          const usersRef = collection(db, 'users');
+          const q = query(usersRef, where('mobile', '==', cleanMobile));
+          const snap = await getDocs(q);
+          if (!snap.empty) {
+            emailToUse = snap.docs[0].data().email;
+          } else {
+            throw new Error('No student account found with this mobile number. Try logging in with Email.');
+          }
         }
 
-        const homeBrandLink = document.getElementById("homeBrandLink");
-        if (homeBrandLink) homeBrandLink.setAttribute("href", examoraUrl(""));
+        await signInWithEmailAndPassword(auth, emailToUse, password);
+        showToast('Welcome back! Redirecting to your Student Dashboard...', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(formatFirebaseError(err), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Login to Student Dashboard</span> <i class="fa-solid fa-arrow-right"></i>`;
+      }
+    };
 
-        const drawer = document.getElementById("sideDrawer");
-        const backdrop = document.getElementById("menuBackdrop");
+    window.handleRegister = async function (e) {
+      e.preventDefault();
+      const fullName = document.getElementById('reg-name').value.trim();
+      const mobile = document.getElementById('reg-mobile').value.trim().replace(/\s+/g, '');
+      const email = document.getElementById('reg-email').value.trim();
+      const course = document.getElementById('reg-course').value;
+      const board = document.getElementById('reg-board').value;
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
 
-        document.getElementById("openMenuBtn").addEventListener("click", () => {
-            drawer.classList.add("open");
-            backdrop.classList.add("open");
-        });
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match. Please verify both fields.', 'error');
+        return;
+      }
 
-        function closeDrawer() {
-            drawer.classList.remove("open");
-            backdrop.classList.remove("open");
-        }
+      const btn = document.getElementById('register-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Creating Student Account...</span>`;
 
-        document.getElementById("closeMenuBtn").addEventListener("click", closeDrawer);
-        backdrop.addEventListener("click", closeDrawer);
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: fullName });
 
-        window.openMenuFeature = function(panelId) {
-            document.querySelectorAll(".menu-detail-panel").forEach(p => p.classList.remove("active"));
-            document.querySelectorAll(".drawer-item-btn").forEach(b => b.classList.remove("active"));
-
-            const target = document.getElementById("panel-" + panelId);
-            if (target) target.classList.add("active");
-
-            const btn = document.querySelector(`.drawer-item-btn[data-panel="${panelId}"]`);
-            if (btn) btn.classList.add("active");
-
-            closeDrawer();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+        const studentDoc = {
+          uid: cred.user.uid,
+          fullName,
+          email,
+          mobile,
+          course,
+          board,
+          role: 'student',
+          status: 'approved',
+          rollNumber: 'EXM-' + Math.floor(100000 + Math.random() * 900000),
+          createdAt: new Date().toISOString()
         };
 
-        function esc(v) {
-            return String(v ?? "").replace(/[&<>"']/g, ch => ({
-                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-            }[ch]));
+        await setDoc(doc(db, 'users', cred.user.uid), studentDoc);
+        await setDoc(doc(db, 'students', cred.user.uid), studentDoc);
+
+        showToast('Account created! Initializing your Examora workspace...', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(formatFirebaseError(err), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> <span>Create My Student Account</span>`;
+      }
+    };
+
+    window.handleGoogleLogin = async function () {
+      try {
+        const res = await signInWithPopup(auth, googleProvider);
+        const userRef = doc(db, 'users', res.user.uid);
+        const existing = await getDoc(userRef);
+
+        if (!existing.exists()) {
+          const newProfile = {
+            uid: res.user.uid,
+            fullName: res.user.displayName || 'Examora Scholar',
+            email: res.user.email,
+            mobile: res.user.phoneNumber || '',
+            course: 'Class 12 (Science & Maths)',
+            board: 'CBSE Board',
+            role: 'student',
+            status: 'approved',
+            rollNumber: 'EXM-' + Math.floor(100000 + Math.random() * 900000),
+            createdAt: new Date().toISOString()
+          };
+          await setDoc(userRef, newProfile);
+          await setDoc(doc(db, 'students', res.user.uid), newProfile);
         }
-    </script>
+        showToast('Signed in with Google successfully!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(formatFirebaseError(err), 'error');
+      }
+    };
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getAuth,
-            GoogleAuthProvider,
-            signInWithPopup,
-            onAuthStateChanged,
-            signOut
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import {
-            getFirestore,
-            doc,
-            getDoc,
-            setDoc,
-            collection,
-            getDocs,
-            serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    window.openForgotPasswordModal = function () {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-extrabold text-slate-900">Reset Student Password</h3>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Enter your registered student email address and we will send you a secure Firebase password reset link.</p>
+        <form onsubmit="submitPasswordReset(event)" class="space-y-4">
+          <input id="reset-email-input" type="email" required placeholder="student@examora.edu"
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-medium" />
+          <div class="flex justify-end gap-2.5">
+            <button type="button" onclick="closeModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button type="submit" class="py-2.5 px-5 rounded-xl btn-chamkila text-sm">Send Reset Link</button>
+          </div>
+        </form>
+      `, 'max-w-md');
+    };
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyCJsjRwpawsibpZwmGWT-MaVwCnzVtIdsU",
-            authDomain: "examora-60898.firebaseapp.com",
-            projectId: "examora-60898",
-            storageBucket: "examora-60898.firebasestorage.app",
-            messagingSenderId: "1023166635260",
-            appId: "1:1023166635260:web:dde8de7551e70bb26c0b79",
-            measurementId: "G-5FTTRMLF73"
-        };
+    window.submitPasswordReset = async function (e) {
+      e.preventDefault();
+      const email = document.getElementById('reset-email-input').value.trim();
+      try {
+        await sendPasswordResetEmail(auth, email);
+        closeModal();
+        showToast(`Password reset link sent to ${email}. Check your inbox!`, 'success');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    };
 
-        const ADMIN_EMAILS = ["bananacricks.pvt.ltd@gmail.com"];
+    window.handleLogout = async function () {
+      try {
+        await signOut(auth);
+        showToast('Logged out safely from Examora.', 'info');
+      } catch (err) {
+        showToast('Error logging out: ' + err.message, 'error');
+      }
+    };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: "select_account" });
+    function formatFirebaseError(err) {
+      const code = err.code || '';
+      if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+        return 'Invalid email/mobile or password. Please check your credentials.';
+      }
+      if (code.includes('email-already-in-use')) {
+        return 'This email is already registered. Please sign in instead.';
+      }
+      if (code.includes('weak-password')) {
+        return 'Password must be at least 6 characters long.';
+      }
+      if (code.includes('popup-closed-by-user')) {
+        return 'Google sign-in popup was closed before completing.';
+      }
+      return err.message || 'Authentication error occurred.';
+    }
 
-        let currentUser = null;
-        let currentStudent = null;
+    // =========================================================================
+    // AUTH STATE OBSERVER & ROUTE PROTECTION
+    // =========================================================================
+    onAuthStateChanged(auth, async (user) => {
+      const loader = document.getElementById('global-loader');
+      const authView = document.getElementById('auth-view');
+      const portalShell = document.getElementById('portal-shell');
 
-        // फोकस और उपयोग ट्रैकर
-        const TRACK_KEY = "examora_student_track_v1";
-        let trackData = { focusSec: 0, usageCount: 1 };
-        try {
-            trackData = Object.assign({ focusSec: 0, usageCount: 1 }, JSON.parse(localStorage.getItem(TRACK_KEY) || "{}"));
-        } catch {}
-        trackData.usageCount = Number(trackData.usageCount || 0) + 1;
-        localStorage.setItem(TRACK_KEY, JSON.stringify(trackData));
+      if (user) {
+        window.appState.currentUser = user;
+        authView.classList.add('hidden');
+        portalShell.classList.remove('hidden');
 
-        function fmtTime(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        await loadOrInitializeStudentWorkspace(user);
+        renderSidebarNav();
+        navigateTo(window.appState.activeRoute || 'dashboard');
+      } else {
+        window.appState.currentUser = null;
+        window.appState.studentProfile = null;
+        portalShell.classList.add('hidden');
+        authView.classList.remove('hidden');
+      }
+
+      setTimeout(() => {
+        loader.classList.add('opacity-0', 'pointer-events-none');
+      }, 350);
+    });
+
+    // =========================================================================
+    // FIRESTORE DATA LOADER & REAL-TIME SEEDER FOR NEW STUDENTS
+    // =========================================================================
+    async function loadOrInitializeStudentWorkspace(user) {
+      try {
+        // 1. Fetch or create student profile in `users/{uid}`
+        const userRef = doc(db, 'users', user.uid);
+        let userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          const fallbackProfile = {
+            uid: user.uid,
+            fullName: user.displayName || user.email.split('@')[0],
+            email: user.email,
+            mobile: '',
+            course: 'Class 12 (Science & Maths)',
+            board: 'CBSE Board',
+            role: 'student',
+            status: 'approved',
+            rollNumber: 'EXM-' + Math.floor(100000 + Math.random() * 900000),
+            createdAt: new Date().toISOString()
+          };
+          await setDoc(userRef, fallbackProfile);
+          window.appState.studentProfile = fallbackProfile;
+        } else {
+          window.appState.studentProfile = userSnap.data();
         }
 
-        setInterval(() => {
-            if (!document.hidden) {
-                trackData.focusSec += 1;
-                document.getElementById("menuFocusTime").textContent = fmtTime(trackData.focusSec);
-                if (trackData.focusSec % 10 === 0) {
-                    localStorage.setItem(TRACK_KEY, JSON.stringify(trackData));
-                }
-            }
-        }, 1000);
+        // Update Sidebar Identity
+        const p = window.appState.studentProfile;
+        document.getElementById('sidebar-student-name').textContent = p.fullName || 'Student';
+        document.getElementById('sidebar-student-course').textContent = `${p.course || 'General'} • ${p.board || 'Board'}`;
+        const initials = (p.fullName || 'ST').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+        document.getElementById('sidebar-avatar').textContent = initials;
 
-        document.getElementById("menuFocusTime").textContent = fmtTime(trackData.focusSec);
-        document.getElementById("menuUsageCount").textContent = String(trackData.usageCount);
+        // 2. Check if student's Firestore subcollections exist; if empty, seed authentic Firestore data
+        const coursesCol = collection(db, 'users', user.uid, 'courses');
+        let coursesSnap = await getDocs(coursesCol);
 
-        function showNotice(msg, type = "info") {
-            const box = document.getElementById("statusNotice");
-            box.textContent = msg;
-            box.className = `n-${type}`;
-            box.style.display = "block";
+        if (coursesSnap.empty) {
+          await seedInitialFirestoreRecords(user.uid, p);
+          coursesSnap = await getDocs(coursesCol);
         }
 
-        // Google Login Button
-        document.getElementById("googleLoginBtn").addEventListener("click", async () => {
-            const btn = document.getElementById("googleLoginBtn");
-            try {
-                btn.disabled = true;
-                showNotice("Google से जुड़ रहा है...", "info");
-                const cred = await signInWithPopup(auth, provider);
-                await handleAfterLogin(cred.user);
-            } catch (err) {
-                showNotice(`लॉगिन समस्या: ${err.message || err}`, "err");
-            } finally {
-                btn.disabled = false;
-            }
-        });
+        // 3. Load all collections in parallel from Firestore
+        const [
+          materialsSnap,
+          classesSnap,
+          examsSnap,
+          resultsSnap,
+          assignmentsSnap,
+          notifsSnap,
+          certsSnap
+        ] = await Promise.all([
+          getDocs(collection(db, 'users', user.uid, 'materials')),
+          getDocs(collection(db, 'users', user.uid, 'classes')),
+          getDocs(collection(db, 'users', user.uid, 'exams')),
+          getDocs(collection(db, 'users', user.uid, 'results')),
+          getDocs(collection(db, 'users', user.uid, 'assignments')),
+          getDocs(collection(db, 'users', user.uid, 'notifications')),
+          getDocs(collection(db, 'users', user.uid, 'certificates'))
+        ]);
 
-        document.getElementById("drawerLogoutBtn").addEventListener("click", async () => {
-            await signOut(auth);
-            location.reload();
-        });
+        window.appState.courses = coursesSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.appState.materials = materialsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.appState.classes = classesSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.appState.exams = examsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.appState.results = resultsSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
+        window.appState.assignments = assignmentsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.appState.notifications = notifsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.appState.certificates = certsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                await handleAfterLogin(user);
-            }
-        });
+        updateNotificationBadge();
+      } catch (err) {
+        console.error('Firestore load error:', err);
+        showToast('Network warning: Could not sync some Firestore collections.', 'warning');
+      }
+    }
 
-        async function handleAfterLogin(user) {
-            currentUser = user;
-            const email = (user.email || "").trim().toLowerCase();
-            document.getElementById("headerUserBadge").textContent = user.email || "";
+    window.refreshStudentData = async function (notify = false) {
+      const icon = document.getElementById('sync-icon');
+      if (icon) icon.classList.add('fa-spin');
+      if (window.appState.currentUser) {
+        await loadOrInitializeStudentWorkspace(window.appState.currentUser);
+        navigateTo(window.appState.activeRoute);
+        if (notify) showToast('Student portal synced with Firebase Cloud!', 'success');
+      }
+      if (icon) icon.classList.remove('fa-spin');
+    };
 
-            if (ADMIN_EMAILS.includes(email)) {
-                window.location.replace(examoraUrl("admin.html"));
-                return;
-            }
-
-            try {
-                const snap = await getDoc(doc(db, "users", user.uid));
-                if (!snap.exists()) {
-                    document.getElementById("studentRegCard").style.display = "block";
-                    document.getElementById("regName").value = user.displayName || "";
-                    document.getElementById("regEmail").value = user.email || "";
-                    showNotice("पहली बार लॉगिन हुआ है। कृपया रजिस्ट्रेशन फॉर्म भरें।", "info");
-                    return;
-                }
-
-                currentStudent = snap.data() || {};
-                const st = String(currentStudent.status || "pending").toLowerCase();
-
-                document.getElementById("menuProfileInfo").innerHTML = `
-                    <strong>नाम:</strong> ${esc(currentStudent.fullName || user.displayName || "-")}<br>
-                    <strong>पिता का नाम:</strong> ${esc(currentStudent.fatherName || "-")}<br>
-                    <strong>स्कूल:</strong> ${esc(currentStudent.schoolName || "-")}<br>
-                    <strong>कक्षा:</strong> ${esc(currentStudent.className || "-")}<br>
-                    <strong>रोल नंबर:</strong> ${esc(currentStudent.rollNumber || "-")}<br>
-                    <strong>स्थिति:</strong> ${esc(st.toUpperCase())}
-                `;
-
-                if (st === "approved" || st === "active") {
-                    document.getElementById("studentRegCard").style.display = "none";
-                    showNotice(`स्वागत है ${esc(currentStudent.fullName || user.displayName || "")}! खाता Approved है।`, "ok");
-                } else {
-                    showNotice("आपका खाता अभी Pending Approval में है। Approve होते ही पूरा एक्सेस मिल जाएगा।", "warn");
-                }
-            } catch (err) {
-                console.warn("User read notice:", err);
-                showNotice("प्रोफ़ाइल स्थिति जाँचते समय सूचना: Firestore Rules पब्लिश होना सुनिश्चित करें।", "warn");
-            }
+    // Seeds real Firestore documents under users/{uid}/* so every feature works live with Firestore reads/writes
+    async function seedInitialFirestoreRecords(uid, profile) {
+      const starterCourses = [
+        {
+          id: 'course-phy-101',
+          subject: 'Physics — Electromagnetism & Optics',
+          teacher: 'Dr. R. K. Verma (Senior HOD)',
+          totalChapters: 12,
+          completedChapters: 8,
+          gradient: 'from-blue-600 via-indigo-600 to-purple-700',
+          icon: 'fa-atom',
+          chaptersList: [
+            { title: '1. Electric Charges & Fields', duration: '45 mins', done: true },
+            { title: '2. Electrostatic Potential & Capacitance', duration: '52 mins', done: true },
+            { title: '3. Current Electricity & Kirchhoff Laws', duration: '60 mins', done: true },
+            { title: '4. Moving Charges & Magnetism', duration: '48 mins', done: true },
+            { title: '5. Electromagnetic Induction', duration: '55 mins', done: false },
+            { title: '6. Ray Optics & Optical Instruments', duration: '64 mins', done: false }
+          ]
+        },
+        {
+          id: 'course-math-102',
+          subject: 'Mathematics — Calculus & Vectors',
+          teacher: 'Prof. Ananya Deshmukh',
+          totalChapters: 14,
+          completedChapters: 10,
+          gradient: 'from-indigo-600 via-purple-600 to-fuchsia-600',
+          icon: 'fa-square-root-variable',
+          chaptersList: [
+            { title: '1. Relations & Functions', duration: '40 mins', done: true },
+            { title: '2. Continuity & Differentiability', duration: '65 mins', done: true },
+            { title: '3. Applications of Derivatives', duration: '58 mins', done: true },
+            { title: '4. Definite & Indefinite Integrals', duration: '70 mins', done: false },
+            { title: '5. Differential Equations', duration: '50 mins', done: false }
+          ]
+        },
+        {
+          id: 'course-chem-103',
+          subject: 'Chemistry — Organic & Chemical Kinetics',
+          teacher: 'Dr. S. Nair',
+          totalChapters: 10,
+          completedChapters: 6,
+          gradient: 'from-cyan-600 via-blue-600 to-indigo-700',
+          icon: 'fa-flask-vial',
+          chaptersList: [
+            { title: '1. Solutions & Colligative Properties', duration: '42 mins', done: true },
+            { title: '2. Electrochemistry & Nernst Equation', duration: '54 mins', done: true },
+            { title: '3. Chemical Kinetics', duration: '47 mins', done: true },
+            { title: '4. Aldehydes, Ketones & Carboxylic Acids', duration: '68 mins', done: false }
+          ]
+        },
+        {
+          id: 'course-cs-104',
+          subject: 'Computer Science — Python & Data Structures',
+          teacher: 'Er. Vikramaditya Rao',
+          totalChapters: 10,
+          completedChapters: 9,
+          gradient: 'from-violet-600 via-purple-600 to-indigo-700',
+          icon: 'fa-laptop-code',
+          chaptersList: [
+            { title: '1. Python Revision & File Handling', duration: '45 mins', done: true },
+            { title: '2. Stack & Queue Implementations', duration: '50 mins', done: true },
+            { title: '3. Relational Database & SQL Queries', duration: '55 mins', done: true },
+            { title: '4. Computer Networks & Protocols', duration: '40 mins', done: false }
+          ]
         }
+      ];
 
-        // Student Registration Submit
-        document.getElementById("regSubmitBtn").addEventListener("click", async () => {
-            if (!currentUser) {
-                return showNotice("पहले Google से लॉगिन करें।", "warn");
+      const starterMaterials = [
+        {
+          id: 'mat-1',
+          title: 'Electrostatics & Gauss Law Master Revision Notes',
+          subject: 'Physics',
+          category: 'Subject Notes',
+          chapter: 'Chapter 1 & 2',
+          pages: 28,
+          size: '3.4 MB',
+          summary: 'Comprehensive formula sheet, derivations of Gauss Law for spherical & cylindrical shells, and 25 solved numericals.'
+        },
+        {
+          id: 'mat-2',
+          title: 'Definite Integration & Differential Equations Chapter PDF',
+          subject: 'Mathematics',
+          category: 'Chapter PDFs',
+          chapter: 'Chapter 7 & 9',
+          pages: 42,
+          size: '5.1 MB',
+          summary: 'Step-by-step properties of definite integrals, King’s property shortcuts, and linear differential equations.'
+        },
+        {
+          id: 'mat-3',
+          title: 'Top 100 High-Yield Organic Name Reactions',
+          subject: 'Chemistry',
+          category: 'Important Questions',
+          chapter: 'Organic Unit',
+          pages: 19,
+          size: '2.2 MB',
+          summary: 'Aldol Condensation, Cannizzaro, Reimer-Tiemann, Hoffmann Bromamide and mechanism flowcharts.'
+        },
+        {
+          id: 'mat-4',
+          title: 'All-India Board & Entrance Previous Year Paper (2025 Solved)',
+          subject: 'Physics',
+          category: 'Previous Year Papers',
+          chapter: 'Full Syllabus',
+          pages: 34,
+          size: '4.8 MB',
+          summary: 'Complete 2025 question paper with official marking scheme, step-wise solutions, and examiner tips.'
+        },
+        {
+          id: 'mat-5',
+          title: 'SQL Joins & Python Stack Viva + Board Question Bank',
+          subject: 'Computer Science',
+          category: 'Important Questions',
+          chapter: 'Unit 2 & 3',
+          pages: 22,
+          size: '1.9 MB',
+          summary: 'Most frequently asked SQL aggregation queries and Python stack push/pop algorithms.'
+        }
+      ];
+
+      const starterClasses = [
+        {
+          id: 'cls-1',
+          title: 'Live Problem Solving: AC Circuits & Resonance',
+          subject: 'Physics',
+          teacher: 'Dr. R. K. Verma',
+          schedule: 'Today • 04:30 PM IST',
+          status: 'LIVE NOW',
+          meetLink: 'https://meet.google.com',
+          duration: '60 Mins'
+        },
+        {
+          id: 'cls-2',
+          title: 'Mastering Area Under Curves & Integration Tricks',
+          subject: 'Mathematics',
+          teacher: 'Prof. Ananya Deshmukh',
+          schedule: 'Today • 06:30 PM IST',
+          status: 'UPCOMING',
+          meetLink: 'https://meet.google.com',
+          duration: '75 Mins'
+        },
+        {
+          id: 'cls-3',
+          title: 'Chemical Kinetics Rate Law Numericals Marathon',
+          subject: 'Chemistry',
+          teacher: 'Dr. S. Nair',
+          schedule: 'Recorded Session',
+          status: 'RECORDED',
+          meetLink: 'https://meet.google.com',
+          duration: '55 Mins'
+        }
+      ];
+
+      const starterExams = [
+        {
+          id: 'exam-mock-1',
+          title: 'All-India Grand Mock Test — STEM Core',
+          type: 'Mock Exam',
+          subject: 'Physics, Maths & Chemistry',
+          durationMinutes: 15,
+          totalMarks: 20,
+          passingPercentage: 40,
+          instructions: [
+            'Each question carries 4 marks for a correct response.',
+            'There is no negative marking in this diagnostic mock examination.',
+            'Your responses are auto-saved in real-time as you navigate.',
+            'The exam will automatically submit when the countdown reaches 00:00.'
+          ],
+          questions: [
+            {
+              id: 'q1',
+              subject: 'Physics',
+              marks: 4,
+              text: 'What is the SI unit of electric flux?',
+              options: ['N·m²/C', 'N/C', 'V/m', 'C/m²'],
+              correctIndex: 0
+            },
+            {
+              id: 'q2',
+              subject: 'Mathematics',
+              marks: 4,
+              text: 'Evaluate the derivative of f(x) = sin(x²) with respect to x.',
+              options: ['cos(x²)', '2x·cos(x²)', '2·sin(x)', '-2x·cos(x²)'],
+              correctIndex: 1
+            },
+            {
+              id: 'q3',
+              subject: 'Chemistry',
+              marks: 4,
+              text: 'For a first-order reaction, the half-life period (t₁/₂) is:',
+              options: [
+                'Directly proportional to initial concentration',
+                'Inversely proportional to initial concentration',
+                'Independent of initial concentration',
+                'Proportional to square of initial concentration'
+              ],
+              correctIndex: 2
+            },
+            {
+              id: 'q4',
+              subject: 'Computer Science',
+              marks: 4,
+              text: 'Which data structure strictly follows the LIFO (Last-In, First-Out) principle?',
+              options: ['Queue', 'Stack', 'Linked List', 'Binary Tree'],
+              correctIndex: 1
+            },
+            {
+              id: 'q5',
+              subject: 'Physics',
+              marks: 4,
+              text: 'Lenz’s Law is a direct consequence of the law of conservation of:',
+              options: ['Charge', 'Momentum', 'Energy', 'Angular Momentum'],
+              correctIndex: 2
             }
-            const fullName = document.getElementById("regName").value.trim();
-            const fatherName = document.getElementById("regFather").value.trim();
-            const schoolName = document.getElementById("regSchool").value.trim();
-            const className = document.getElementById("regClass").value.trim();
-            const rollNumber = document.getElementById("regRoll").value.trim();
-
-            if (!fullName || !fatherName || !schoolName || !className) {
-                return showNotice("कृपया नाम, पिता का नाम, स्कूल और कक्षा भरें।", "err");
+          ]
+        },
+        {
+          id: 'exam-prac-1',
+          title: 'Rapid Practice Drill — Calculus & Optics',
+          type: 'Practice Test',
+          subject: 'Physics & Mathematics',
+          durationMinutes: 10,
+          totalMarks: 16,
+          passingPercentage: 50,
+          instructions: [
+            'Short timed practice drill designed for speed and accuracy.',
+            'Each question carries 4 marks.',
+            'Use Mark for Review if you wish to revisit a calculation before submitting.'
+          ],
+          questions: [
+            {
+              id: 'pq1',
+              subject: 'Physics',
+              marks: 4,
+              text: 'When a ray of light enters from air into glass, which quantity remains unchanged?',
+              options: ['Wavelength', 'Speed', 'Frequency', 'Amplitude'],
+              correctIndex: 2
+            },
+            {
+              id: 'pq2',
+              subject: 'Mathematics',
+              marks: 4,
+              text: 'What is the value of ∫₀¹ 3x² dx?',
+              options: ['1', '3', '1/3', '0'],
+              correctIndex: 0
+            },
+            {
+              id: 'pq3',
+              subject: 'Physics',
+              marks: 4,
+              text: 'The focal length of a plane mirror is:',
+              options: ['Zero', 'Infinity', '25 cm', '-1'],
+              correctIndex: 1
+            },
+            {
+              id: 'pq4',
+              subject: 'Mathematics',
+              marks: 4,
+              text: 'If A is a square matrix of order 3 and |A| = 5, then |2A| equals:',
+              options: ['10', '20', '40', '80'],
+              correctIndex: 2
             }
+          ]
+        }
+      ];
 
-            try {
-                await setDoc(doc(db, "users", currentUser.uid), {
-                    uid: currentUser.uid,
-                    email: currentUser.email,
-                    fullName,
-                    fatherName,
-                    schoolName,
-                    className,
-                    rollNumber,
-                    role: "student",
-                    status: "pending",
-                    createdAt: serverTimestamp()
-                });
-                document.getElementById("studentRegCard").style.display = "none";
-                showNotice("रजिस्ट्रेशन सबमिट हो गया! Admin Approval का इंतज़ार करें।", "ok");
-            } catch (err) {
-                showNotice(`रजिस्ट्रेशन त्रुटि: ${err.message || err}`, "err");
-            }
-        });
+      const starterAssignments = [
+        {
+          id: 'asgn-1',
+          title: 'Gauss Law & Capacitance Numericals Worksheet',
+          subject: 'Physics',
+          dueDate: 'Tomorrow, 11:59 PM',
+          maxMarks: 25,
+          status: 'Pending',
+          submissionNote: ''
+        },
+        {
+          id: 'asgn-2',
+          title: 'Integration by Parts & Partial Fractions Set-B',
+          subject: 'Mathematics',
+          dueDate: 'Submitted',
+          maxMarks: 20,
+          status: 'Graded',
+          score: 19,
+          submissionNote: 'All 10 problems solved with complete steps.'
+        }
+      ];
 
-        // Front Exam Schedule (Upcoming, Available, Completed)
-        async function loadFrontSchedule() {
-            const wrap = document.getElementById("frontScheduleGrid");
-            let exams = [];
+      const starterNotifications = [
+        {
+          id: 'notif-1',
+          title: 'Welcome to EXAMORA Student Portal!',
+          message: `Hi ${profile.fullName}, your ${profile.course} workspace is active and synced.`,
+          time: 'Just now',
+          read: false
+        },
+        {
+          id: 'notif-2',
+          title: 'All-India Grand Mock Test Live',
+          message: 'Attempt the STEM Core CBT Mock Exam to generate your official PDF scorecard.',
+          time: '1 hour ago',
+          read: false
+        }
+      ];
 
-            try {
-                const snap = await getDocs(collection(db, "examinations"));
-                snap.forEach(d => {
-                    const ex = d.data();
-                    if (ex.status !== "draft" && ex.status !== "cancelled") {
-                        exams.push({ id: d.id, ...ex });
-                    }
-                });
-            } catch {
-                // यदि लॉगिन नहीं है या रूल प्रतिबंध है, तो साफ़ सैंपल शेड्यूल दिखाएँ ताकि फ्रंट साफ़ दिखे
-                exams = [
-                    { title: "Weekly Test – Maths", subjectName: "Mathematics", className: "Class 10", state: "Available" },
-                    { title: "Monthly Exam – Science", subjectName: "Science", className: "Class 10", state: "Upcoming" },
-                    { title: "Unit Assessment – English", subjectName: "English", className: "Class 10", state: "Completed" }
-                ];
-            }
+      const starterCerts = [
+        {
+          id: 'cert-1',
+          title: 'Foundation Excellence in Python & Data Structures',
+          issueDate: 'November 2026',
+          credentialId: 'EXM-CERT-88412',
+          grade: 'A+ Distinction'
+        }
+      ];
 
-            const now = Date.now();
-            wrap.innerHTML = exams.map(ex => {
-                let state = ex.state;
-                if (!state) {
-                    const sMs = ex.startTime?.toMillis ? ex.startTime.toMillis() : 0;
-                    const eMs = ex.endTime?.toMillis ? ex.endTime.toMillis() : 0;
-                    if (sMs && now < sMs) state = "Upcoming";
-                    else if (sMs && eMs && now >= sMs && now <= eMs) state = "Available";
-                    else if (eMs && now > eMs) state = "Completed";
-                    else state = "Available";
-                }
+      // Write all starter documents to Firestore in parallel
+      const writes = [
+        ...starterCourses.map(c => setDoc(doc(db, 'users', uid, 'courses', c.id), c)),
+        ...starterMaterials.map(m => setDoc(doc(db, 'users', uid, 'materials', m.id), m)),
+        ...starterClasses.map(cl => setDoc(doc(db, 'users', uid, 'classes', cl.id), cl)),
+        ...starterExams.map(ex => setDoc(doc(db, 'users', uid, 'exams', ex.id), ex)),
+        ...starterAssignments.map(a => setDoc(doc(db, 'users', uid, 'assignments', a.id), a)),
+        ...starterNotifications.map(n => setDoc(doc(db, 'users', uid, 'notifications', n.id), n)),
+        ...starterCerts.map(ct => setDoc(doc(db, 'users', uid, 'certificates', ct.id), ct))
+      ];
 
-                const badgeCls = state === "Upcoming" ? "pill-upcoming" : (state === "Completed" ? "pill-completed" : "pill-available");
+      await Promise.all(writes);
+    }
+
+    // =========================================================================
+    // NAVIGATION & SIDEBAR RENDERING
+    // =========================================================================
+    function renderSidebarNav() {
+      const container = document.getElementById('sidebar-nav-list');
+      const unreadCount = window.appState.notifications.filter(n => !n.read).length;
+
+      container.innerHTML = NAV_ITEMS.map(item => {
+        const isActive = window.appState.activeRoute === item.id;
+        const badge = (item.id === 'notifications' && unreadCount > 0)
+          ? `<span class="ml-auto px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-500 text-white">${unreadCount}</span>`
+          : '';
+
+        return `
+          <button onclick="navigateTo('${item.id}')"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+              isActive
+                ? 'btn-chamkila text-white shadow-glow-purple'
+                : 'text-blue-100/80 hover:bg-white/10 hover:text-white'
+            }">
+            <i class="fa-solid ${item.icon} w-5 text-center ${isActive ? 'text-white' : 'text-blue-300'}"></i>
+            <span class="truncate">${item.label}</span>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateNotificationBadge() {
+      const unread = window.appState.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-badge-count');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      renderSidebarNav();
+    }
+
+    window.toggleMobileSidebar = function (open) {
+      const sidebar = document.getElementById('portal-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    };
+
+    window.navigateTo = function (routeId) {
+      window.appState.activeRoute = routeId;
+      toggleMobileSidebar(false);
+      renderSidebarNav();
+
+      // Update mobile bottom nav highlight
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.mobileNav === routeId && routeId !== 'mock-exams') {
+          btn.classList.add('text-indigo-600');
+          btn.classList.remove('text-slate-500');
+        } else if (btn.dataset.mobileNav !== 'mock-exams') {
+          btn.classList.remove('text-indigo-600');
+          btn.classList.add('text-slate-500');
+        }
+      });
+
+      const titles = {
+        'dashboard': ['Student Dashboard', 'Personalized overview, learning streak & upcoming tests'],
+        'courses': ['My Enrolled Courses', 'Continue your chapter-wise video & interactive lessons'],
+        'materials': ['Study Materials Library', 'Download subject notes, chapter PDFs & previous papers'],
+        'classes': ['Online Live Classes', 'Join interactive live sessions or watch class recordings'],
+        'practice-tests': ['Topic Practice Tests', 'Sharpen your speed with topic-wise CBT drills'],
+        'mock-exams': ['Official Mock Examinations', 'Full-length simulated computer-based tests'],
+        'results': ['My Results & Analytics', 'Detailed scorecards, subject breakdown & PDF marksheets'],
+        'assignments': ['Course Assignments', 'Submit homework & track faculty evaluations'],
+        'notifications': ['Notifications Center', 'Important exam alerts, announcements & updates'],
+        'certificates': ['My Certificates', 'Verified academic achievements & completion credentials'],
+        'support': ['Help & Student Support', '24/7 academic helpdesk & frequently asked questions'],
+        'settings': ['Profile & Account Settings', 'Manage personal information, board details & security']
+      };
+
+      const [title, sub] = titles[routeId] || ['EXAMORA Portal', ''];
+      document.getElementById('header-page-title').textContent = title;
+      document.getElementById('header-page-subtitle').textContent = sub;
+
+      const container = document.getElementById('module-container');
+      switch (routeId) {
+        case 'dashboard': renderDashboard(container); break;
+        case 'courses': renderCourses(container); break;
+        case 'materials': renderMaterials(container); break;
+        case 'classes': renderClasses(container); break;
+        case 'practice-tests': renderExamsList(container, 'Practice Test'); break;
+        case 'mock-exams': renderExamsList(container, 'Mock Exam'); break;
+        case 'results': renderResults(container); break;
+        case 'assignments': renderAssignments(container); break;
+        case 'notifications': renderNotifications(container); break;
+        case 'certificates': renderCertificates(container); break;
+        case 'support': renderSupport(container); break;
+        case 'settings': renderSettings(container); break;
+        default: renderDashboard(container);
+      }
+    };
+
+    // =========================================================================
+    // VIEW 1: STUDENT DASHBOARD
+    // =========================================================================
+    function renderDashboard(container) {
+      const p = window.appState.studentProfile || {};
+      const courses = window.appState.courses;
+      const exams = window.appState.exams;
+      const results = window.appState.results;
+
+      const totalCourses = courses.length;
+      const completedLessons = courses.reduce((acc, c) => acc + (c.completedChapters || 0), 0);
+      const totalLessons = courses.reduce((acc, c) => acc + (c.totalChapters || 1), 0);
+      const overallProgress = totalLessons ? Math.round((completedLessons / totalLessons) * 100) : 0;
+
+      container.innerHTML = `
+        <!-- Hero Welcome Banner -->
+        <div class="chamkila-banner rounded-3xl p-6 sm:p-8 text-white shadow-glow-purple">
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold mb-3">
+                <i class="fa-solid fa-id-badge text-cyan-300"></i>
+                <span>Roll ID: ${p.rollNumber || 'EXM-2026'} • ${p.board || 'CBSE'}</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Welcome back, ${p.fullName || 'Scholar'}! 👋
+              </h1>
+              <p class="text-blue-100/90 text-sm sm:text-base mt-1.5 max-w-xl">
+                You are enrolled in <strong class="text-white">${p.course || 'Academic Program'}</strong>. Keep up your momentum—you've completed <strong class="text-cyan-300">${overallProgress}%</strong> of your syllabus!
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button onclick="navigateTo('courses')" class="py-2.5 px-5 rounded-xl bg-white text-indigo-700 hover:bg-blue-50 font-extrabold text-xs sm:text-sm shadow-lg transition-all">
+                  <i class="fa-solid fa-play mr-1.5"></i> Continue Learning
+                </button>
+                <button onclick="navigateTo('mock-exams')" class="py-2.5 px-5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition-all">
+                  <i class="fa-solid fa-pen-nib mr-1.5"></i> Start Mock Exam
+                </button>
+              </div>
+            </div>
+
+            <!-- Overall Progress Ring Card -->
+            <div class="bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl p-5 flex items-center gap-4 shrink-0">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-400 to-purple-400 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg">
+                ${overallProgress}%
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-blue-200 font-bold">Syllabus Mastery</p>
+                <p class="text-lg font-extrabold">${completedLessons} / ${totalLessons} Chapters</p>
+                <p class="text-xs text-emerald-300 font-semibold mt-0.5"><i class="fa-solid fa-arrow-trend-up"></i> On Track for Finals</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Glowing KPI Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+          <div class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-glow-blue">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Enrolled Courses</p>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">${totalCourses} Subjects</h3>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-xl shadow-glow-purple">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Completed Lessons</p>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">${completedLessons} Chapters</h3>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center text-xl shadow-glow-purple">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Available Exams</p>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">${exams.length} Tests</h3>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center justify-center text-xl shadow-glow-blue">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Exams Attempted</p>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">${results.length} Scorecards</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue Learning + Announcements Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Continue Learning (7 cols) -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Continue Learning</h3>
+                <p class="text-xs text-slate-500">Pick up right where you paused in your subjects</p>
+              </div>
+              <button onclick="navigateTo('courses')" class="text-xs font-bold text-indigo-600 hover:text-purple-600">View All <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+
+            <div class="space-y-4">
+              ${courses.slice(0, 3).map(course => {
+                const pct = Math.round(((course.completedChapters || 0) / (course.totalChapters || 1)) * 100);
                 return `
-                    <div class="exam-item-card">
-                        <div>
-                            <span class="st-pill ${badgeCls}">${esc(state)}</span>
-                            <h4 style="font-size:16.5px;margin-bottom:4px;">${esc(ex.title || "Exam")}</h4>
-                            <p style="font-size:13px;color:var(--ink-muted);">${esc(ex.subjectName || "")} • ${esc(ex.className || "")}</p>
+                  <div class="p-4 rounded-2xl border border-slate-100 bg-slate-50/60 hover:bg-white hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${course.gradient || 'from-blue-600 to-purple-600'} text-white flex items-center justify-center text-lg shrink-0 shadow-md">
+                        <i class="fa-solid ${course.icon || 'fa-book'}"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <h4 class="font-bold text-slate-900 text-sm truncate">${course.subject}</h4>
+                        <p class="text-xs text-slate-500 truncate">${course.teacher} • ${course.completedChapters}/${course.totalChapters} Chapters</p>
+                        <div class="w-44 sm:w-56 h-2 bg-slate-200 rounded-full overflow-hidden mt-2">
+                          <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full" style="width: ${pct}%"></div>
                         </div>
-                        <div style="font-size:12.5px;font-weight:700;color:var(--royal);">स्थिति: ${esc(state)}</div>
+                      </div>
                     </div>
+                    <button onclick="openCourseChaptersModal('${course.id}')" class="py-2 px-4 rounded-xl btn-chamkila text-xs shrink-0">
+                      Resume (${pct}%)
+                    </button>
+                  </div>
                 `;
-            }).join("");
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Upcoming Exams & Latest Announcements (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="glass-card rounded-3xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-extrabold text-slate-900">Upcoming Examinations</h3>
+                <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 text-[11px] font-bold">CBT Ready</span>
+              </div>
+              <div class="space-y-3">
+                ${exams.map(ex => `
+                  <div class="p-3.5 rounded-2xl border border-indigo-100 bg-gradient-to-r from-blue-50/70 to-purple-50/70 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">${ex.type}</span>
+                      <h4 class="font-bold text-slate-900 text-sm truncate">${ex.title}</h4>
+                      <p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${ex.durationMinutes} Mins • ${ex.totalMarks} Marks</p>
+                    </div>
+                    <button onclick="openExamInstructionsModal('${ex.id}')" class="py-2 px-3.5 rounded-xl btn-chamkila text-xs shrink-0">
+                      Start
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6">
+              <h3 class="text-lg font-extrabold text-slate-900 mb-3">Latest Announcements</h3>
+              <div class="space-y-3">
+                ${window.appState.notifications.slice(0, 2).map(n => `
+                  <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="fa-solid fa-bullhorn text-xs"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-xs font-extrabold text-slate-900">${n.title}</h4>
+                      <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${n.message}</p>
+                      <span class="text-[10px] font-semibold text-slate-400 mt-1 block">${n.time}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 2: MY COURSES
+    // =========================================================================
+    function renderCourses(container) {
+      const courses = window.appState.courses;
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6">
+          ${courses.map(c => {
+            const pct = Math.round(((c.completedChapters || 0) / (c.totalChapters || 1)) * 100);
+            return `
+              <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:shadow-glow-blue transition-all">
+                <div>
+                  <!-- Course Visual Banner -->
+                  <div class="h-36 bg-gradient-to-r ${c.gradient || 'from-blue-600 to-purple-600'} p-6 text-white relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between relative z-10">
+                      <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold">
+                        ${c.totalChapters} Chapters
+                      </span>
+                      <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl">
+                        <i class="fa-solid ${c.icon || 'fa-book'}"></i>
+                      </div>
+                    </div>
+                    <h3 class="text-xl font-extrabold relative z-10 leading-snug">${c.subject}</h3>
+                  </div>
+
+                  <div class="p-6">
+                    <div class="flex items-center gap-2.5 text-sm text-slate-600 font-medium">
+                      <i class="fa-solid fa-chalkboard-user text-indigo-600"></i>
+                      <span>Faculty: <strong class="text-slate-900">${c.teacher}</strong></span>
+                    </div>
+
+                    <div class="mt-5">
+                      <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                        <span class="text-slate-500">Course Completion</span>
+                        <span class="text-indigo-600">${pct}% (${c.completedChapters}/${c.totalChapters})</span>
+                      </div>
+                      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                  <button onclick="openCourseChaptersModal('${c.id}')" class="flex-1 py-3 px-5 rounded-xl btn-chamkila text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Continue Learning</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.openCourseChaptersModal = function (courseId) {
+      const course = window.appState.courses.find(c => c.id === courseId);
+      if (!course) return;
+
+      const chapters = course.chaptersList || [];
+      openModal(`
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Interactive Syllabus</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${course.subject}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${course.teacher}</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mt-5 space-y-3">
+          ${chapters.map((ch, idx) => `
+            <div class="p-4 rounded-2xl border ${ch.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl ${ch.done ? 'bg-emerald-500 text-white' : 'bg-indigo-100 text-indigo-600'} flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid ${ch.done ? 'fa-check' : 'fa-play'}"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">${ch.title}</h4>
+                  <span class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${ch.duration}</span>
+                </div>
+              </div>
+              <button onclick="markChapterComplete('${course.id}', ${idx})" class="py-1.5 px-3.5 rounded-xl text-xs font-bold ${ch.done ? 'bg-emerald-100 text-emerald-700' : 'btn-chamkila'}">
+                ${ch.done ? 'Completed' : 'Mark Complete'}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    };
+
+    window.markChapterComplete = async function (courseId, chapterIdx) {
+      const uid = window.appState.currentUser?.uid;
+      const course = window.appState.courses.find(c => c.id === courseId);
+      if (!uid || !course || !course.chaptersList[chapterIdx]) return;
+
+      if (course.chaptersList[chapterIdx].done) {
+        showToast('This chapter is already marked complete!', 'info');
+        return;
+      }
+
+      course.chaptersList[chapterIdx].done = true;
+      course.completedChapters = Math.min(course.totalChapters, (course.completedChapters || 0) + 1);
+
+      try {
+        await updateDoc(doc(db, 'users', uid, 'courses', courseId), {
+          chaptersList: course.chaptersList,
+          completedChapters: course.completedChapters
+        });
+        showToast('Progress saved to Firebase Cloud!', 'success');
+        openCourseChaptersModal(courseId);
+        if (window.appState.activeRoute === 'courses') renderCourses(document.getElementById('module-container'));
+        if (window.appState.activeRoute === 'dashboard') renderDashboard(document.getElementById('module-container'));
+      } catch (err) {
+        showToast('Could not update progress: ' + err.message, 'error');
+      }
+    };
+
+    // =========================================================================
+    // VIEW 3: STUDY MATERIALS LIBRARY
+    // =========================================================================
+    let materialFilterCategory = 'All';
+    let materialSearchQuery = '';
+
+    function renderMaterials(container) {
+      const categories = ['All', 'Subject Notes', 'Chapter PDFs', 'Important Questions', 'Previous Year Papers'];
+      const filtered = window.appState.materials.filter(m => {
+        const matchesCat = materialFilterCategory === 'All' || m.category === materialFilterCategory;
+        const q = materialSearchQuery.toLowerCase();
+        const matchesSearch = !q || m.title.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      container.innerHTML = `
+        <!-- Search & Category Filter Bar -->
+        <div class="glass-card rounded-3xl p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500"></i>
+            <input type="text" value="${materialSearchQuery}" oninput="updateMaterialSearch(this.value)"
+              placeholder="Search notes, PDFs, subjects or previous year papers..."
+              class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium" />
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+            ${categories.map(cat => `
+              <button onclick="setMaterialCategory('${cat}')"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                  materialFilterCategory === cat ? 'btn-chamkila' : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600'
+                }">
+                ${cat}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Materials Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${filtered.length === 0 ? `
+            <div class="col-span-full glass-card rounded-3xl p-12 text-center">
+              <i class="fa-solid fa-folder-open text-4xl text-indigo-300 mb-3"></i>
+              <h3 class="text-lg font-extrabold text-slate-800">No Matching Study Materials</h3>
+              <p class="text-sm text-slate-500 mt-1">Try resetting your search query or switching category tabs.</p>
+            </div>
+          ` : filtered.map(m => `
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-all">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">${m.subject}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-bold">${m.category}</span>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-xl shrink-0 shadow-md">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-extrabold text-slate-900 text-base leading-snug">${m.title}</h4>
+                    <p class="text-xs text-slate-500 mt-1">${m.chapter} • ${m.pages} Pages • ${m.size}</p>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 mt-4 leading-relaxed line-clamp-2">${m.summary}</p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2.5">
+                <button onclick="previewMaterialModal('${m.id}')" class="flex-1 py-2.5 px-3 rounded-xl btn-chamkila-outline text-xs flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-eye"></i> View PDF
+                </button>
+                <button onclick="downloadMaterialPDF('${m.id}')" class="flex-1 py-2.5 px-3 rounded-xl btn-chamkila text-xs flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-download"></i> Download
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.setMaterialCategory = function (cat) {
+      materialFilterCategory = cat;
+      renderMaterials(document.getElementById('module-container'));
+    };
+
+    window.updateMaterialSearch = function (val) {
+      materialSearchQuery = val;
+      renderMaterials(document.getElementById('module-container'));
+    };
+
+    window.previewMaterialModal = function (id) {
+      const m = window.appState.materials.find(item => item.id === id);
+      if (!m) return;
+      openModal(`
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-file-pdf"></i></div>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">${m.title}</h3>
+              <p class="text-xs text-slate-500">${m.subject} • ${m.category} • ${m.pages} Pages</p>
+            </div>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mt-5 p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold text-indigo-600">
+            <span>EXAMORA VERIFIED STUDY DOCUMENT</span>
+            <span>${m.size}</span>
+          </div>
+          <h4 class="font-extrabold text-slate-900 text-base">Document Executive Overview</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">${m.summary}</p>
+          <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 space-y-2">
+            <p><strong>1. Key Conceptual Highlights:</strong> Covers complete board & entrance definitions, SI units, and graphical interpretations.</p>
+            <p><strong>2. Solved Numericals & Derivations:</strong> Includes step-by-step derivations formatted according to the latest marking scheme.</p>
+            <p><strong>3. Self-Assessment Practice:</strong> 15 unsolved practice questions with answer keys included at the end of the PDF.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end gap-3">
+          <button onclick="closeModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Close Reader</button>
+          <button onclick="downloadMaterialPDF('${m.id}')" class="py-2.5 px-5 rounded-xl btn-chamkila text-sm flex items-center gap-2">
+            <i class="fa-solid fa-download"></i> Download Official PDF
+          </button>
+        </div>
+      `);
+    };
+
+    window.downloadMaterialPDF = function (id) {
+      const m = window.appState.materials.find(item => item.id === id);
+      if (!m || !window.jspdf) return;
+      const { jsPDF } = window.jspdf;
+      const docPdf = new jsPDF();
+
+      docPdf.setFillColor(37, 99, 235);
+      docPdf.rect(0, 0, 210, 32, 'F');
+      docPdf.setTextColor(255, 255, 255);
+      docPdf.setFontSize(18);
+      docPdf.text('EXAMORA — DIGITAL STUDY LIBRARY', 14, 20);
+
+      docPdf.setTextColor(15, 23, 42);
+      docPdf.setFontSize(14);
+      docPdf.text(m.title, 14, 48);
+
+      docPdf.setFontSize(10);
+      docPdf.setTextColor(79, 70, 229);
+      docPdf.text(`Subject: ${m.subject} | Category: ${m.category} | Chapter: ${m.chapter}`, 14, 57);
+
+      docPdf.setTextColor(51, 65, 85);
+      docPdf.setFontSize(11);
+      const splitText = docPdf.splitTextToSize(m.summary + '\n\nGenerated exclusively for registered EXAMORA students for personal academic study and revision.', 180);
+      docPdf.text(splitText, 14, 72);
+
+      docPdf.save(`${m.subject}_${m.id}.pdf`);
+      showToast(`Downloaded "${m.title}.pdf"`, 'success');
+    };
+
+    // =========================================================================
+    // VIEW 4: ONLINE CLASSES
+    // =========================================================================
+    function renderClasses(container) {
+      const classes = window.appState.classes;
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${classes.map(cls => {
+            const isLive = cls.status === 'LIVE NOW';
+            return `
+              <div class="glass-card rounded-3xl p-6 flex flex-col justify-between border ${isLive ? 'border-rose-300 shadow-glow-purple' : 'border-slate-100'}">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                      isLive
+                        ? 'bg-rose-500 text-white animate-pulse'
+                        : cls.status === 'UPCOMING'
+                          ? 'bg-indigo-100 text-indigo-700'
+                          : 'bg-slate-100 text-slate-700'
+                    }">
+                      ${isLive ? '● LIVE NOW' : cls.status}
+                    </span>
+                    <span class="text-xs font-bold text-slate-400">${cls.duration}</span>
+                  </div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">${cls.subject}</span>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-1 leading-snug">${cls.title}</h3>
+                  <p class="text-xs text-slate-500 mt-2"><i class="fa-solid fa-user-tie mr-1.5 text-indigo-500"></i>${cls.teacher}</p>
+                  <p class="text-xs text-slate-500 mt-1"><i class="fa-regular fa-calendar mr-1.5 text-purple-500"></i>${cls.schedule}</p>
+                </div>
+
+                <div class="mt-6">
+                  <button onclick="joinClassSession('${cls.id}')" class="w-full py-3 px-4 rounded-xl ${isLive ? 'btn-chamkila' : 'btn-chamkila-outline'} text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid ${cls.status === 'RECORDED' ? 'fa-circle-play' : 'fa-video'}"></i>
+                    <span>${cls.status === 'RECORDED' ? 'Watch HD Recording' : 'Join Virtual Classroom'}</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.joinClassSession = function (id) {
+      const cls = window.appState.classes.find(c => c.id === id);
+      if (!cls) return;
+      openModal(`
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold text-indigo-600 uppercase">${cls.subject} • ${cls.status}</span>
+            <h3 class="text-lg font-extrabold text-slate-900">${cls.title}</h3>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="mt-5 aspect-video rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 flex flex-col items-center justify-center text-white p-6 text-center">
+          <div class="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center mb-3 glow-ring">
+            <i class="fa-solid fa-tower-broadcast text-2xl text-cyan-300"></i>
+          </div>
+          <h4 class="font-extrabold text-lg">Examora Interactive Classroom Stream</h4>
+          <p class="text-xs text-blue-200 mt-1 max-w-md">Instructor ${cls.teacher} • Encrypted Low-Latency Stream Ready</p>
+          <a href="${cls.meetLink}" target="_blank" rel="noopener" class="mt-5 py-2.5 px-6 rounded-xl btn-chamkila text-xs sm:text-sm">
+            Launch External Live Room <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </a>
+        </div>
+      `);
+    };
+
+    // =========================================================================
+    // VIEW 5 & 6: PRACTICE TESTS & MOCK EXAMS + CBT ENGINE
+    // =========================================================================
+    function renderExamsList(container, filterType) {
+      const list = window.appState.exams.filter(e => !filterType || e.type === filterType);
+      container.innerHTML = `
+        <div class="chamkila-banner rounded-3xl p-6 text-white mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="relative z-10">
+            <h3 class="text-xl font-extrabold">${filterType === 'Practice Test' ? 'Topic-Wise CBT Practice Drills' : 'All-India Simulated Mock Examinations'}</h3>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">Real-time countdown timer, question palette, auto-save & instant official scorecard generation.</p>
+          </div>
+          <button onclick="navigateTo('results')" class="relative z-10 py-2.5 px-4 rounded-xl bg-white text-indigo-700 font-extrabold text-xs shrink-0">
+            View Past Results (${window.appState.results.length})
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${list.map(ex => `
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:shadow-glow-purple transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">${ex.type}</span>
+                  <span class="text-xs font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full">${ex.questions.length} MCQs</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">${ex.title}</h3>
+                <p class="text-xs text-slate-500 font-medium mt-1">${ex.subject}</p>
+
+                <div class="grid grid-cols-3 gap-2.5 mt-5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                  <div>
+                    <span class="block text-[10px] font-bold uppercase text-slate-400">Duration</span>
+                    <span class="text-sm font-extrabold text-slate-900">${ex.durationMinutes} Mins</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] font-bold uppercase text-slate-400">Max Marks</span>
+                    <span class="text-sm font-extrabold text-slate-900">${ex.totalMarks}</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] font-bold uppercase text-slate-400">Pass Criteria</span>
+                    <span class="text-sm font-extrabold text-emerald-600">${ex.passingPercentage}%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <button onclick="openExamInstructionsModal('${ex.id}')" class="w-full py-3.5 px-5 rounded-xl btn-chamkila text-sm flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Read Instructions & Start Exam</span>
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.openExamInstructionsModal = function (examId) {
+      const exam = window.appState.exams.find(e => e.id === examId);
+      if (!exam) return;
+
+      openModal(`
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">${exam.type} • General Instructions</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${exam.title}</h3>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mt-5 space-y-4">
+          <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-center">
+            <div>
+              <p class="text-[11px] font-bold text-slate-500">Total Questions</p>
+              <p class="text-lg font-extrabold text-indigo-700">${exam.questions.length}</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold text-slate-500">Duration</p>
+              <p class="text-lg font-extrabold text-indigo-700">${exam.durationMinutes} Minutes</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold text-slate-500">Total Marks</p>
+              <p class="text-lg font-extrabold text-indigo-700">${exam.totalMarks}</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-extrabold text-sm text-slate-900 mb-2">Important Examination Rules:</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+              ${(exam.instructions || []).map(rule => `<li>${rule}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-center justify-end gap-3">
+          <button onclick="closeModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+          <button onclick="startCbtExamination('${exam.id}')" class="py-3 px-6 rounded-xl btn-chamkila text-sm flex items-center gap-2">
+            <i class="fa-solid fa-rocket"></i>
+            <span>I Agree, Begin Examination Now</span>
+          </button>
+        </div>
+      `);
+    };
+
+    // CBT ENGINE CONTROLLER
+    window.startCbtExamination = function (examId) {
+      closeModal();
+      const exam = window.appState.exams.find(e => e.id === examId);
+      if (!exam) return;
+
+      window.appState.cbtSession = {
+        exam,
+        currentIndex: 0,
+        answers: {},        // { qIndex: selectedOptionIndex }
+        markedReview: {},   // { qIndex: true }
+        visited: { 0: true },
+        remainingSeconds: exam.durationMinutes * 60,
+        timerInterval: null
+      };
+
+      document.getElementById('cbt-exam-title').textContent = exam.title;
+      document.getElementById('cbt-exam-subject').textContent = `${exam.subject} • Auto-Save Active`;
+      document.getElementById('cbt-exam-overlay').classList.remove('hidden');
+
+      renderCbtQuestion();
+      startCbtTimer();
+    };
+
+    function startCbtTimer() {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+      if (session.timerInterval) clearInterval(session.timerInterval);
+
+      const updateDisplay = () => {
+        const mins = Math.floor(session.remainingSeconds / 60);
+        const secs = session.remainingSeconds % 60;
+        document.getElementById('cbt-timer-display').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      };
+
+      updateDisplay();
+      session.timerInterval = setInterval(() => {
+        session.remainingSeconds--;
+        updateDisplay();
+        if (session.remainingSeconds <= 0) {
+          clearInterval(session.timerInterval);
+          showToast('Time is up! Auto-submitting your examination...', 'warning');
+          finalizeAndSubmitExam();
+        }
+      }, 1000);
+    }
+
+    function renderCbtQuestion() {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+
+      const idx = session.currentIndex;
+      const q = session.exam.questions[idx];
+      session.visited[idx] = true;
+
+      document.getElementById('cbt-q-number').textContent = `Question ${idx + 1} of ${session.exam.questions.length}`;
+      document.getElementById('cbt-q-marks').textContent = q.marks || 4;
+      document.getElementById('cbt-q-text').textContent = q.text;
+
+      const isAnswered = session.answers[idx] !== undefined;
+      const isReview = !!session.markedReview[idx];
+      const statusPill = document.getElementById('cbt-q-status-pill');
+      if (isReview) {
+        statusPill.textContent = 'Marked for Review';
+        statusPill.className = 'px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700';
+      } else if (isAnswered) {
+        statusPill.textContent = 'Answered';
+        statusPill.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700';
+      } else {
+        statusPill.textContent = 'Not Answered';
+        statusPill.className = 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600';
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('cbt-options-container').innerHTML = q.options.map((opt, optIdx) => {
+        const selected = session.answers[idx] === optIdx;
+        return `
+          <button type="button" onclick="selectCbtOption(${optIdx})"
+            class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${
+              selected
+                ? 'border-indigo-600 bg-indigo-50/80 shadow-sm'
+                : 'border-slate-200 hover:border-indigo-300 bg-white'
+            }">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-xs shrink-0 ${
+              selected ? 'btn-chamkila text-white' : 'bg-slate-100 text-slate-700'
+            }">
+              ${letters[optIdx]}
+            </span>
+            <span class="text-sm sm:text-base font-semibold ${selected ? 'text-indigo-950' : 'text-slate-800'}">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('cbt-prev-btn').disabled = idx === 0;
+      renderCbtPalette();
+    }
+
+    function renderCbtPalette() {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+
+      const grid = document.getElementById('cbt-palette-grid');
+      let answeredCount = 0;
+
+      grid.innerHTML = session.exam.questions.map((_, i) => {
+        const answered = session.answers[i] !== undefined;
+        const review = !!session.markedReview[i];
+        const visited = !!session.visited[i];
+        if (answered) answeredCount++;
+
+        let style = 'bg-slate-100 text-slate-700 border-slate-200';
+        if (review) style = 'bg-purple-600 text-white border-purple-700';
+        else if (answered) style = 'bg-emerald-500 text-white border-emerald-600';
+        else if (visited) style = 'bg-rose-500 text-white border-rose-600';
+
+        const ring = i === session.currentIndex ? 'ring-2 ring-offset-2 ring-blue-600' : '';
+
+        return `
+          <button type="button" onclick="jumpToCbtQuestion(${i})"
+            class="h-10 rounded-xl border font-extrabold text-xs transition-all ${style} ${ring}">
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('cbt-summary-counts').innerHTML = `
+        <span class="text-emerald-600">Answered: ${answeredCount}</span>
+        <span class="text-slate-500">Remaining: ${session.exam.questions.length - answeredCount}</span>
+      `;
+    }
+
+    window.selectCbtOption = function (optIdx) {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+      session.answers[session.currentIndex] = optIdx;
+      triggerAutoSaveFlash();
+      renderCbtQuestion();
+    };
+
+    window.cbtClearResponse = function () {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+      delete session.answers[session.currentIndex];
+      delete session.markedReview[session.currentIndex];
+      renderCbtQuestion();
+    };
+
+    window.cbtPrevQuestion = function () {
+      const session = window.appState.cbtSession;
+      if (session && session.currentIndex > 0) {
+        session.currentIndex--;
+        renderCbtQuestion();
+      }
+    };
+
+    window.cbtNextQuestion = function () {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+      if (session.currentIndex < session.exam.questions.length - 1) {
+        session.currentIndex++;
+        renderCbtQuestion();
+      } else {
+        openSubmitConfirmModal();
+      }
+    };
+
+    window.cbtMarkReviewAndNext = function () {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+      session.markedReview[session.currentIndex] = true;
+      if (session.currentIndex < session.exam.questions.length - 1) {
+        session.currentIndex++;
+      }
+      renderCbtQuestion();
+    };
+
+    window.jumpToCbtQuestion = function (index) {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+      session.currentIndex = index;
+      renderCbtQuestion();
+    };
+
+    function triggerAutoSaveFlash() {
+      const badge = document.getElementById('cbt-autosave-badge');
+      badge.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+      setTimeout(() => {
+        badge.innerHTML = `<i class="fa-solid fa-cloud-check"></i> Saved`;
+      }, 450);
+    }
+
+    window.openSubmitConfirmModal = function () {
+      const session = window.appState.cbtSession;
+      if (!session) return;
+      const total = session.exam.questions.length;
+      const answered = Object.keys(session.answers).length;
+
+      openModal(`
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mx-auto mb-3">
+            <i class="fa-solid fa-paper-plane"></i>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900">Submit Examination?</h3>
+          <p class="text-sm text-slate-500 mt-1">You have answered <strong>${answered}</strong> out of <strong>${total}</strong> questions.</p>
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <button onclick="closeModal()" class="py-2.5 px-5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Return to Exam</button>
+            <button onclick="finalizeAndSubmitExam()" class="py-2.5 px-6 rounded-xl btn-chamkila text-sm">Confirm & Submit</button>
+          </div>
+        </div>
+      `, 'max-w-md');
+    };
+
+    window.finalizeAndSubmitExam = async function () {
+      closeModal();
+      const session = window.appState.cbtSession;
+      const uid = window.appState.currentUser?.uid;
+      if (!session || !uid) return;
+
+      if (session.timerInterval) clearInterval(session.timerInterval);
+
+      let obtainedMarks = 0;
+      let correctCount = 0;
+      let incorrectCount = 0;
+      const subjectBreakdown = {};
+      const questionReview = [];
+
+      session.exam.questions.forEach((q, idx) => {
+        const userAns = session.answers[idx];
+        const isCorrect = userAns !== undefined && userAns === q.correctIndex;
+        const marks = q.marks || 4;
+
+        if (!subjectBreakdown[q.subject]) {
+          subjectBreakdown[q.subject] = { obtained: 0, total: 0 };
+        }
+        subjectBreakdown[q.subject].total += marks;
+
+        if (isCorrect) {
+          obtainedMarks += marks;
+          correctCount++;
+          subjectBreakdown[q.subject].obtained += marks;
+        } else if (userAns !== undefined) {
+          incorrectCount++;
         }
 
-        // Front Top 3 (First, Second, Third) & Percentage List
-        async function loadFrontRanks() {
-            let rows = [];
-            try {
-                const snap = await getDocs(collection(db, "results"));
-                snap.forEach(d => rows.push(d.data()));
-            } catch {
-                rows = [
-                    { studentName: "Riya Verma", examTitle: "Maths Test", obtainedMarks: 48, totalMarks: 50, percentage: 96 },
-                    { studentName: "Aman Sharma", examTitle: "Maths Test", obtainedMarks: 45, totalMarks: 50, percentage: 90 },
-                    { studentName: "Priya Gupta", examTitle: "Maths Test", obtainedMarks: 42, totalMarks: 50, percentage: 84 }
-                ];
-            }
+        questionReview.push({
+          question: q.text,
+          subject: q.subject,
+          options: q.options,
+          selectedIndex: userAns !== undefined ? userAns : -1,
+          correctIndex: q.correctIndex,
+          isCorrect
+        });
+      });
 
-            rows.sort((a, b) => Number(b.percentage || 0) - Number(a.percentage || 0));
+      const percentage = Math.round((obtainedMarks / session.exam.totalMarks) * 100);
+      const passed = percentage >= (session.exam.passingPercentage || 40);
 
-            const top3Grid = document.getElementById("frontTopThreeGrid");
-            const labels = [
-                { title: "🥇 First Rank (1st)", cls: "first" },
-                { title: "🥈 Second Rank (2nd)", cls: "second" },
-                { title: "🥉 Third Rank (3rd)", cls: "third" }
-            ];
+      const resultPayload = {
+        examId: session.exam.id,
+        examTitle: session.exam.title,
+        examType: session.exam.type,
+        totalMarks: session.exam.totalMarks,
+        obtainedMarks,
+        percentage,
+        passed,
+        correctCount,
+        incorrectCount,
+        unansweredCount: session.exam.questions.length - (correctCount + incorrectCount),
+        subjectBreakdown,
+        questionReview,
+        submittedAt: new Date().toISOString()
+      };
 
-            top3Grid.innerHTML = [0, 1, 2].map(idx => {
-                const item = rows[idx];
+      try {
+        const docRef = await addDoc(collection(db, 'users', uid, 'results'), resultPayload);
+        resultPayload.id = docRef.id;
+        window.appState.results.unshift(resultPayload);
+        window.appState.cbtSession = null;
+        document.getElementById('cbt-exam-overlay').classList.add('hidden');
+
+        showToast('Examination evaluated! Official scorecard generated.', 'success');
+        navigateTo('results');
+      } catch (err) {
+        showToast('Error saving exam result: ' + err.message, 'error');
+      }
+    };
+
+    // =========================================================================
+    // VIEW 7: RESULTS & DOWNLOADABLE PDF MARKSHEET
+    // =========================================================================
+    let selectedResultIndex = 0;
+
+    function renderResults(container) {
+      const results = window.appState.results;
+      if (!results.length) {
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl p-12 text-center max-w-xl mx-auto">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mx-auto mb-4">
+              <i class="fa-solid fa-chart-column"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">No Exam Results Recorded Yet</h3>
+            <p class="text-sm text-slate-500 mt-2">Attempt any Practice Test or Mock Examination to view your detailed analytics and download official PDF marksheets.</p>
+            <button onclick="navigateTo('mock-exams')" class="mt-6 py-3 px-6 rounded-xl btn-chamkila text-sm">
+              Attempt First Mock Exam
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (selectedResultIndex >= results.length) selectedResultIndex = 0;
+      const r = results[selectedResultIndex];
+
+      container.innerHTML = `
+        <!-- Result Selector & PDF Download Header -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <label class="text-xs font-extrabold uppercase text-slate-500">Select Scorecard:</label>
+            <select onchange="selectResultRecord(this.value)" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-sm text-slate-900 outline-none">
+              ${results.map((item, i) => `
+                <option value="${i}" ${i === selectedResultIndex ? 'selected' : ''}>
+                  ${item.examTitle} (${item.percentage}%)
+                </option>
+              `).join('')}
+            </select>
+          </div>
+
+          <button onclick="downloadOfficialResultPDF(${selectedResultIndex})" class="py-3 px-5 rounded-xl btn-chamkila text-xs sm:text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span>Download Result PDF</span>
+          </button>
+        </div>
+
+        <!-- 4 Scorecard Summary Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-bold uppercase text-slate-400">Obtained / Total Marks</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">${r.obtainedMarks} <span class="text-sm font-semibold text-slate-400">/ ${r.totalMarks}</span></h3>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-bold uppercase text-slate-400">Percentage Score</span>
+            <h3 class="text-2xl font-extrabold text-indigo-600 mt-1">${r.percentage}%</h3>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-bold uppercase text-slate-400">Qualification Status</span>
+            <div class="mt-1.5">
+              <span class="px-3.5 py-1 rounded-full text-xs font-extrabold ${r.passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                ${r.passed ? 'PASSED' : 'NEEDS IMPROVEMENT'}
+              </span>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <span class="text-xs font-bold uppercase text-slate-400">Accuracy Breakdown</span>
+            <p class="text-sm font-extrabold mt-1.5">
+              <span class="text-emerald-600">${r.correctCount} Correct</span> •
+              <span class="text-rose-500">${r.incorrectCount} Wrong</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Subject-wise Performance + Question Solution Review -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4">Subject-Wise Performance</h3>
+            <div class="space-y-4">
+              ${Object.entries(r.subjectBreakdown || {}).map(([subj, data]) => {
+                const subPct = data.total ? Math.round((data.obtained / data.total) * 100) : 0;
                 return `
-                    <div class="rank-card ${labels[idx].cls}">
-                        <div style="font-size:13px;font-weight:800;margin-bottom:6px;">${labels[idx].title}</div>
-                        <h4 style="font-size:17px;">${esc(item ? item.studentName : "--")}</h4>
-                        <p style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">
-                            ${item ? `${esc(item.examTitle || "")} • <strong>${esc(item.percentage)}%</strong>` : "डेटा उपलब्ध नहीं"}
-                        </p>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span class="text-slate-800">${subj}</span>
+                      <span class="text-indigo-600">${data.obtained}/${data.total} (${subPct}%)</span>
                     </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full" style="width: ${subPct}%"></div>
+                    </div>
+                  </div>
                 `;
-            }).join("");
+              }).join('')}
+            </div>
 
-            const tbody = document.getElementById("frontPercentageTbody");
-            if (!rows.length) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">अभी कोई परिणाम उपलब्ध नहीं है।</td></tr>`;
-            } else {
-                tbody.innerHTML = rows.map((r, i) => `
-                    <tr>
-                        <td><strong>#${i + 1}</strong></td>
-                        <td>${esc(r.studentName || "छात्र")}</td>
-                        <td>${esc(r.examTitle || "-")}</td>
-                        <td>${esc(r.obtainedMarks ?? 0)} / ${esc(r.totalMarks ?? 0)}</td>
-                        <td><strong>${esc(r.percentage ?? 0)}%</strong></td>
-                    </tr>
-                `).join("");
-            }
+            <h4 class="text-base font-extrabold text-slate-900 mt-8 mb-3">Attempt History</h4>
+            <div class="space-y-2.5">
+              ${results.map((hist, idx) => `
+                <button onclick="selectResultRecord(${idx})" class="w-full text-left p-3 rounded-xl border ${idx === selectedResultIndex ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-100 bg-slate-50'} flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-800 truncate pr-2">${hist.examTitle}</span>
+                  <span class="font-extrabold text-indigo-600 shrink-0">${hist.obtainedMarks}/${hist.totalMarks}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
 
-            const avgPct = rows.length
-                ? Math.round(rows.reduce((s, x) => s + Number(x.percentage || 0), 0) / rows.length)
-                : 0;
-            document.getElementById("menuGrowthPct").textContent = `${avgPct}%`;
-            document.getElementById("menuGrowthStatusText").textContent = avgPct >= 75
-                ? "आपकी ग्रोथ बहुत अच्छी (Strong) चल रही है।"
-                : "नियमित परीक्षा और फोकस से ग्रोथ और बेहतर हो सकती है।";
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4">Answer Key & Response Review</h3>
+            <div class="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
+              ${(r.questionReview || []).map((qr, i) => `
+                <div class="p-4 rounded-2xl border ${qr.isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}">
+                  <div class="flex items-center justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-500">Q${i + 1} • ${qr.subject}</span>
+                    <span class="${qr.isCorrect ? 'text-emerald-700' : 'text-rose-600'}">
+                      ${qr.isCorrect ? '✔ Correct' : (qr.selectedIndex === -1 ? '• Unanswered' : '✘ Incorrect')}
+                    </span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-900">${qr.question}</p>
+                  <div class="mt-2 text-xs space-y-1">
+                    <p class="text-slate-600">Your Answer: <strong>${qr.selectedIndex >= 0 ? qr.options[qr.selectedIndex] : 'Not Attempted'}</strong></p>
+                    <p class="text-emerald-700">Correct Answer: <strong>${qr.options[qr.correctIndex]}</strong></p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectResultRecord = function (idx) {
+      selectedResultIndex = Number(idx);
+      renderResults(document.getElementById('module-container'));
+    };
+
+    window.downloadOfficialResultPDF = function (idx) {
+      const r = window.appState.results[idx];
+      const p = window.appState.studentProfile || {};
+      if (!r || !window.jspdf) return;
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+
+      // Header Banner
+      pdf.setFillColor(37, 99, 235);
+      pdf.rect(0, 0, 210, 38, 'F');
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(20);
+      pdf.text('EXAMORA OFFICIAL SCORECARD', 14, 18);
+      pdf.setFontSize(10);
+      pdf.text('Computer-Based Examination & Student Assessment Portal', 14, 28);
+
+      // Student Details
+      pdf.setTextColor(15, 23, 42);
+      pdf.setFontSize(11);
+      pdf.text(`Student Name: ${p.fullName || 'Student'}`, 14, 50);
+      pdf.text(`Roll Number: ${p.rollNumber || 'EXM-2026'}`, 14, 57);
+      pdf.text(`Course & Board: ${p.course || ''} (${p.board || ''})`, 14, 64);
+      pdf.text(`Examination: ${r.examTitle}`, 14, 74);
+      pdf.text(`Date: ${new Date(r.submittedAt).toLocaleDateString()}`, 14, 81);
+
+      // Score Box
+      pdf.setFillColor(238, 242, 255);
+      pdf.roundedRect(14, 90, 182, 28, 4, 4, 'F');
+      pdf.setFontSize(12);
+      pdf.setTextColor(79, 70, 229);
+      pdf.text(`Marks Obtained: ${r.obtainedMarks} / ${r.totalMarks}`, 20, 102);
+      pdf.text(`Percentage: ${r.percentage}%`, 105, 102);
+      pdf.text(`Result Status: ${r.passed ? 'PASSED' : 'FAILED'}`, 20, 112);
+      pdf.text(`Correct: ${r.correctCount} | Wrong: ${r.incorrectCount}`, 105, 112);
+
+      // Subject Breakdown
+      let y = 132;
+      pdf.setTextColor(15, 23, 42);
+      pdf.setFontSize(12);
+      pdf.text('Subject-Wise Performance:', 14, y);
+      y += 8;
+      pdf.setFontSize(10);
+      Object.entries(r.subjectBreakdown || {}).forEach(([subj, val]) => {
+        pdf.text(`• ${subj}: ${val.obtained} / ${val.total} Marks`, 18, y);
+        y += 7;
+      });
+
+      pdf.save(`EXAMORA_Scorecard_${r.examId}.pdf`);
+      showToast('Official PDF Marksheet downloaded!', 'success');
+    };
+
+    // =========================================================================
+    // VIEW 8, 9, 10, 11: ASSIGNMENTS, NOTIFICATIONS, CERTIFICATES, SUPPORT
+    // =========================================================================
+    function renderAssignments(container) {
+      const list = window.appState.assignments;
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${list.map(a => `
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">${a.subject}</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold ${a.status === 'Pending' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">
+                    ${a.status} ${a.score ? `(${a.score}/${a.maxMarks})` : ''}
+                  </span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">${a.title}</h3>
+                <p class="text-xs text-slate-500 mt-1">Due: ${a.dueDate} • Max Marks: ${a.maxMarks}</p>
+                ${a.submissionNote ? `<p class="mt-3 p-3 rounded-xl bg-slate-50 text-xs text-slate-700 border border-slate-100"><strong>Submission:</strong> ${a.submissionNote}</p>` : ''}
+              </div>
+
+              <div class="mt-5">
+                ${a.status === 'Pending' ? `
+                  <button onclick="openAssignmentSubmitModal('${a.id}')" class="w-full py-3 rounded-xl btn-chamkila text-xs sm:text-sm">
+                    <i class="fa-solid fa-upload mr-1.5"></i> Submit Assignment
+                  </button>
+                ` : `
+                  <button disabled class="w-full py-2.5 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-xs">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Submitted & Recorded
+                  </button>
+                `}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.openAssignmentSubmitModal = function (id) {
+      openModal(`
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">Submit Assignment to Faculty</h3>
+        <form onsubmit="submitAssignmentToFirestore(event, '${id}')" class="space-y-4">
+          <textarea id="asgn-note-input" required rows="3" placeholder="Paste Google Drive solution link or write summary notes..."
+            class="w-full p-3.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm"></textarea>
+          <div class="flex justify-end gap-2.5">
+            <button type="button" onclick="closeModal()" class="py-2 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+            <button type="submit" class="py-2.5 px-5 rounded-xl btn-chamkila text-sm">Submit Now</button>
+          </div>
+        </form>
+      `, 'max-w-md');
+    };
+
+    window.submitAssignmentToFirestore = async function (e, id) {
+      e.preventDefault();
+      const note = document.getElementById('asgn-note-input').value.trim();
+      const uid = window.appState.currentUser?.uid;
+      try {
+        await updateDoc(doc(db, 'users', uid, 'assignments', id), {
+          status: 'Submitted',
+          submissionNote: note
+        });
+        const item = window.appState.assignments.find(a => a.id === id);
+        if (item) {
+          item.status = 'Submitted';
+          item.submissionNote = note;
         }
+        closeModal();
+        showToast('Assignment submitted to Firebase!', 'success');
+        renderAssignments(document.getElementById('module-container'));
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    };
 
-        loadFrontSchedule();
-        loadFrontRanks();
-    </script>
+    function renderNotifications(container) {
+      const list = window.appState.notifications;
+      container.innerHTML = `
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-lg font-extrabold text-slate-900">All Portal Alerts</h3>
+            <button onclick="markAllNotificationsRead()" class="py-2 px-4 rounded-xl btn-chamkila-outline text-xs">Mark All Read</button>
+          </div>
+          <div class="space-y-3">
+            ${list.map(n => `
+              <div class="p-4 rounded-2xl border ${n.read ? 'border-slate-100 bg-white' : 'border-indigo-200 bg-indigo-50/50'} flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-bell"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-extrabold text-sm text-slate-900">${n.title}</h4>
+                    <span class="text-[11px] text-slate-400 font-semibold">${n.time}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">${n.message}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.markAllNotificationsRead = async function () {
+      const uid = window.appState.currentUser?.uid;
+      for (const n of window.appState.notifications) {
+        if (!n.read) {
+          n.read = true;
+          await updateDoc(doc(db, 'users', uid, 'notifications', n.id), { read: true });
+        }
+      }
+      updateNotificationBadge();
+      renderNotifications(document.getElementById('module-container'));
+      showToast('All notifications marked as read.', 'success');
+    };
+
+    function renderCertificates(container) {
+      const certs = window.appState.certificates;
+      const p = window.appState.studentProfile || {};
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${certs.map(c => `
+            <div class="glass-card rounded-3xl p-6 border-2 border-indigo-100 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold"><i class="fa-solid fa-award mr-1"></i>Verified Credential</span>
+                <span class="text-xs font-mono font-bold text-slate-400">${c.credentialId}</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">${c.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">Awarded to <strong class="text-slate-800">${p.fullName}</strong> • ${c.issueDate} • Grade: <strong class="text-emerald-600">${c.grade}</strong></p>
+              <button onclick="downloadCertificatePDF('${c.id}')" class="mt-6 w-full py-3 rounded-xl btn-chamkila text-xs sm:text-sm">
+                <i class="fa-solid fa-download mr-1.5"></i> Download Official Certificate PDF
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.downloadCertificatePDF = function (id) {
+      const c = window.appState.certificates.find(item => item.id === id);
+      const p = window.appState.studentProfile || {};
+      if (!c || !window.jspdf) return;
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'landscape' });
+
+      pdf.setFillColor(30, 27, 75);
+      pdf.rect(0, 0, 297, 210, 'F');
+      pdf.setFillColor(255, 255, 255);
+      pdf.roundedRect(14, 14, 269, 182, 8, 8, 'F');
+
+      pdf.setTextColor(79, 70, 229);
+      pdf.setFontSize(26);
+      pdf.text('CERTIFICATE OF ACHIEVEMENT', 148, 52, { align: 'center' });
+
+      pdf.setTextColor(71, 85, 105);
+      pdf.setFontSize(13);
+      pdf.text('This is proudly presented to', 148, 74, { align: 'center' });
+
+      pdf.setTextColor(15, 23, 42);
+      pdf.setFontSize(28);
+      pdf.text(p.fullName || 'Examora Scholar', 148, 96, { align: 'center' });
+
+      pdf.setTextColor(71, 85, 105);
+      pdf.setFontSize(13);
+      pdf.text(`For successfully completing "${c.title}" with Grade ${c.grade}`, 148, 116, { align: 'center' });
+      pdf.text(`Credential ID: ${c.credentialId} • Issued: ${c.issueDate} • EXAMORA Academic Board`, 148, 134, { align: 'center' });
+
+      pdf.save(`EXAMORA_Certificate_${c.credentialId}.pdf`);
+      showToast('Certificate PDF downloaded!', 'success');
+    };
+
+    function renderSupport(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 glass-card rounded-3xl p-6">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">Raise a Student Support Ticket</h3>
+            <p class="text-xs text-slate-500 mb-4">Need assistance with exams, course access, or profile verification? Our team responds within 2 hours.</p>
+            <form onsubmit="submitSupportTicket(event)" class="space-y-4">
+              <input id="sup-subject" type="text" required placeholder="Issue Subject (e.g., Mock Test Query)"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+              <textarea id="sup-message" rows="4" required placeholder="Describe your query in detail..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500"></textarea>
+              <button type="submit" class="w-full py-3 rounded-xl btn-chamkila text-sm">Submit Support Request</button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">Frequently Asked Questions</h3>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-sm text-slate-900">How are CBT Mock Exams auto-saved?</h4>
+              <p class="text-xs text-slate-600 mt-1">Every time you click an option, your choice is immediately stored in session memory and evaluated automatically if the timer reaches 00:00.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-sm text-slate-900">Can I download my marksheets for school/college records?</h4>
+              <p class="text-xs text-slate-600 mt-1">Yes! Go to "My Results" and click "Download Result PDF" to generate an official timestamped PDF scorecard.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.submitSupportTicket = async function (e) {
+      e.preventDefault();
+      const subject = document.getElementById('sup-subject').value.trim();
+      const message = document.getElementById('sup-message').value.trim();
+      const p = window.appState.studentProfile || {};
+      try {
+        await addDoc(collection(db, 'support_tickets'), {
+          uid: p.uid,
+          studentName: p.fullName,
+          email: p.email,
+          subject,
+          message,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        showToast('Support ticket logged in Firebase! Our team will reach out shortly.', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    };
+
+    // =========================================================================
+    // VIEW 12: PROFILE & SETTINGS
+    // =========================================================================
+    function renderSettings(container) {
+      const p = window.appState.studentProfile || {};
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Profile Editor -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Student Profile Details</h3>
+            <p class="text-xs text-slate-500 mb-6">Update your personal and academic board details synced with Firebase.</p>
+
+            <form onsubmit="updateStudentProfileSettings(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Full Name</label>
+                  <input id="set-name" type="text" required value="${p.fullName || ''}"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Mobile Number</label>
+                  <input id="set-mobile" type="tel" value="${p.mobile || ''}"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Email Address (Read-Only)</label>
+                <input type="email" disabled value="${p.email || ''}"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm font-semibold" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Course / Class</label>
+                  <input id="set-course" type="text" required value="${p.course || ''}"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Board / University</label>
+                  <input id="set-board" type="text" required value="${p.board || ''}"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold" />
+                </div>
+              </div>
+
+              <button type="submit" class="py-3 px-6 rounded-xl btn-chamkila text-sm">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Profile Changes
+              </button>
+            </form>
+          </div>
+
+          <!-- Security / Change Password -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Account Security</h3>
+            <p class="text-xs text-slate-500 mb-6">Update your Firebase authentication password.</p>
+
+            <form onsubmit="changeStudentPassword(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">New Password</label>
+                <input id="set-new-pass" type="password" required minlength="6" placeholder="Min 6 characters"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Confirm New Password</label>
+                <input id="set-confirm-pass" type="password" required minlength="6" placeholder="Re-enter new password"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold" />
+              </div>
+              <button type="submit" class="w-full py-3 px-5 rounded-xl btn-chamkila-outline text-sm">
+                <i class="fa-solid fa-key mr-1.5"></i> Update Password
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    window.updateStudentProfileSettings = async function (e) {
+      e.preventDefault();
+      const uid = window.appState.currentUser?.uid;
+      if (!uid) return;
+
+      const updated = {
+        fullName: document.getElementById('set-name').value.trim(),
+        mobile: document.getElementById('set-mobile').value.trim(),
+        course: document.getElementById('set-course').value.trim(),
+        board: document.getElementById('set-board').value.trim()
+      };
+
+      try {
+        await updateDoc(doc(db, 'users', uid), updated);
+        Object.assign(window.appState.studentProfile, updated);
+        document.getElementById('sidebar-student-name').textContent = updated.fullName;
+        document.getElementById('sidebar-student-course').textContent = `${updated.course} • ${updated.board}`;
+        showToast('Student profile updated successfully!', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    };
+
+    window.changeStudentPassword = async function (e) {
+      e.preventDefault();
+      const p1 = document.getElementById('set-new-pass').value;
+      const p2 = document.getElementById('set-confirm-pass').value;
+      if (p1 !== p2) {
+        showToast('New passwords do not match.', 'error');
+        return;
+      }
+      try {
+        await updatePassword(auth.currentUser, p1);
+        e.target.reset();
+        showToast('Password updated securely!', 'success');
+      } catch (err) {
+        showToast('Security notice: Please re-login and try changing password again (' + err.code + ').', 'warning');
+      }
+    };
+  </script>
 </body>
 </html>
+```
